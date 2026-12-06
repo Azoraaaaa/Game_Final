@@ -1,10 +1,7 @@
-using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using UnityEngine.UI;
+using UnityEngine;
 using UnityEngine.EventSystems;
-using System;
+using UnityEngine.UI;
 
 public class ItemSlot : MonoBehaviour, IPointerClickHandler
 {
@@ -13,17 +10,11 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
     public Sprite sprite;
     public bool isFull;
     public string itemDescription;
+    public string worldTag = "Untagged";
     public Sprite emptySprite;
-
-    [SerializeField]
     public int maxNumberOfItems;
-
-    [SerializeField]
     public Text quantityText;
-
-    [SerializeField]
     public Image itemImage;
-
     public GameObject selectedShader;
     public bool thisItemSelected;
 
@@ -31,126 +22,63 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
     public TextMeshProUGUI itemDescriptionNameText;
     public TextMeshProUGUI itemDescriptionText;
 
-
-    public int AddItem(string itemName, int quantity, Sprite sprite, string itemDescription)
+    public int AddItem(string itemName, int quantity, Sprite sprite, string itemDescription, string worldTag = "Untagged")
     {
-        if (isFull)
-        {
-            return quantity;
-        }
+        if (quantity <= 0 || string.IsNullOrEmpty(itemName) ||
+            (this.quantity > 0 && (this.itemName != itemName || this.worldTag != worldTag))) return quantity;
 
+        int accepted = Mathf.Min(quantity, maxNumberOfItems - this.quantity);
+        if (accepted <= 0) return quantity;
         if (this.quantity == 0)
         {
             this.itemName = itemName;
             this.sprite = sprite;
             this.itemDescription = itemDescription;
-
-            itemImage.enabled = true;
-            itemImage.sprite = sprite;
+            this.worldTag = worldTag;
         }
+        this.quantity += accepted;
+        RefreshStack();
+        return quantity - accepted;
+    }
 
-        this.quantity += quantity;
-        Debug.Log($"Quantity: {this.quantity}");
-
-        if (this.quantity >= maxNumberOfItems)
+    internal void RemoveForDelivery(int amount)
+    {
+        if (amount <= 0 || amount > quantity) return;
+        quantity -= amount;
+        if (quantity == 0)
         {
-            quantityText.text = maxNumberOfItems.ToString();
-            quantityText.enabled = true;
-            isFull = true;
-
-            int extraItems = this.quantity - maxNumberOfItems;
-            this.quantity = maxNumberOfItems;
-            return extraItems;
+            itemName = "";
+            itemDescription = "";
+            sprite = null;
+            worldTag = "Untagged";
         }
+        RefreshStack();
+    }
 
-        quantityText.text = this.quantity.ToString();
-        quantityText.enabled = true;
-
-        return 0;
-
+    private void RefreshStack()
+    {
+        bool occupied = quantity > 0;
+        isFull = occupied && quantity >= maxNumberOfItems;
+        if (quantityText != null)
+        {
+            quantityText.text = occupied ? quantity.ToString() : "";
+            quantityText.enabled = occupied;
+        }
+        if (itemImage != null)
+        {
+            itemImage.sprite = occupied ? sprite : emptySprite;
+            itemImage.enabled = occupied;
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            OnLeftClick();
-        }
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            OnRightClick();
-        }
+        if (eventData.button == PointerEventData.InputButton.Left) OnLeftClick();
     }
+
     public void OnLeftClick()
     {
-        if (thisItemSelected)
-        {
-            bool usable = InventoryController.instance.UseItem(itemName);
-            if (usable)
-            {
-                Debug.Log("Item used");
-                this.quantity -= 1;
-                quantityText.text = this.quantity.ToString();
-                if (this.quantity <= 0)
-                {
-                    EmptySLot();
-                }
-            }
-        }
-        else
-        {
-            InventoryController.instance.DeselectAllSlots();
-            selectedShader.SetActive(true);
-            thisItemSelected = true;
-            itemDescriptionNameText.text = itemName;
-            itemDescriptionText.text = itemDescription;
-            itemDescriptionImage.sprite = sprite;
-            if (itemDescriptionImage.sprite == null)
-            {
-                itemDescriptionImage.sprite = emptySprite;
-            }
-        }
-
-    }
-    private void EmptySLot()
-    {
-        quantityText.enabled = false;
-        itemImage.sprite = emptySprite;
-        itemImage.enabled = false;
-        itemName = "";
-        itemDescription = "";
-        sprite = emptySprite;
-        isFull = false;
-
-        itemDescriptionNameText.text = "";
-        itemDescriptionText.text = "";
-        itemDescriptionImage.sprite = emptySprite;
-    }
-
-    public void OnRightClick()
-    {
-        GameObject itemToDrop = new GameObject(itemName);
-        Item newItem = itemToDrop.AddComponent<Item>();
-        newItem.quantity = 1;
-        newItem.itemName = itemName;
-        newItem.sprite = sprite;
-        newItem.itemDescription = itemDescription;
-        newItem.pickupDelay = 1f;
-
-        SpriteRenderer sr = itemToDrop.AddComponent<SpriteRenderer>();
-        sr.sprite = sprite;
-
-        BoxCollider collider = itemToDrop.AddComponent<BoxCollider>();
-        collider.isTrigger = true;
-
-        itemToDrop.transform.position = GameObject.FindWithTag("Player").transform.position + new Vector3(0, 0.3f, 0.2f);
-        itemToDrop.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
-
-        this.quantity -= 1;
-        quantityText.text = this.quantity.ToString();
-        if (this.quantity <= 0)
-        {
-            EmptySLot();
-        }
+        if (InventoryController.instance != null)
+            InventoryController.instance.SelectSlot(this);
     }
 }

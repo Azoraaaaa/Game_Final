@@ -3,6 +3,8 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
+public enum TrainingSkill { Fist = 0, Sword = 1 }
+
 public class GameManager : MonoBehaviour
 {
     [Header("UI引用")]
@@ -15,9 +17,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private BossController bossController;
     [SerializeField] private PlayerHealthSystem playerHealth;
 
-    [Header("场景设置")]
-    [SerializeField] private string[] sceneSequence; // 场景名称列表
-    private int currentSceneIndex = 0;
+    private const string HomePath = "Assets/Scenes/Home.unity";
+    private const string FirstLevelPath = "Assets/Scenes/Level1.unity";
+    private AsyncOperation sceneLoad;
+    private Scene parkedGameplayScene;
+    private bool CanRequestLoad => this == Instance && sceneLoad == null;
 
     // 单例模式
     public static GameManager Instance { get; private set; }
@@ -30,12 +34,19 @@ public class GameManager : MonoBehaviour
     // 私有变量
     private bool isGameOver = false;
     private bool isVictory = false;
+    private bool learnedFist;
+    private bool learnedSword;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            // Direct entry to a later level uses its original melee loadout for debugging.
+            string entryScene = gameObject.scene.path;
+            learnedFist = learnedSword = entryScene == "Assets/Scenes/Level2.unity" ||
+                                         entryScene == "Assets/Scenes/Level3.unity";
+            SceneManager.sceneLoaded += BindGameplayScene;
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -44,24 +55,76 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+        SceneManager.sceneLoaded -= BindGameplayScene;
+        Instance = null;
+    }
+
+    private void BindGameplayScene(Scene scene, LoadSceneMode mode)
+    {
+        var current = PlayerController.instance;
+        player = current != null && current.gameObject.scene == scene ? current.gameObject : null;
+        playerHealth = player != null ? PlayerHealthSystem.instance : null;
+        if (player != null) isNearTeleporter = false;
+
+        var localUI = UIManager.instance;
+        if (localUI != null && localUI.gameObject.scene == scene)
+            localUI.BindRunUI();
+
+        if (player != null)
+        {
+            ApplyTraining(current, TrainingSkill.Fist);
+            ApplyTraining(current, TrainingSkill.Sword);
+            if (WeaponManager.instance != null)
+                WeaponManager.instance.changeWeaponUI(current.currentWeapon);
+        }
+    }
+
+    public bool HasLearned(TrainingSkill skill)
+    {
+        return skill == TrainingSkill.Fist ? learnedFist : skill == TrainingSkill.Sword && learnedSword;
+    }
+
+    public bool CanGrantTraining(TrainingSkill skill)
+    {
+        var current = PlayerController.instance;
+        return current != null && current.gameObject == player && current.gameObject.scene == SceneManager.GetActiveScene() &&
+               current.HasTrainingWeapon(skill) && WeaponManager.instance != null &&
+               WeaponManager.instance.GetTrainingIcon(skill) != null;
+    }
+
+    // Called on the main thread after the delivery has validated inventory and reward targets.
+    public void GrantTraining(TrainingSkill skill)
+    {
+        if (skill == TrainingSkill.Fist) learnedFist = true;
+        else if (skill == TrainingSkill.Sword) learnedSword = true;
+        else return;
+        ApplyTraining(PlayerController.instance, skill);
+    }
+
+    private void ApplyTraining(PlayerController current, TrainingSkill skill)
+    {
+        bool learned = HasLearned(skill);
+        current.SetTrainingWeaponUnlocked(skill, learned);
+        var hud = WeaponManager.instance;
+        var icon = hud != null ? hud.GetTrainingIcon(skill) : null;
+        if (icon != null) icon.SetActive(learned);
+    }
+
     void Start()
     {
         InitializeGame();
-
-        // 初始化当前场景索引
-        string currentSceneName = SceneManager.GetActiveScene().name;
-        for (int i = 0; i < sceneSequence.Length; i++)
-        {
-            if (sceneSequence[i] == currentSceneName)
-            {
-                currentSceneIndex = i;
-                break;
-            }
-        }
+        if (SceneManager.GetActiveScene().path == HomePath)
+            SetHomeMenuInput();
     }
 
     void Update()
     {
+        if (parkedGameplayScene.IsValid())
+            return;
+
         UpdateBossHealthUI();
         CheckGameState();
     }
@@ -76,9 +139,6 @@ public class GameManager : MonoBehaviour
 
         if (bossController == null)
             bossController = FindFirstObjectByType<BossController>();
-
-        if (playerHealth == null)
-            playerHealth = FindFirstObjectByType<PlayerHealthSystem>();
 
         UpdateBossHealthUI();
     }
@@ -142,17 +202,110 @@ public class GameManager : MonoBehaviour
 
     public void LoadNextScene()
     {
-        if (currentSceneIndex + 1 < sceneSequence.Length)
-        {
-            string nextSceneName = sceneSequence[currentSceneIndex + 1];
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(nextSceneName);
-        }
-        else
-        {
-            Debug.Log("已到达最后一个场景，游戏结束或返回主菜单。");
-        }
+        if (!CanRequestLoad)
+            return;
+
+        int currentBuildIndex = SceneManager.GetActiveScene().buildIndex;
+        if (currentBuildIndex < 0 || currentBuildIndex >= SceneManager.sceneCountInBuildSettings - 1)
+            return;
+
+        LoadGameplayScene(currentBuildIndex + 1);
     }
+
+    public void ReturnToHome()
+    {
+        Scene gameplay = SceneManager.GetActiveScene();
+        int homeIndex = SceneUtility.GetBuildIndexByScenePath(HomePath);
+        if (!CanRequestLoad || homeIndex < 0 || gameplay.path == HomePath || parkedGameplayScene.IsValid())
+            return;
+
+        sceneLoad = SceneManager.LoadSceneAsync(homeIndex, LoadSceneMode.Additive);
+        if (sceneLoad == null)
+            return;
+
+        CancelInvoke(nameof(LoadNextScene));
+        parkedGameplayScene = gameplay;
+        // Home keeps this run dormant until PLAY. Its scene then unloads all run owners together.
+        DontDestroy.MoveRunObjectsToScene(gameplay);
+        ParkPersistentOwner(PlayerHealthSystem.instance, gameplay);
+        ParkPersistentOwner(InputManager.Instance, gameplay);
+        ParkPersistentOwner(TimelineManager.Instance, gameplay);
+        ParkPersistentOwner(NotificationCanvas.instance, gameplay);
+        foreach (GameObject root in gameplay.GetRootGameObjects())
+            root.SetActive(false);
+
+        SetHomeMenuInput();
+        sceneLoad.completed += _ =>
+        {
+            SceneManager.SetActiveScene(SceneManager.GetSceneByPath(HomePath));
+            SetHomeMenuInput();
+            sceneLoad = null;
+        };
+    }
+
+    private void ParkPersistentOwner(Component owner, Scene gameplay)
+    {
+        if (owner != null && owner.transform.parent == null && owner.gameObject.scene == gameObject.scene)
+            SceneManager.MoveGameObjectToScene(owner.gameObject, gameplay);
+    }
+
+    private static void SetHomeMenuInput()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    public void StartNewGame()
+    {
+        int firstLevel = SceneUtility.GetBuildIndexByScenePath(FirstLevelPath);
+        if (!CanRequestLoad || SceneManager.GetActiveScene().path != HomePath || firstLevel < 0)
+            return;
+
+        if (parkedGameplayScene.IsValid())
+        {
+            sceneLoad = SceneManager.UnloadSceneAsync(parkedGameplayScene);
+            if (sceneLoad != null)
+                sceneLoad.completed += _ => LoadFreshLevel(firstLevel);
+            return;
+        }
+
+        LoadFreshLevel(firstLevel);
+    }
+
+    private void LoadFreshLevel(int firstLevel)
+    {
+        parkedGameplayScene = default;
+        CancelInvoke(nameof(LoadNextScene));
+        isGameOver = false;
+        isVictory = false;
+        isNearTeleporter = false;
+        learnedFist = learnedSword = false;
+        discoveredLocations.Clear();
+        PlayerPrefs.DeleteKey("Level1_cp");
+        PlayerPrefs.DeleteKey("Level2_cp");
+        PlayerPrefs.DeleteKey("Level3_cp");
+        PlayerPrefs.DeleteKey("coinNum");
+        PlayerPrefs.Save();
+        LoadGameplayScene(firstLevel);
+    }
+
+    private void LoadGameplayScene(int buildIndex)
+    {
+        Time.timeScale = 1f;
+        sceneLoad = SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single);
+        if (sceneLoad != null)
+            sceneLoad.completed += _ => sceneLoad = null;
+    }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    internal void LoadDebugScene(int buildIndex)
+    {
+        if (CanRequestLoad && !parkedGameplayScene.IsValid() &&
+            buildIndex >= 0 && buildIndex < SceneManager.sceneCountInBuildSettings)
+            LoadGameplayScene(buildIndex);
+    }
+#endif
 
     public void RestartGame()
     {

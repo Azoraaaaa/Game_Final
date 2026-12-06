@@ -1,24 +1,4 @@
-using UnityEngine;
-
-public class Story2 : MonoBehaviour
+public class Story2 : StoryPagePickup
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            StoryManager.instance.isCollected2 = true;
-            Destroy(gameObject);
-        }
-    }
+    protected override int Page => 2;
 }

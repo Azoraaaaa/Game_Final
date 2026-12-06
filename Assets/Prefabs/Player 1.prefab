@@ -2500,9 +2500,7 @@ GameObject:
   - component: {fileID: 1739395358114996949}
   - component: {fileID: 6180263745998038701}
   - component: {fileID: 7656678802758583706}
-  - component: {fileID: 5060725558560260476}
   - component: {fileID: 5843798197178797626}
-  - component: {fileID: 1566493015791650465}
   m_Layer: 3
   m_Name: Player 1
   m_TagString: Player
@@ -2699,24 +2697,6 @@ MonoBehaviour:
   fireBallSkillCost: 30
   healSkillCost: 40
   shieldSkillCost: 50
---- !u!114 &5060725558560260476
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6874186146485214178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 787c454993775fc47b2dc7100cd1a82e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 100
-  currentHealth: 0
-  maxSkillPoints: 100
-  currentSkillPoints: 0
-  skillRegenRate: 5
-  autoRegenSkill: 1
 --- !u!114 &5843798197178797626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2736,24 +2716,6 @@ MonoBehaviour:
   interactKey: 101
   promptText: {fileID: 0}
   raycastOrigin: {fileID: 7970469900635434692}
---- !u!114 &1566493015791650465
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6874186146485214178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 787c454993775fc47b2dc7100cd1a82e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 100
-  currentHealth: 0
-  maxSkillPoints: 100
-  currentSkillPoints: 0
-  skillRegenRate: 5
-  autoRegenSkill: 1
 --- !u!1 &6986279386368050246
 GameObject:
   m_ObjectHideFlags: 0

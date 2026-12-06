@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: Accept2
   m_EditorClassIdentifier: 
   sentences:
-  - Very well. Get aboard.
-  - No turning back once we set off.
+  - Your passage is paid. Get aboard at the end of the dock.
   speakerNames:
   - Marro
-  - Marro
   defaultSpeakerName: Marro
-  choices: []
+  choices:
+  - choiceText: Leave
+    nextNode: {fileID: 0}
+    eventType: 0
+    stringParameter:
+  - choiceText: Trade
+    nextNode: {fileID: 0}
+    eventType: 1
+    stringParameter:
+  showPassageBalance: 1

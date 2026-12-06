@@ -20,5 +20,6 @@ MonoBehaviour:
   choices:
   - choiceText: Back
     nextNode: {fileID: 0}
-    eventType: 0
+    eventType: 5
     stringParameter: M01
+    retryQuestOnFailure: 1

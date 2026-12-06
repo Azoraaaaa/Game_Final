@@ -19387,6 +19387,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealthController
       objectReference: {fileID: 0}
+    - target: {fileID: 8024338682194649390, guid: f8f47eccab22e1d438c308fc84227af0, type: 3}
+      propertyPath: skillRegenRate
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -70959,6 +70963,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6624628526355196031}
+  - component: {fileID: 2577110633259920161}
   m_Layer: 0
   m_Name: All Canvas
   m_TagString: Untagged
@@ -70966,6 +70971,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &2577110633259920161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2577110633259920160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feada76456b7433c9a0df56c53c062a7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pauseCanvas: {fileID: 4406860892940639335}
 --- !u!65 &2583281720876057126
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -84097,9 +84115,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: LoadScene0
+      - m_Target: {fileID: 2577110633259920161}
+        m_TargetAssemblyTypeName: MenuNavigation, Assembly-CSharp
+        m_MethodName: ReturnToHome
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -84640,10 +84658,6 @@ PrefabInstance:
     - target: {fileID: 4871358890795090076, guid: 40d09a57587adf240ad682175985a04c, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0.00005106628
-      objectReference: {fileID: 0}
-    - target: {fileID: 5060725558560260476, guid: 40d09a57587adf240ad682175985a04c, type: 3}
-      propertyPath: skillRegenRate
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5258906228828644394, guid: 40d09a57587adf240ad682175985a04c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -86923,6 +86937,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2577110633259920161}
+        m_TargetAssemblyTypeName: MenuNavigation, Assembly-CSharp
+        m_MethodName: CloseMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!224 &8048891379150989998

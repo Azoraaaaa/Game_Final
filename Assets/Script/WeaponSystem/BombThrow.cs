@@ -12,7 +12,7 @@ public class BombThrow : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && nextThrow)
+        if (PlayerController.WeaponAttackPressed() && nextThrow)
         {
             StartCoroutine(BombAnimation());
         }

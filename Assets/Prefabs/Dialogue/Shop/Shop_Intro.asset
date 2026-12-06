@@ -19,13 +19,13 @@ MonoBehaviour:
   defaultSpeakerName: Shoper
   choices:
   - choiceText: BUY
-    nextNode: {fileID: 11400000, guid: faeee6ef0cbb98b4fb04dee1c1c3969c, type: 2}
+    nextNode: {fileID: 0}
     eventType: 1
     stringParameter: 
-  - choiceText: Seeling
-    nextNode: {fileID: 11400000, guid: 35a8bf934c461644e8c0e670ce8c0ccc, type: 2}
-    eventType: 2
-    stringParameter: 
+  - choiceText: SELL
+    nextNode: {fileID: 0}
+    eventType: 1
+    stringParameter: Sell
   - choiceText: Nothing
     nextNode: {fileID: 0}
     eventType: 0

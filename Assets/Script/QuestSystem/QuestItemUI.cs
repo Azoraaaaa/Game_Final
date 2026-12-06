@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
+using System.Linq;
 
-// 任务项UI组件，只负责显示标题
 public class QuestItemUI : MonoBehaviour
 {
     [Header("UI Elements")]
@@ -13,15 +13,18 @@ public class QuestItemUI : MonoBehaviour
     public void SetupQuest(QuestData quest)
     {
         questData = quest;
-        UpdateDisplay();
+        if (quest != null && titleText != null) titleText.text = quest.questTitle;
     }
     
-    private void UpdateDisplay()
+    public void ShowObjective()
     {
-        if (questData == null) return;
-        
-        // 只设置标题
-        if (titleText != null)
-            titleText.text = questData.questTitle;
+        if (questData == null || titleText == null) return;
+        string goal = questData.questDescription;
+        if (questData.objectives != null && questData.objectives.Count > 0)
+        {
+            goal = string.Join(", ", questData.objectives.Select(o => $"{o.requiredAmount} {o.description}"));
+        }
+        if (!string.IsNullOrWhiteSpace(goal))
+            titleText.text = $"{questData.questTitle}\n<size=80%>{goal}</size>";
     }
-} 
+}

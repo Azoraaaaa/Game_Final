@@ -13,12 +13,17 @@ MonoBehaviour:
   m_Name: Accept
   m_EditorClassIdentifier: 
   sentences:
-  - Here. Fifty gold. Now take me across.
+  - "Use the Chief's 50 gold to pay for passage?"
   speakerNames:
-  - Ina
-  defaultSpeakerName: Ina
+  - Marro
+  defaultSpeakerName: Marro
   choices:
   - choiceText: Go
     nextNode: {fileID: 11400000, guid: 5b9f6d6dab7b2ca42b047995b38aa170, type: 2}
+    eventType: 7
+    stringParameter:
+  - choiceText: Cancel
+    nextNode: {fileID: 0}
     eventType: 0
-    stringParameter: 
+    stringParameter:
+  showPassageBalance: 1

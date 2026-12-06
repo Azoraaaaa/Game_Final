@@ -13,7 +13,7 @@ public class MagicAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && nextThrow)
+        if (PlayerController.WeaponAttackPressed() && nextThrow)
         {
             book.SetActive(true);
             StartCoroutine(MagicAnimation());

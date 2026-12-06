@@ -22,6 +22,7 @@ public class Boat : MonoBehaviour
     // 保存玩家原始状态
     private Transform originalPlayerParent;
     private bool originalCanMove;
+    private bool originalControllerEnabled;
     private CharacterController playerCC;
     private Animator playerAnimator;
     
@@ -134,6 +135,7 @@ public class Boat : MonoBehaviour
             // 保存玩家原始状态
             originalPlayerParent = player.transform.parent;
             originalCanMove = player.canMove;
+            originalControllerEnabled = playerCC != null && playerCC.enabled;
             
             // 禁用玩家移动
             player.canMove = false;
@@ -172,47 +174,37 @@ public class Boat : MonoBehaviour
     
     public void ExitBoat(DockingPoint dockPoint)
     {
-        if (isOccupied && playerController != null && dockPoint != null)
+        if (dockPoint != null &&
+            TryDisembark(playerController, dockPoint.GetExitPosition(), dockPoint.transform.rotation) &&
+            showDebugLogs)
         {
-            isOccupied = false;
-            
-            // 移除父子关系
-            playerController.transform.SetParent(originalPlayerParent);
-            
-            // 获取码头的下船点
-            Vector3 exitPoint = dockPoint.GetExitPosition();
-            
-            // 设置玩家位置
-            playerController.transform.position = exitPoint;
-            playerController.transform.rotation = dockPoint.transform.rotation;
-            
-            // 重新启用CharacterController
-            if (playerCC != null)
-            {
-                playerCC.enabled = true;
-            }
-            
-            // 重新启用玩家控制
-            playerController.canMove = originalCanMove;
-            
-            // 重置动画
-            if (playerAnimator != null)
-            {
-                playerAnimator.SetFloat("Speed", 0);
-                playerAnimator.SetBool("IsJumping", false);
-                playerAnimator.SetBool("IsGrounded", true);
-            }
-            
-            if (showDebugLogs)
-            {
-                Debug.Log($"[{gameObject.name}] 玩家已在码头点下船: {dockPoint.name}", this);
-            }
-            
-            // 清除所有引用
-            playerController = null;
-            playerCC = null;
-            playerAnimator = null;
+            Debug.Log($"[{gameObject.name}] 玩家已在码头点下船: {dockPoint.name}", this);
         }
+    }
+
+    internal bool TryDisembark(PlayerController passenger, Vector3 position, Quaternion rotation)
+    {
+        if (!isOccupied || passenger == null || playerController != passenger) return false;
+
+        isOccupied = false;
+        if (playerCC != null && playerCC.enabled) playerCC.enabled = false;
+        passenger.transform.SetParent(originalPlayerParent);
+        passenger.transform.SetPositionAndRotation(position, rotation);
+        if (playerCC != null && originalControllerEnabled) playerCC.enabled = true;
+        passenger.canMove = originalCanMove;
+
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetFloat("Speed", 0);
+            playerAnimator.SetBool("IsJumping", false);
+            playerAnimator.SetBool("IsGrounded", true);
+        }
+
+        playerController = null;
+        playerCC = null;
+        playerAnimator = null;
+        originalPlayerParent = null;
+        return true;
     }
     
     public PlayerController GetPlayer()

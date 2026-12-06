@@ -13,6 +13,7 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
     private bool isAiming = false;
     private float holdStartTime;
     private float originalSpeed;
+    private PlayerController aimingPlayer;
     private GameObject currentArrow;
 
     private void OnEnable()
@@ -23,7 +24,12 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (UIController.BlocksGameplayInput)
+        {
+            EndAim();
+            return;
+        }
+        if (!isAiming && PlayerController.WeaponAttackPressed())
         {
             StartAiming();
         }
@@ -36,8 +42,9 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 
     void StartAiming()
     {
-        originalSpeed = PlayerController.instance.movementSpeed;
-        PlayerController.instance.movementSpeed = PlayerController.instance.movementSpeed * 0.3f;
+        aimingPlayer = PlayerController.instance;
+        originalSpeed = aimingPlayer.movementSpeed;
+        aimingPlayer.movementSpeed = originalSpeed * 0.3f;
 
         currentArrow = Instantiate(arrowPrefab, firePoint.position, firePoint.rotation);
         currentArrow.transform.SetParent(firePoint);
@@ -54,9 +61,6 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 
     void ReleaseArrow()
     {
-        PlayerController.instance.movementSpeed = originalSpeed;
-        isAiming = false;
-
         float heldTime = Time.time - holdStartTime;
 
         if (heldTime >= minChargeTime && currentArrow != null)
@@ -72,33 +76,36 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
                 rb.linearVelocity = firePoint.forward * shootForce;
             }
 
-            currentArrow = null; // �������
+            currentArrow = null;
             Debug.Log("Shoot!!");
-            anim.SetBool("IsAiming", false);
         }
         else
         {
-            // ���̫�̣����ټ�
-            if (currentArrow != null)
-                Destroy(currentArrow);
-
-            currentArrow = null;
             Debug.Log("Charge too short, no arrow released.");
-            anim.SetBool("IsAiming", false);
         }
+        EndAim();
+    }
+
+    private void EndAim()
+    {
+        if (!isAiming) return;
+        isAiming = false;
+        if (aimingPlayer != null) aimingPlayer.movementSpeed = originalSpeed;
+        aimingPlayer = null;
+        if (anim != null) anim.SetBool("IsAiming", false);
+        if (currentArrow != null) Destroy(currentArrow);
+        currentArrow = null;
+    }
+
+    private void OnDisable()
+    {
+        EndAim();
     }
 
     public void QuitWeapon()
     {
-        isAiming = false;
-        anim.SetBool("IsAiming", false);
+        EndAim();
         anim.SetBool("BowAttackActive", false);
         bow.SetActive(false);
-
-        if (currentArrow != null)
-        {
-            Destroy(currentArrow); // ������ʱ���δ�����
-            currentArrow = null;
-        }
     }
 }

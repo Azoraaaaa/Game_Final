@@ -20,6 +20,11 @@ public class DialogueNode : ScriptableObject
     [Header("Player Choices")]
     [Tooltip("Player choice options, displayed after all sentences are played")]
     public List<PlayerChoice> choices;
+
+    [Tooltip("Show this run's wallet and reserved passage money on the final line.")]
+    public bool showPassageBalance;
+    [Tooltip("Stop the director when the player leaves this Timeline's final conversation.")]
+    public bool finishTimelineOnExit;
     
     // 为了向后兼容，保留原有的speakerName字段作为属性
     public string speakerName
@@ -85,7 +90,9 @@ public enum DialogueChoiceEventType
     OpenBag,
     CloseShop,
     CloseBag,
-    StartQuest 
+    StartQuest,
+    OfferPassage,
+    PayPassage
 }
 
 [System.Serializable]
@@ -97,4 +104,6 @@ public class PlayerChoice
     
     [Tooltip("A string parameter used by the event. For StartQuest, this is the Quest ID.")]
     public string stringParameter; // 新增的字符串参数字段
-} 
+    [Tooltip("Keep the offer open if StartQuest fails. Continue dismisses the conversation.")]
+    public bool retryQuestOnFailure;
+}

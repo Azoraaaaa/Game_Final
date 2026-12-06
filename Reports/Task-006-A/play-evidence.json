@@ -1,0 +1,3574 @@
+{
+  "build": "6000.1.7f1",
+  "branch": "feature/game-flow-fix",
+  "isolation": {
+    "company": "TW006Acceptance",
+    "scene": "Assets/Scenes/Home.unity",
+    "dirtyAtEntry": false,
+    "comparedFiles": 764
+  },
+  "method": "Home PLAY invoked by its live button. The actual scene player was relocated to authored colliders. Physics produced trigger events. For story triggers the E handler ran only in range. Dialogue was advanced with its live bound buttons. No quest, inventory or wallet values assigned.",
+  "spawn": {
+    "scene": "Level1",
+    "fixedTime": 5.779998,
+    "pos": "(167.765, 14.110, 99.988)",
+    "slots": [],
+    "pages": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "wallet": 0.0,
+    "bag": false,
+    "shop": false,
+    "fistHUD": [
+      false,
+      false
+    ],
+    "swordHUD": [
+      false,
+      false
+    ],
+    "weapons": [
+      "FistManager=True",
+      "SwordManager=True",
+      "BowArrowManager=True",
+      "ThrowManager=True",
+      "MagicAttackManager=True"
+    ],
+    "quests": [
+      {
+        "id": "M01",
+        "status": "NotStarted",
+        "objectives": []
+      },
+      {
+        "id": "S01",
+        "status": "NotStarted",
+        "objectives": []
+      },
+      {
+        "id": "S02",
+        "status": "NotStarted",
+        "objectives": []
+      }
+    ]
+  },
+  "events": [
+    {
+      "key": "chief_offer",
+      "positions": [
+        {
+          "gone": false,
+          "id": 425464,
+          "target": "TimeTrigger_Chief",
+          "trigger": true,
+          "center": "(36.360, 10.010, 113.251)",
+          "now": "(36.360, 12.032, 113.171)",
+          "fixedTime": 5.779998
+        },
+        {
+          "gone": false,
+          "id": 425464,
+          "target": "TimeTrigger_Chief",
+          "trigger": true,
+          "center": "(36.360, 10.010, 113.251)",
+          "now": "(36.360, 9.865, 113.171)",
+          "fixedTime": 6.139998
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_Main_L1_1, HasPlayed=False, CanRepeat=False",
+        "after": "State 1: Timeline=Timeline_Main_L1_2 (Start), HasPlayed=False, CanRepeat=True",
+        "director": "Timeline_Main_L1_1",
+        "active": true,
+        "played": [
+          true,
+          false,
+          false
+        ]
+      },
+      "buttonTrace": "L1_Chief_Start|Chief|Hello, Sophia. What brings you here?|continue\nL1_Chief_Start 1|Ina|I... I want to know what really happened to my parents.|continue\nL1_Chief_Start 1|Sophia|Who killed them? I want to make them pay.|continue\nL1_Chief_Start 2|Chief|That night... they came without warning. Followers of the dark cult.|continue\nL1_Chief_Start 2|Chief|Your parents fought bravely to protect you. They gave their lives so you could live.|continue\nL1_Chief_Start 3|Ina|Tell me who did it! I’ll hunt them down myself!|continue\nL1_Chief_Start 4|Chief|No, child. Not yet. You’re still too young… too untrained. Hatred may burn in your heart, but strength must guide your hand.|continue\nL1_Chief_Start 4|Chief|If you truly wish to walk this path, you must first seek out two masters— Herran, the warrior, and Kaelen, the mage.|continue\nL1_Chief_Start 4|Chief|They will teach you what I cannot.|continue\nL1_Chief_Start 5|Ina|Then I’ll find them. I’ll become strong—no matter the cost.|CHOICE Back [Back]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 11.166666666666
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 41.8999863,
+        "pos": "(36.360, 9.253, 113.171)",
+        "slots": [],
+        "pages": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "pickup_Story1",
+      "target": {
+        "name": "paper",
+        "id": 426782,
+        "type": "Story1",
+        "active": true,
+        "pos": "(35.020, 9.605, 131.640)",
+        "node": null
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 41.9999847,
+        "pos": "(36.360, 9.253, 113.171)",
+        "slots": [],
+        "pages": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 43.219986,
+        "pos": "(34.904, 9.085, 131.783)",
+        "slots": [],
+        "pages": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 426782,
+          "target": "paper",
+          "trigger": true,
+          "center": "(34.904, 9.613, 131.863)",
+          "now": "(34.904, 10.626, 131.783)",
+          "fixedTime": 42.3999863
+        }
+      ]
+    },
+    {
+      "key": "pickup_Story2",
+      "target": {
+        "name": "paper (1)",
+        "id": 424872,
+        "type": "Story2",
+        "active": true,
+        "pos": "(191.740, 9.867, 141.230)",
+        "node": null
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 43.3399849,
+        "pos": "(34.904, 9.085, 131.783)",
+        "slots": [],
+        "pages": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 44.5399857,
+        "pos": "(191.584, 9.103, 141.668)",
+        "slots": [],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 424872,
+          "target": "paper (1)",
+          "trigger": true,
+          "center": "(191.624, 9.875, 141.453)",
+          "now": "(191.624, 10.888, 141.373)",
+          "fixedTime": 43.7599831
+        }
+      ]
+    },
+    {
+      "key": "chief_delivery",
+      "positions": [
+        {
+          "gone": false,
+          "id": 425464,
+          "target": "TimeTrigger_Chief",
+          "trigger": true,
+          "center": "(36.360, 10.010, 113.251)",
+          "now": "(36.360, 12.032, 113.171)",
+          "fixedTime": 44.6399841
+        },
+        {
+          "gone": false,
+          "id": 425464,
+          "target": "TimeTrigger_Chief",
+          "trigger": true,
+          "center": "(36.360, 10.010, 113.251)",
+          "now": "(36.360, 9.865, 113.171)",
+          "fixedTime": 45.0199852
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 1: Timeline=Timeline_Main_L1_2 (Start), HasPlayed=False, CanRepeat=True",
+        "after": "State 1: Timeline=Timeline_Main_L1_2 (Start), HasPlayed=False, CanRepeat=True",
+        "director": "Timeline_Main_L1_2 (Start)",
+        "active": true,
+        "played": [
+          true,
+          false,
+          false
+        ]
+      },
+      "buttonTrace": "L1_Master1_Start1|Master Herran|So... the village girl comes knocking. What is it you seek, child?|continue\nL1_Master1_Start2|Ina|I want to become stronger. I need to fight. I need to know.|continue\nL1_Master1_Start3|Master Herran|Strength isn’t given—it’s earned.|continue\nL1_Master1_Start3|Master Herran|You say you want to fight, but do you know what it means to carry that power?|continue\nL1_Master1_Start4|Ina|I’m not afraid.|continue\nL1_Master1_Start5|Master Herran|Good. Then let’s begin.|continue\nL1_Master1_Start5|Master Herran|In the forest lie two rare plants—Luminseeds and Dreamshrooms. They grow only in the hidden corners of this land.|continue\nL1_Master1_Start5|Master Herran|Bring me five of each. Let’s see if you have the will to find them.|continue\nL1_Master1_Start6|Ina|I’ll be back soon. With all of them.|CHOICE Find Plants [Find Plants]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 12.666666666666
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 74.8799744,
+        "pos": "(36.360, 9.253, 113.108)",
+        "slots": [],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "master_fist",
+      "positions": [
+        {
+          "gone": false,
+          "id": 424156,
+          "target": "TimeTrigger_Master1",
+          "trigger": true,
+          "center": "(101.181, 14.833, 136.556)",
+          "now": "(101.181, 17.689, 136.476)",
+          "fixedTime": 74.95998
+        },
+        {
+          "gone": false,
+          "id": 424156,
+          "target": "TimeTrigger_Master1",
+          "trigger": true,
+          "center": "(101.181, 14.833, 136.556)",
+          "now": "(101.181, 14.688, 136.476)",
+          "fixedTime": 75.61997
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_Main_L1_2 (Start), HasPlayed=False, CanRepeat=False",
+        "after": "State 1: Timeline=Timeline_Main_L1_2(Back), HasPlayed=False, CanRepeat=False",
+        "director": "Timeline_Main_L1_2 (Start)",
+        "active": true,
+        "played": [
+          true,
+          false
+        ]
+      },
+      "buttonTrace": "L1_Master1_Start1|Master Herran|So... the village girl comes knocking. What is it you seek, child?|continue\nL1_Master1_Start2|Ina|I want to become stronger. I need to fight. I need to know.|continue\nL1_Master1_Start3|Master Herran|Strength isn’t given—it’s earned.|continue\nL1_Master1_Start3|Master Herran|You say you want to fight, but do you know what it means to carry that power?|continue\nL1_Master1_Start4|Ina|I’m not afraid.|continue\nL1_Master1_Start5|Master Herran|Good. Then let’s begin.|continue\nL1_Master1_Start5|Master Herran|In the forest lie two rare plants—Luminseeds and Dreamshrooms. They grow only in the hidden corners of this land.|continue\nL1_Master1_Start5|Master Herran|Bring me five of each. Let’s see if you have the will to find them.|continue\nL1_Master1_Start6|Ina|I’ll be back soon. With all of them.|CHOICE Find Plants [Find Plants]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 12.666666666666
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 102.439964,
+        "pos": "(101.102, 15.148, 136.368)",
+        "slots": [],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "master_sword",
+      "positions": [
+        {
+          "gone": false,
+          "id": 423180,
+          "target": "TimeTrigger_Master2",
+          "trigger": true,
+          "center": "(37.141, 12.860, 65.089)",
+          "now": "(37.141, 14.882, 65.009)",
+          "fixedTime": 102.519966
+        },
+        {
+          "gone": false,
+          "id": 423180,
+          "target": "TimeTrigger_Master2",
+          "trigger": true,
+          "center": "(37.141, 12.860, 65.089)",
+          "now": "(37.141, 12.715, 65.009)",
+          "fixedTime": 103.199966
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_Main_L1_3 (Start), HasPlayed=False, CanRepeat=False",
+        "after": "State 1: Timeline=Timeline_Main_L1_3(Back), HasPlayed=False, CanRepeat=False",
+        "director": "Timeline_Main_L1_3 (Start)",
+        "active": true,
+        "played": [
+          true,
+          false
+        ]
+      },
+      "buttonTrace": "L1_Master2_Start1|Master Kaelen|So… you’ve come. I’ve heard of you—Ina, the orphan of the fire night.|continue\nL1_Master2_Start2|Ina|I need to learn the way of the sword. The village elder said you could help me.|continue\nL1_Master2_Start3|Master Kaelen|Help? No. A sword does not help. It chooses.|continue\nL1_Master2_Start3|Master Kaelen|Before I teach you anything, there is something you must prove.|continue\nL1_Master2_Start3|Master Kaelen|High above this land, in the cliffs of Stormspire Peak, lies an ancient blade—Virelith.|continue\nL1_Master2_Start3|Master Kaelen|It has waited for someone with a steady heart and unshaking hands.|continue\nL1_Master2_Start3|Master Kaelen|Bring it to me. If the blade chooses you… so will I.|CHOICE Find Sword [Find Sword]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 7.999999999999
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 125.339958,
+        "pos": "(37.131, 12.088, 64.994)",
+        "slots": [],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "pickup_426192",
+      "target": {
+        "name": "Sword",
+        "id": 426192,
+        "obj": "Viking_Sword",
+        "qty": 1,
+        "active": true,
+        "pos": "(169.723, 36.265, 212.537)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 125.419952,
+        "pos": "(37.131, 12.088, 64.994)",
+        "slots": [],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 126.679955,
+        "pos": "(169.660, 36.393, 212.644)",
+        "slots": [
+          "Sword=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 426192,
+          "target": "Viking_Sword",
+          "trigger": true,
+          "center": "(169.723, 36.865, 212.537)",
+          "now": "(169.723, 38.470, 212.457)",
+          "fixedTime": 125.839958
+        }
+      ]
+    },
+    {
+      "key": "pickup_424396",
+      "target": {
+        "name": "Luminseeds",
+        "id": 424396,
+        "obj": "Luminseeds1",
+        "qty": 1,
+        "active": true,
+        "pos": "(113.478, 13.326, 91.299)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 126.879951,
+        "pos": "(169.684, 36.414, 212.830)",
+        "slots": [
+          "Sword=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 129.419952,
+        "pos": "(113.551, 13.366, 91.272)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 424396,
+          "target": "Luminseeds1",
+          "trigger": true,
+          "center": "(113.524, 13.740, 91.294)",
+          "now": "(113.524, 15.181, 91.213)",
+          "fixedTime": 127.359955
+        },
+        {
+          "gone": true
+        }
+      ]
+    },
+    {
+      "key": "pickup_425214",
+      "target": {
+        "name": "Luminseeds",
+        "id": 425214,
+        "obj": "Luminseeds2",
+        "qty": 1,
+        "active": true,
+        "pos": "(46.780, 10.409, 21.840)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 129.579956,
+        "pos": "(113.551, 13.366, 91.272)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 131.139954,
+        "pos": "(46.795, 10.506, 21.815)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=2"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425214,
+          "target": "Luminseeds2",
+          "trigger": true,
+          "center": "(46.826, 10.823, 21.834)",
+          "now": "(46.826, 12.264, 21.754)",
+          "fixedTime": 130.59996
+        }
+      ]
+    },
+    {
+      "key": "pickup_425066",
+      "target": {
+        "name": "Luminseeds",
+        "id": 425066,
+        "obj": "Luminseeds3",
+        "qty": 1,
+        "active": true,
+        "pos": "(40.970, 10.061, 177.674)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 131.259949,
+        "pos": "(46.818, 10.526, 21.859)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=2"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 133.459946,
+        "pos": "(40.998, 10.083, 177.632)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=3"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425066,
+          "target": "Luminseeds3",
+          "trigger": true,
+          "center": "(41.016, 10.475, 177.669)",
+          "now": "(41.016, 11.916, 177.589)",
+          "fixedTime": 132.259949
+        },
+        {
+          "gone": true
+        }
+      ]
+    },
+    {
+      "key": "pickup_425614",
+      "target": {
+        "name": "Luminseeds",
+        "id": 425614,
+        "obj": "Luminseeds4",
+        "qty": 1,
+        "active": true,
+        "pos": "(219.087, 15.107, 182.668)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 133.559952,
+        "pos": "(40.998, 10.083, 177.632)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=3"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 134.819946,
+        "pos": "(219.119, 15.076, 182.564)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=4"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425614,
+          "target": "Luminseeds4",
+          "trigger": true,
+          "center": "(219.133, 15.521, 182.663)",
+          "now": "(219.133, 16.962, 182.583)",
+          "fixedTime": 133.97995
+        }
+      ]
+    },
+    {
+      "key": "pickup_425416",
+      "target": {
+        "name": "Luminseeds",
+        "id": 425416,
+        "obj": "Luminseeds5",
+        "qty": 1,
+        "active": true,
+        "pos": "(197.310, 9.939, 132.870)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 134.999954,
+        "pos": "(219.093, 15.080, 182.633)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=4"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 137.159958,
+        "pos": "(197.348, 9.946, 132.842)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425416,
+          "target": "Luminseeds5",
+          "trigger": true,
+          "center": "(197.356, 10.353, 132.865)",
+          "now": "(197.356, 11.794, 132.785)",
+          "fixedTime": 136.039948
+        },
+        {
+          "gone": true
+        }
+      ]
+    },
+    {
+      "key": "pickup_424404",
+      "target": {
+        "name": "Dreamshroom",
+        "id": 424404,
+        "obj": "Dreamshroom1",
+        "qty": 1,
+        "active": true,
+        "pos": "(80.560, 14.387, 72.181)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 137.239944,
+        "pos": "(197.348, 9.946, 132.842)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 138.439957,
+        "pos": "(80.717, 14.110, 72.280)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 424404,
+          "target": "Dreamshroom1",
+          "trigger": true,
+          "center": "(80.662, 14.705, 72.209)",
+          "now": "(80.662, 16.182, 72.129)",
+          "fixedTime": 137.659958
+        }
+      ]
+    },
+    {
+      "key": "pickup_424908",
+      "target": {
+        "name": "Dreamshroom",
+        "id": 424908,
+        "obj": "Dreamshroom2",
+        "qty": 1,
+        "active": true,
+        "pos": "(115.295, 14.809, 191.700)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 138.519958,
+        "pos": "(80.831, 14.394, 72.259)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 139.679947,
+        "pos": "(115.179, 14.972, 191.576)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=2"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 424908,
+          "target": "Dreamshroom2",
+          "trigger": true,
+          "center": "(115.179, 15.120, 191.656)",
+          "now": "(115.179, 16.539, 191.576)",
+          "fixedTime": 138.899948
+        }
+      ]
+    },
+    {
+      "key": "pickup_425222",
+      "target": {
+        "name": "Dreamshroom",
+        "id": 425222,
+        "obj": "Dreamshroom3",
+        "qty": 1,
+        "active": true,
+        "pos": "(56.440, 9.850, 210.330)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 139.759949,
+        "pos": "(115.179, 14.972, 191.576)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=2"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 141.239944,
+        "pos": "(56.366, 10.015, 210.288)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=3"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425222,
+          "target": "Dreamshroom3",
+          "trigger": true,
+          "center": "(56.389, 10.181, 210.317)",
+          "now": "(56.389, 11.538, 210.237)",
+          "fixedTime": 140.699951
+        }
+      ]
+    },
+    {
+      "key": "pickup_423912",
+      "target": {
+        "name": "Dreamshroom",
+        "id": 423912,
+        "obj": "Dreamshroom4",
+        "qty": 1,
+        "active": true,
+        "pos": "(267.720, 19.160, 180.670)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 141.339951,
+        "pos": "(56.357, 10.019, 210.320)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=3"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 143.679947,
+        "pos": "(267.612, 19.286, 180.637)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=4"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 423912,
+          "target": "Dreamshroom4",
+          "trigger": true,
+          "center": "(267.677, 19.492, 180.679)",
+          "now": "(267.677, 20.830, 180.599)",
+          "fixedTime": 142.499954
+        },
+        {
+          "gone": true
+        }
+      ]
+    },
+    {
+      "key": "pickup_425498",
+      "target": {
+        "name": "Dreamshroom",
+        "id": 425498,
+        "obj": "Dreamshroom5",
+        "qty": 1,
+        "active": true,
+        "pos": "(41.809, 10.218, 101.387)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 143.799942,
+        "pos": "(267.612, 19.285, 180.637)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=4"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 145.279953,
+        "pos": "(41.755, 10.328, 101.286)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": 425498,
+          "target": "Dreamshroom5",
+          "trigger": true,
+          "center": "(41.755, 10.548, 101.366)",
+          "now": "(41.755, 11.912, 101.286)",
+          "fixedTime": 144.199951
+        }
+      ]
+    },
+    {
+      "key": "pickup_-419046",
+      "target": {
+        "name": "Test",
+        "id": -419046,
+        "obj": "TestItem",
+        "qty": 1,
+        "active": true,
+        "pos": "(163.569, 13.999, 93.655)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 145.419952,
+        "pos": "(41.755, 10.328, 101.286)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 147.619949,
+        "pos": "(163.569, 14.084, 93.575)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          false,
+          false
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": -419046,
+          "target": "TestItem",
+          "trigger": true,
+          "center": "(163.569, 13.999, 93.655)",
+          "now": "(163.569, 15.504, 93.575)",
+          "fixedTime": 145.879944
+        },
+        {
+          "gone": false,
+          "id": -419046,
+          "target": "TestItem",
+          "trigger": true,
+          "center": "(163.569, 13.999, 93.655)",
+          "now": "(163.569, 13.854, 93.575)",
+          "fixedTime": 146.779953
+        }
+      ]
+    },
+    {
+      "key": "fist_return",
+      "positions": [
+        {
+          "gone": false,
+          "id": 424156,
+          "target": "TimeTrigger_Master1",
+          "trigger": true,
+          "center": "(101.181, 14.833, 136.556)",
+          "now": "(101.181, 17.689, 136.476)",
+          "fixedTime": 147.759949
+        },
+        {
+          "gone": false,
+          "id": 424156,
+          "target": "TimeTrigger_Master1",
+          "trigger": true,
+          "center": "(101.181, 14.833, 136.556)",
+          "now": "(101.181, 14.688, 136.476)",
+          "fixedTime": 148.139954
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 1: Timeline=Timeline_Main_L1_2(Back), HasPlayed=False, CanRepeat=False",
+        "after": "No more states available",
+        "director": "Timeline_Main_L1_2(Back)",
+        "active": true,
+        "played": [
+          true,
+          true
+        ]
+      },
+      "buttonTrace": "L1_Master1_Back1|Ina|I found them—all ten. It wasn’t easy, but I did it.|continue\nL1_Master1_Back2|Master Herran|Hahah... you're more stubborn than you look.|continue\nL1_Master1_Back2|Master Herran|That’s good. You’ll need it.|continue\nL1_Master1_Back3|Ina|So… now will you teach me?|continue\nL1_Master1_Back4|Master Herran|Now… let me show you what you’ve earned.|continue\nL1_Master1_Back4|Master Herran|This is the Fist of the Earth.\nIt strikes not with anger, but with control.|continue\nL1_Master1_Back4|Master Herran|When your mind is clear, your enemies will fall before you.|continue\nL1_Master1_Back4|Master Herran|Use it well. Your journey is only just beginning.|CHOICE Back [Back]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 9.899999999999
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 177.739944,
+        "pos": "(101.144, 15.204, 136.541)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          false,
+          false
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "sword_return",
+      "positions": [
+        {
+          "gone": false,
+          "id": 423180,
+          "target": "TimeTrigger_Master2",
+          "trigger": true,
+          "center": "(37.141, 12.860, 65.089)",
+          "now": "(37.141, 14.882, 65.009)",
+          "fixedTime": 177.839935
+        },
+        {
+          "gone": false,
+          "id": 423180,
+          "target": "TimeTrigger_Master2",
+          "trigger": true,
+          "center": "(37.141, 12.860, 65.089)",
+          "now": "(37.141, 12.715, 65.009)",
+          "fixedTime": 178.159943
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 1: Timeline=Timeline_Main_L1_3(Back), HasPlayed=False, CanRepeat=False",
+        "after": "No more states available",
+        "director": "Timeline_Main_L1_3(Back)",
+        "active": true,
+        "played": [
+          true,
+          true
+        ]
+      },
+      "buttonTrace": "L1_Master2_Back1|Master Kaelen|You return... and you carry Virelith.|continue\nL1_Master2_Back1|Master Kaelen|Impressive. Many have tried. They were not ready. But you... perhaps you are.|continue\nL1_Master2_Back2|Ina|So… now you’ll teach me?|continue\nL1_Master2_Back3|Master Kaelen|Good. You are ready.|continue\nL1_Master2_Back3|Master Kaelen|\"A sword is not swung with strength. It is guided with intention. Let it move like wind—strike like lightning.\"|continue\nL1_Master2_Back3|Master Kaelen|Take this knowledge. Let your blade speak for you.|CHOICE Back [Back]\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 7.499999999999
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 198.799927,
+        "pos": "(37.130, 12.088, 65.084)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant_use_drop",
+      "result": {
+        "available": true,
+        "item": "Dreamshroom",
+        "entered": true,
+        "before": 5,
+        "selection": "Dreamshroom",
+        "afterUse": 5,
+        "afterDrop": 4,
+        "drops": [
+          {
+            "id": -428988,
+            "tag": "Untagged",
+            "name": "Dreamshroom",
+            "qty": 1,
+            "pos": "(37.130, 12.388, 65.284)"
+          }
+        ],
+        "coinsBefore": 0.0,
+        "coinsAfter": 0.0,
+        "hpBefore": 100.0,
+        "hpAfter": 100.0,
+        "maxBefore": 100.0,
+        "maxAfter": 100.0,
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ]
+      }
+    },
+    {
+      "key": "recollect_Dreamshroom",
+      "target": {
+        "id": -428988,
+        "tag": "Untagged",
+        "name": "Dreamshroom",
+        "qty": 1,
+        "pos": "(37.130, 12.388, 65.284)"
+      },
+      "before": {
+        "scene": "Level1",
+        "fixedTime": 200.519928,
+        "pos": "(37.130, 12.088, 65.084)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=4",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 201.759933,
+        "pos": "(37.106, 14.642, 65.221)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      },
+      "originalObjectRemains": false,
+      "positions": [
+        {
+          "gone": false,
+          "id": -428988,
+          "target": "Dreamshroom",
+          "trigger": true,
+          "center": "(37.130, 12.388, 65.284)",
+          "now": "(37.130, 18.601, 65.204)",
+          "fixedTime": 200.95993
+        }
+      ]
+    },
+    {
+      "key": "sword_use",
+      "result": {
+        "available": true,
+        "item": "Sword",
+        "entered": true,
+        "before": 1,
+        "selection": "Sword",
+        "afterUse": 1,
+        "afterDrop": 1,
+        "drops": [],
+        "coinsBefore": 0.0,
+        "coinsAfter": 0.0,
+        "hpBefore": 100.0,
+        "hpAfter": 100.0,
+        "maxBefore": 100.0,
+        "maxAfter": 100.0,
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ]
+      }
+    },
+    {
+      "key": "gem_use_drop",
+      "result": {
+        "available": false
+      }
+    },
+    {
+      "key": "real_consumable",
+      "result": {
+        "available": false
+      }
+    },
+    {
+      "key": "shop_contents",
+      "result": {
+        "present": true,
+        "open": false,
+        "products": [
+          {
+            "name": "Bread",
+            "id": 1,
+            "qty": 1,
+            "price": 5
+          },
+          {
+            "name": "Sword Skill",
+            "id": 2,
+            "qty": 1,
+            "price": 10
+          },
+          {
+            "name": "Health Potion",
+            "id": 3,
+            "qty": 1,
+            "price": 15
+          },
+          {
+            "name": "Energy Potion",
+            "id": 4,
+            "qty": 1,
+            "price": 15
+          }
+        ]
+      }
+    },
+    {
+      "key": "shop_isolated_button_with_actual_balance",
+      "result": {
+        "alreadyOpen": false,
+        "selected": "Bread",
+        "price": 5,
+        "before": 0.0,
+        "after": 0.0,
+        "quantityBefore": 0,
+        "quantityAfter": 0
+      }
+    },
+    {
+      "key": "marro_cancel",
+      "positions": [
+        {
+          "gone": false,
+          "id": 423774,
+          "target": "TimeTrigger_DockMerchant",
+          "trigger": true,
+          "center": "(26.754, 8.431, 275.547)",
+          "now": "(26.754, 10.869, 275.467)",
+          "fixedTime": 203.09993
+        },
+        {
+          "gone": false,
+          "id": 423774,
+          "target": "TimeTrigger_DockMerchant",
+          "trigger": true,
+          "center": "(26.754, 8.431, 275.547)",
+          "now": "(26.754, 8.286, 275.467)",
+          "fixedTime": 203.779922
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_L1_DockMerchants, HasPlayed=False, CanRepeat=True",
+        "after": "State 0: Timeline=Timeline_L1_DockMerchants, HasPlayed=False, CanRepeat=True",
+        "director": "Timeline_L1_DockMerchants",
+        "active": true,
+        "played": [
+          false
+        ]
+      },
+      "buttonTrace": "L1_Start1|Marro|So... you’re the girl the whole island whispers about.|continue\nL1_Start2|Ina|I need passage. |continue\nL1_Start3|Marro|Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.|continue\nL1_Start4|Ina|How much?|continue\nL1_Start5|Marro|Fifty gold coins.\nNo haggling. No favors. No tales of destiny.|CHOICE Cancel [Accept,Cancel]\nCancel|Ina|I… I don’t have enough yet.|CHOICE Back [Back]\nCancel2|Marro|Then come back when you do.|continue\nCancel2|Marro|The sea waits for no one—but I might.|continue\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 13.016666666666
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 227.379913,
+        "pos": "(26.751, 7.584, 275.725)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "marro_fare",
+      "positions": [
+        {
+          "gone": false,
+          "id": 423774,
+          "target": "TimeTrigger_DockMerchant",
+          "trigger": true,
+          "center": "(26.754, 8.431, 275.547)",
+          "now": "(26.754, 10.869, 275.467)",
+          "fixedTime": 227.439926
+        },
+        {
+          "gone": false,
+          "id": 423774,
+          "target": "TimeTrigger_DockMerchant",
+          "trigger": true,
+          "center": "(26.754, 8.431, 275.547)",
+          "now": "(26.754, 8.286, 275.467)",
+          "fixedTime": 228.039917
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_L1_DockMerchants, HasPlayed=False, CanRepeat=True",
+        "after": "State 0: Timeline=Timeline_L1_DockMerchants, HasPlayed=False, CanRepeat=True",
+        "director": "Timeline_L1_DockMerchants",
+        "active": true,
+        "played": [
+          false
+        ]
+      },
+      "buttonTrace": "L1_Start1|Marro|So... you’re the girl the whole island whispers about.|continue\nL1_Start2|Ina|I need passage. |continue\nL1_Start3|Marro|Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.|continue\nL1_Start4|Ina|How much?|continue\nL1_Start5|Marro|Fifty gold coins.\nNo haggling. No favors. No tales of destiny.|CHOICE Accept [Accept,Cancel]\nAccept|Ina|Here. Fifty gold. Now take me across.|CHOICE Go [Go]\nAccept2|Marro|Very well. Get aboard.|continue\nAccept2|Marro|No turning back once we set off.|continue\n",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 13.016666666666
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 249.9799,
+        "pos": "(26.832, 7.584, 275.471)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "ending_trigger_position_assisted",
+      "positions": [
+        {
+          "gone": false,
+          "id": 421466,
+          "target": "TimeTrigger_Ending",
+          "trigger": true,
+          "center": "(29.465, 9.804, 292.181)",
+          "now": "(29.465, 15.582, 292.101)",
+          "fixedTime": 250.119919
+        },
+        {
+          "gone": false,
+          "id": 421466,
+          "target": "TimeTrigger_Ending",
+          "trigger": true,
+          "center": "(29.465, 9.804, 292.181)",
+          "now": "(29.465, 9.659, 292.101)",
+          "fixedTime": 250.7799
+        }
+      ],
+      "gate": {
+        "inZone": true,
+        "before": "State 0: Timeline=Timeline_L1_Ending, HasPlayed=False, CanRepeat=False",
+        "after": "No more states available",
+        "director": "Timeline_L1_Ending",
+        "active": true,
+        "played": [
+          true
+        ]
+      },
+      "buttonTrace": "",
+      "lastSample": {
+        "state": "Paused",
+        "directorTime": 0.0,
+        "duration": 17.599999999999
+      },
+      "after": {
+        "scene": "Level1",
+        "fixedTime": 271.4399,
+        "pos": "(29.527, 4.839, 292.261)",
+        "slots": [
+          "Sword=1",
+          "Luminseeds=5",
+          "Dreamshroom=5",
+          "Test=1"
+        ],
+        "pages": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "wallet": 0.0,
+        "bag": false,
+        "shop": false,
+        "fistHUD": [
+          true,
+          true
+        ],
+        "swordHUD": [
+          true,
+          true
+        ],
+        "weapons": [
+          "FistManager=True",
+          "SwordManager=True",
+          "BowArrowManager=True",
+          "ThrowManager=True",
+          "MagicAttackManager=True"
+        ],
+        "quests": [
+          {
+            "id": "M01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S01",
+            "status": "NotStarted",
+            "objectives": []
+          },
+          {
+            "id": "S02",
+            "status": "NotStarted",
+            "objectives": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "isolated_shop_dialogue",
+      "result": {
+        "method": "isolated serialized Shop_Intro and authored choices",
+        "before": {
+          "scene": "Level1",
+          "pos": "(29.527, 4.839, 292.261)",
+          "player": 423104,
+          "cc": true,
+          "canMove": true,
+          "scale": 1.0,
+          "fixedTime": 271.7999,
+          "currentWeapon": 0,
+          "weapons": [
+            "FistManager=True",
+            "SwordManager=True",
+            "BowArrowManager=True",
+            "ThrowManager=True",
+            "MagicAttackManager=True"
+          ],
+          "fistHUD": [
+            true,
+            true
+          ],
+          "swordHUD": [
+            true,
+            true
+          ],
+          "wallet": 0.0,
+          "prefCoin": -1.0,
+          "bag": false,
+          "shop": false,
+          "slots": [
+            "Sword=1",
+            "Luminseeds=5",
+            "Dreamshroom=5",
+            "Test=1"
+          ],
+          "pages": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "quests": [
+            {
+              "id": "M01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S02",
+              "status": "NotStarted",
+              "objectives": []
+            }
+          ],
+          "dialogue": false
+        },
+        "selling": {
+          "scene": "Level1",
+          "pos": "(29.527, 4.839, 292.261)",
+          "player": 423104,
+          "cc": true,
+          "canMove": true,
+          "scale": 0.0,
+          "fixedTime": 273.5799,
+          "currentWeapon": 0,
+          "weapons": [
+            "FistManager=True",
+            "SwordManager=True",
+            "BowArrowManager=True",
+            "ThrowManager=True",
+            "MagicAttackManager=True"
+          ],
+          "fistHUD": [
+            true,
+            true
+          ],
+          "swordHUD": [
+            true,
+            true
+          ],
+          "wallet": 0.0,
+          "prefCoin": -1.0,
+          "bag": true,
+          "shop": false,
+          "slots": [
+            "Sword=1",
+            "Luminseeds=5",
+            "Dreamshroom=5",
+            "Test=1"
+          ],
+          "pages": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "quests": [
+            {
+              "id": "M01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S02",
+              "status": "NotStarted",
+              "objectives": []
+            }
+          ],
+          "dialogue": true
+        },
+        "sellingUI": {
+          "buttons": [],
+          "labels": [
+            "Sword",
+            "An old, weathered sword embedded deep in a stone atop the mountain.",
+            "99.99",
+            "0"
+          ]
+        },
+        "buying": {
+          "alreadyOpen": true,
+          "selected": "Bread",
+          "price": 5,
+          "before": 0.0,
+          "after": 0.0,
+          "quantityBefore": 0,
+          "quantityAfter": 0
+        },
+        "after": {
+          "scene": "Level1",
+          "pos": "(29.527, 4.839, 292.261)",
+          "player": 423104,
+          "cc": true,
+          "canMove": true,
+          "scale": 1.0,
+          "fixedTime": 275.539917,
+          "currentWeapon": 0,
+          "weapons": [
+            "FistManager=True",
+            "SwordManager=True",
+            "BowArrowManager=True",
+            "ThrowManager=True",
+            "MagicAttackManager=True"
+          ],
+          "fistHUD": [
+            true,
+            true
+          ],
+          "swordHUD": [
+            true,
+            true
+          ],
+          "wallet": 0.0,
+          "prefCoin": -1.0,
+          "bag": false,
+          "shop": false,
+          "slots": [
+            "Sword=1",
+            "Luminseeds=5",
+            "Dreamshroom=5",
+            "Test=1"
+          ],
+          "pages": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "quests": [
+            {
+              "id": "M01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S01",
+              "status": "NotStarted",
+              "objectives": []
+            },
+            {
+              "id": "S02",
+              "status": "NotStarted",
+              "objectives": []
+            }
+          ],
+          "dialogue": false
+        }
+      }
+    }
+  ],
+  "final": {
+    "scene": "Level1",
+    "fixedTime": 275.5999,
+    "pos": "(29.527, 4.839, 292.261)",
+    "slots": [
+      "Sword=1",
+      "Luminseeds=5",
+      "Dreamshroom=5",
+      "Test=1"
+    ],
+    "pages": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "wallet": 0.0,
+    "bag": false,
+    "shop": false,
+    "fistHUD": [
+      true,
+      true
+    ],
+    "swordHUD": [
+      true,
+      true
+    ],
+    "weapons": [
+      "FistManager=True",
+      "SwordManager=True",
+      "BowArrowManager=True",
+      "ThrowManager=True",
+      "MagicAttackManager=True"
+    ],
+    "quests": [
+      {
+        "id": "M01",
+        "status": "NotStarted",
+        "objectives": []
+      },
+      {
+        "id": "S01",
+        "status": "NotStarted",
+        "objectives": []
+      },
+      {
+        "id": "S02",
+        "status": "NotStarted",
+        "objectives": []
+      }
+    ]
+  },
+  "console": {
+    "logs": [
+      "TW004 bridge connected: True",
+      ">>> TryPlayTimeline called",
+      "Playing timeline at index: 0",
+      ">>> TryPlayTimeline called",
+      "Checking if quest M01 is completed: False",
+      "Quest M01 completed: False, required: False",
+      "Playing timeline at index: 1",
+      "Play!",
+      "Player tries to pick up: Sword, Quantity: 1",
+      "Quantity: 1",
+      "Item picked up",
+      "Player tries to pick up: Luminseeds, Quantity: 1",
+      "Quantity: 2",
+      "Quantity: 3",
+      "Quantity: 4",
+      "Quantity: 5",
+      "Player tries to pick up: Dreamshroom, Quantity: 1",
+      "Player tries to pick up: Test, Quantity: 1",
+      "Checking if quest S11 is completed: False",
+      "Quest S11 completed: False, required: False",
+      "Playing timeline at index: 0"
+    ],
+    "warningsAndErrors": [
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipeline/Raytracing/Shaders/Reflections/RaytracingReflections.raytrace is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/Debug/GPUInlineDebugDrawer.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/Mesh/Cylinder.fbx is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/ShaderGraph/Water.shadergraph is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/Texture/MoonAlbedo.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Lit/Lit.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/Lighting/VolumetricClouds/VolumetricClouds.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/Texture/DebugFont.tga is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/ShaderGraph/PhysicallyBasedSky.shadergraph is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/GPUDriven/InstanceDataBufferCopyKernels.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ProbeVolumeBlendStates.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/ProbeVolumeCellDilation.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/STP/StpSetup.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeVolumeDebug.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Shaders/CoreCopy.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/2D/Light2D.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/XR/XROcclusionMesh.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/AutodeskInteractive/AutodeskInteractive.shadergraph is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/ScreenSpaceAmbientOcclusion.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/CopyDepth.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/StopNaN.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise256/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Warning",
+        "message": "The referenced script (Unknown) on this Behaviour is missing!\n",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "The referenced script (Unknown) on this Behaviour is missing!\n",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.",
+        "file": "C:/Unity/Game_Final/Assets/Script/UI/NotificationCanvas.cs",
+        "line": 25
+      },
+      {
+        "type": "Warning",
+        "message": "[boat] 未设置码头层级！",
+        "file": "C:/Unity/Game_Final/Assets/Script/BoatSystem/Boat.cs",
+        "line": 242
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/2D/Light2D.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/XR/XROcclusionMesh.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise16/L/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Debug/DebugReplacement.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/AutodeskInteractive/AutodeskInteractive.shadergraph is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/ScreenSpaceAmbientOcclusion.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/CopyDepth.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Shaders/PostProcessing/StopNaN.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.universal/Textures/BlueNoise256/LDR_LLL1_0.png is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/GPUDriven/InstanceDataBufferCopyKernels.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Lighting/ProbeVolume/ProbeVolumeBlendStates.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/ProbeVolumeCellDilation.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/STP/StpSetup.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeVolumeDebug.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot load. Path Packages/com.unity.render-pipelines.core/Shaders/CoreCopy.shader is correct but AssetDatabase cannot load now.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs",
+        "line": 138
+      },
+      {
+        "type": "Error",
+        "message": "Cannot create required material because shader is null",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/Utilities/CoreUtils.cs",
+        "line": 1174
+      },
+      {
+        "type": "Error",
+        "message": "Cannot initialize a LocalKeyword with a null Shader.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/Utilities/Blitter.cs",
+        "line": 162
+      },
+      {
+        "type": "Exception",
+        "message": "MissingReferenceException: The object of type 'UnityEngine.Shader' has been destroyed but you are still trying to access it.",
+        "file": "./Library/PackageCache/com.unity.render-pipelines.core@a2ee32414adf/Runtime/Utilities/Blitter.cs",
+        "line": 162
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "BoxCollider does not support negative scale or size.",
+        "file": "",
+        "line": 0
+      },
+      {
+        "type": "Warning",
+        "message": "Quest S11 not found!",
+        "file": "C:/Unity/Game_Final/Assets/Script/QuestSystem/QuestManager.cs",
+        "line": 49
+      },
+      {
+        "type": "Warning",
+        "message": "Quest S12 not found!",
+        "file": "C:/Unity/Game_Final/Assets/Script/QuestSystem/QuestManager.cs",
+        "line": 49
+      }
+    ]
+  },
+  "routePlayStopped": true,
+  "supplemental": {
+    "submit": {
+      "identity": {
+        "p": "C:/Temp/TW006QA/TideWhispererQA006/Assets",
+        "c": "TW006Acceptance",
+        "play": false,
+        "dirty": false,
+        "scene": "Assets/Scenes/Home.unity"
+      },
+      "error": "{'success': False, 'message': 'Unity plugin session 7f81563f-8d4e-4b1a-a487-4e7e4db517ae disconnected while awaiting command_result', 'data': None, 'error': 'Unity plugin session 7f81563f-8d4e-4b1a-a487-4e7e4db517ae disconnected while awaiting command_result'}",
+      "stopped": true
+    },
+    "loot": {
+      "guard": {
+        "p": "C:/Temp/TW006QA/TideWhispererQA006/Assets",
+        "c": "TW006Acceptance",
+        "play": false,
+        "dirty": false,
+        "scene": "Assets/Scenes/Home.unity"
+      },
+      "error": "{'success': False, 'message': 'Unity plugin session c8272509-a1e4-454d-813e-b82875e38d1d disconnected while awaiting command_result', 'data': None, 'error': 'Unity plugin session c8272509-a1e4-454d-813e-b82875e38d1d disconnected while awaiting command_result'}",
+      "stopped": true
+    },
+    "result": "Both additional attempts disconnected during the transition into Play Mode, before either the Enter test or the wolf test reached its gameplay action. Neither outcome was observed."
+  }
+}

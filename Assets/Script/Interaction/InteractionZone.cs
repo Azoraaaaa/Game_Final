@@ -1,48 +1,40 @@
 using UnityEngine;
 
-public class InteractionZone : MonoBehaviour
+public class InteractionZone : MonoBehaviour, IWorldInteraction
 {
-    [Header("交互设置")]
-    public GameObject hiddenObject; // 要显示的隐藏物体
-    public KeyCode interactKey = KeyCode.E; // 交互按键
-
-    private bool playerInZone = false; // 玩家是否在区域中
+    public GameObject hiddenObject;
+    private bool playerInZone;
+    private Collider zone;
 
     private void Start()
     {
-        if (hiddenObject != null)
-        {
-            hiddenObject.SetActive(false); // 开始时隐藏物体
-        }
+        zone = GetComponent<Collider>();
+        if (hiddenObject != null) hiddenObject.SetActive(false);
+    }
+
+    private void OnEnable() => WorldInteraction.Register(this);
+    private void OnDisable()
+    {
+        WorldInteraction.Unregister(this);
+        playerInZone = false;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            Debug.Log("Player entered interaction zone: " + gameObject.name);
-            // 确保触发器是触发器类型
-            playerInZone = true;
-            UIManager.instance.ShowNotification("Press <b>E</b> to Interact", 2f);
-        }
+        if (other.CompareTag("Player")) playerInZone = true;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerInZone = false;
-        }
+        if (other.CompareTag("Player")) playerInZone = false;
     }
 
-    private void Update()
+    public bool TryGetInteraction(PlayerController player, out Vector3 point, out string prompt)
     {
-        if (playerInZone && Input.GetKeyDown(interactKey))
-        {
-            if (hiddenObject != null)
-            {
-                hiddenObject.SetActive(true); // 显示物体
-            }
-        }
+        point = transform.position;
+        prompt = "E  Interact";
+        return playerInZone && WorldInteraction.StillInside(zone, player) && hiddenObject != null && !hiddenObject.activeSelf;
     }
+
+    public void Interact(PlayerController player) => hiddenObject.SetActive(true);
 }

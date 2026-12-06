@@ -33,24 +33,52 @@ public class QuestManager : MonoBehaviour
         // 初始化任务数据映射
         foreach (var quest in allQuests)
         {
-            questDataMap[quest.questID] = quest;
-            if (!questStatuses.ContainsKey(quest.questID))
+            if (quest == null || string.IsNullOrEmpty(quest.questID))
             {
-                questStatuses[quest.questID] = QuestStatus.NotStarted;
+                Debug.LogWarning("Ignoring an empty quest registration.", this);
+                continue;
             }
+            if (questDataMap.ContainsKey(quest.questID))
+            {
+                Debug.LogWarning($"Ignoring duplicate quest registration: {quest.questID}", this);
+                continue;
+            }
+            questDataMap.Add(quest.questID, quest);
+            questStatuses.Add(quest.questID, QuestStatus.NotStarted);
         }
     }
     
+    public QuestData GetQuestData(string questID)
+    {
+        return !string.IsNullOrEmpty(questID) && questDataMap.TryGetValue(questID, out var quest)
+            ? quest : null;
+    }
+
+    internal string GetChiefProgress(out bool ready)
+    {
+        var game = GameManager.Instance;
+        bool fist = game != null && GetQuestStatus("S11") == QuestStatus.Completed && game.HasLearned(TrainingSkill.Fist);
+        bool sword = game != null && GetQuestStatus("S12") == QuestStatus.Completed && game.HasLearned(TrainingSkill.Sword);
+        ready = fist && sword;
+        if (ready) return "Both masters have taught you. Tell me how your training went.";
+        if (fist) return "You have learned from Herran. Seek out Master Kaelen to finish your sword training.";
+        if (sword) return "You have learned from Kaelen. Seek out Master Herran to finish your fist training.";
+        return "Seek out Master Herran and Master Kaelen and complete their training.";
+    }
+
     // 开始任务
     public bool StartQuest(string questID)
     {
-        if (!questDataMap.ContainsKey(questID))
+        QuestData quest = GetQuestData(questID);
+        if (quest == null)
         {
             Debug.LogWarning($"Quest {questID} not found!");
             return false;
         }
         
-        QuestData quest = questDataMap[questID];
+        QuestStatus status = questStatuses[questID];
+        if (status == QuestStatus.InProgress) return true;
+        if (status == QuestStatus.Completed) return false;
         
         // 检查前置条件
         if (!CheckPrerequisites(quest))
@@ -107,7 +135,7 @@ public class QuestManager : MonoBehaviour
     // 完成任务
     public void CompleteQuest(string questID)
     {
-        if (!questDataMap.ContainsKey(questID))
+        if (!questDataMap.ContainsKey(questID) || questStatuses[questID] == QuestStatus.Completed)
             return;
             
         questStatuses[questID] = QuestStatus.Completed;
@@ -158,7 +186,7 @@ public class QuestManager : MonoBehaviour
     // 获取可用的任务
     public List<QuestData> GetAvailableQuests()
     {
-        return allQuests.Where(q => 
+        return questDataMap.Values.Where(q =>
             GetQuestStatus(q.questID) == QuestStatus.NotStarted && 
             CheckPrerequisites(q)
         ).ToList();
@@ -167,12 +195,12 @@ public class QuestManager : MonoBehaviour
     // 获取进行中的任务
     public List<QuestData> GetActiveQuests()
     {
-        return allQuests.Where(q => GetQuestStatus(q.questID) == QuestStatus.InProgress).ToList();
+        return questDataMap.Values.Where(q => GetQuestStatus(q.questID) == QuestStatus.InProgress).ToList();
     }
     
     // 获取已完成的任务
     public List<QuestData> GetCompletedQuests()
     {
-        return allQuests.Where(q => GetQuestStatus(q.questID) == QuestStatus.Completed).ToList();
+        return questDataMap.Values.Where(q => GetQuestStatus(q.questID) == QuestStatus.Completed).ToList();
     }
-} 
+}

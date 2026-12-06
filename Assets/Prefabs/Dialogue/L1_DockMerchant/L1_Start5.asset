@@ -22,9 +22,15 @@ MonoBehaviour:
   choices:
   - choiceText: Accept
     nextNode: {fileID: 11400000, guid: f5b32bc7c07057547a3eb2e22c147141, type: 2}
-    eventType: 0
-    stringParameter: 
+    eventType: 6
+    stringParameter: '50'
   - choiceText: Cancel
     nextNode: {fileID: 11400000, guid: 8308b44a8b978cf40af5b480f8c12954, type: 2}
     eventType: 0
     stringParameter: 
+  - choiceText: Trade
+    nextNode: {fileID: 0}
+    eventType: 1
+    stringParameter:
+  showPassageBalance: 1
+  finishTimelineOnExit: 1

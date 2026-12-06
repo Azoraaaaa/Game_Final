@@ -573,8 +573,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: ClosePaper2
         m_Mode: 1
         m_Arguments:
@@ -705,8 +705,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: ClosePaper5
         m_Mode: 1
         m_Arguments:
@@ -805,6 +805,7 @@ GameObject:
   - component: {fileID: 1069939478090781362}
   - component: {fileID: 8960766183201732073}
   - component: {fileID: 2906511946750589712}
+  - component: {fileID: 6327681248065292662}
   m_Layer: 5
   m_Name: StoryCanvas
   m_TagString: Untagged
@@ -812,6 +813,30 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6327681248065292662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938778824329226312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 379c725acc284420bd2437fa366e68d8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  papers:
+  - {fileID: 8890734872243499075}
+  - {fileID: 626580253113337803}
+  - {fileID: 6840058351412111911}
+  - {fileID: 2283501931550219054}
+  - {fileID: 2881773142046511987}
+  pageButtons:
+  - {fileID: 3118241767826071097}
+  - {fileID: 3817831602266454640}
+  - {fileID: 4418405483740237753}
+  - {fileID: 2139875960923269270}
+  - {fileID: 5070759577789963794}
 --- !u!224 &8212692191325956698
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1106,8 +1131,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: OpenPaper4
         m_Mode: 1
         m_Arguments:
@@ -1984,8 +2009,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: OpenPaper1
         m_Mode: 1
         m_Arguments:
@@ -2332,8 +2357,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: OpenPaper2
         m_Mode: 1
         m_Arguments:
@@ -2604,8 +2629,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: OpenPaper3
         m_Mode: 1
         m_Arguments:
@@ -2948,8 +2973,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: OpenPaper5
         m_Mode: 1
         m_Arguments:
@@ -3608,8 +3633,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: ClosePaper1
         m_Mode: 1
         m_Arguments:
@@ -4746,8 +4771,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: ClosePaper3
         m_Mode: 1
         m_Arguments:
@@ -4918,8 +4943,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StoryManager, Assembly-CSharp
+      - m_Target: {fileID: 6327681248065292662}
+        m_TargetAssemblyTypeName: StoryCanvasView, Assembly-CSharp
         m_MethodName: ClosePaper4
         m_Mode: 1
         m_Arguments:

@@ -1,89 +1,398 @@
-using Unity.Burst.CompilerServices;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using System.Collections;
-using System.Diagnostics;
 
+[DefaultExecutionOrder(-50)]
 public class UIController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public static UIController instance;
+    public static UIController instance { get; private set; }
 
-    public float coins;
+    [SerializeField, Min(0)] private int coins;
+    private enum PassageState { Unclaimed, Reserved, Paid }
+    [SerializeField] private PassageState passage;
+    public const int PassageFare = 50;
+    internal const string ChiefQuestId = "M01";
+    public int Coins => coins;
+    public bool FareGranted => passage != PassageState.Unclaimed;
+    public bool FarePaid => passage == PassageState.Paid;
+    public int ReservedFare => passage == PassageState.Reserved ? PassageFare : 0;
+    public int SpendableCoins => coins - ReservedFare;
     public GameObject BagScreen;
     public GameObject StoryScreen;
     public GameObject ShopScreen;
 
-    public void Awake()
+    [Header("Run prefabs")]
+    public GameObject inventoryCanvasPrefab;
+    public GameObject storyManagerPrefab;
+    public GameObject storyCanvasPrefab;
+    public GameObject weaponCanvasPrefab;
+    public InventoryController Inventory { get; private set; }
+
+    private readonly HashSet<string> introducedItems = new HashSet<string>();
+    internal bool MarkItemIntroduced(string key) => introducedItems.Add(key);
+
+    private Scene boundScene;
+    private readonly List<GameObject> openPanels = new List<GameObject>(4);
+    private float previousTimeScale;
+    private GameObject previousSelection;
+    private int panelChangeFrame = -1;
+    public static bool BlocksGameplayInput =>
+        (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingDeparture) ||
+        (instance != null && (instance.openPanels.Count != 0 || instance.panelChangeFrame == Time.frameCount));
+
+    private void OnEnable()
     {
-        instance = this;
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        if (instance == null) instance = this;
     }
 
-    void Start()
+    private void OnDisable()
     {
-        Find();
-
-        //SetHUDVisibility(true);
-        BagScreen.SetActive(false);
-        StoryScreen.SetActive(false);
+        if (instance != this) return;
+        ClearPanels();
+        instance = null;
+        boundScene = default;
+        Inventory = null;
+        BagScreen = null;
+        StoryScreen = null;
+        ShopScreen = null;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void BindSceneUI(Scene scene, GameObject inventoryCanvasRoot, GameObject storyCanvasRoot)
     {
-        if(Input.GetKeyDown(KeyCode.Tab))
+        if (instance != this || !scene.IsValid() || scene.buildIndex <= 0) return;
+
+        var localUI = UIManager.instance;
+        if (localUI != null && localUI.gameObject.scene != scene) localUI = null;
+        var shop = localUI != null ? localUI.shopPanel : null;
+        if (shop == null || shop.scene != scene) shop = null;
+        if (localUI != null)
         {
-            InventoryController.instance.ToggleBagScreen();
+            localUI.shopPanel = shop;
+            localUI.bagPanel = inventoryCanvasRoot;
         }
-        if (Input.GetKeyDown(KeyCode.U))
+        if (boundScene == scene && BagScreen == inventoryCanvasRoot &&
+            StoryScreen == storyCanvasRoot && ReferenceEquals(ShopScreen, shop))
         {
+            RestoreCompletedReport();
+            RedeemStoredMoney();
+            return;
+        }
+
+        ClearPanels();
+        boundScene = scene;
+        BagScreen = inventoryCanvasRoot;
+        StoryScreen = storyCanvasRoot;
+        ShopScreen = shop;
+        Inventory = BagScreen != null ? BagScreen.GetComponent<InventoryController>() : null;
+
+        if (BagScreen != null) BagScreen.SetActive(false);
+        if (StoryScreen != null) StoryScreen.SetActive(false);
+        if (ShopScreen != null) ShopScreen.SetActive(false);
+        RestoreCompletedReport();
+        RedeemStoredMoney();
+        RefreshCoinLabels();
+    }
+
+    internal void UnbindSceneUI(Scene scene)
+    {
+        if (boundScene != scene) return;
+        ClearPanels();
+        ShopScreen = null;
+        boundScene = default;
+    }
+
+    // Keep underlying menus open, but let only the top canvas draw and receive clicks.
+    internal void PanelChanged(GameObject panel, bool open)
+    {
+        if (panel == null || !boundScene.IsValid()) return;
+        if (open)
+        {
+            if (openPanels.Contains(panel)) return;
+            if (openPanels.Count == 0)
+            {
+                previousTimeScale = Time.timeScale;
+                previousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            }
+            else SetPanelVisible(openPanels[openPanels.Count - 1], false);
+            openPanels.Add(panel);
+        }
+        else
+        {
+            if (!openPanels.Remove(panel)) return;
+            SetPanelVisible(panel, true);
+        }
+        panelChangeFrame = Time.frameCount;
+        bool hasMenu = openPanels.Count > 0;
+        if (hasMenu) SetPanelVisible(openPanels[openPanels.Count - 1], true);
+        if (EventSystem.current != null)
+        {
+            var focus = !hasMenu && previousSelection != null && previousSelection.activeInHierarchy ? previousSelection : null;
+            EventSystem.current.SetSelectedGameObject(focus);
+        }
+        if (!hasMenu) previousSelection = null;
+        Time.timeScale = hasMenu ? 0f : previousTimeScale;
+        Cursor.lockState = hasMenu ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = hasMenu;
+    }
+
+    private static void SetPanelVisible(GameObject panel, bool visible)
+    {
+        if (panel == null) return;
+        if (panel.TryGetComponent<Canvas>(out var canvas)) canvas.enabled = visible;
+        if (panel.TryGetComponent<GraphicRaycaster>(out var raycaster)) raycaster.enabled = visible;
+    }
+
+    private void ClearPanels()
+    {
+        foreach (var panel in openPanels) SetPanelVisible(panel, true);
+        openPanels.Clear();
+        previousSelection = null;
+        panelChangeFrame = -1;
+    }
+
+    private void HandleEscape()
+    {
+        var pause = InputManager.Instance;
+        if (openPanels.Count == 0)
+        {
+            if (pause != null && Time.timeScale > 0f) pause.SetUIMode();
+            return;
+        }
+        var top = openPanels[openPanels.Count - 1];
+        if (top == BagScreen) Inventory.SetBagOpen(false);
+        else if (top == StoryScreen) StoryManager.instance.ToggleStoryScreen();
+        else if (top == ShopScreen) CloseShop();
+        else if (pause != null) pause.SetGameMode();
+    }
+
+    private void Update()
+    {
+        if (instance != this || SceneManager.GetActiveScene() != boundScene) return;
+
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingDeparture)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                panelChangeFrame = Time.frameCount;
+                TimelineManager.Instance.InterruptDeparture();
+            }
+            return;
+        }
+        if (keyboard.escapeKey.wasPressedThisFrame)
+        {
+            HandleEscape();
+            return;
+        }
+        if (openPanels.Count == 0 && Time.timeScale == 0f) return;
+        if (keyboard.tabKey.wasPressedThisFrame && Inventory != null)
+            Inventory.ToggleBagScreen();
+        else if (keyboard.uKey.wasPressedThisFrame && StoryScreen != null && StoryManager.instance != null)
             StoryManager.instance.ToggleStoryScreen();
-        }
 
-        if(Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            SceneManager.LoadScene(2);
-        }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+            GameManager.Instance.LoadDebugScene(2);
         if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            SceneManager.LoadScene(3);
-        }
+            GameManager.Instance.LoadDebugScene(3);
+#endif
+    }
 
-    }
-    public void SaveCoins()
+    private void SetCoins(int value, bool itemsChanged = false)
     {
-        PlayerPrefs.SetFloat("coinNum", coins);
+        coins = value;
+        RefreshCoinLabels();
+        if (itemsChanged) Inventory.NotifyItemsChanged();
     }
+
+    private void RefreshCoinLabels()
+    {
+        if (Inventory != null) ShowBalance(Inventory.CoinsText);
+        if (ShopScreen != null && ShopScreen.TryGetComponent<ShopController>(out var shop))
+            ShowBalance(shop.CoinsText);
+    }
+
+    internal void ShowBalance(TextMeshProUGUI label)
+    {
+        if (label == null) return;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 12f;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.text = $"Spendable: {SpendableCoins}\nReserved fare: {ReservedFare}";
+    }
+
+    private QuestManager Level1Quests
+    {
+        get
+        {
+            var quests = QuestManager.Instance;
+            return instance == this && boundScene == SceneManager.GetActiveScene() &&
+                boundScene.path == "Assets/Scenes/Level1.unity" && quests != null &&
+                quests.gameObject.scene == boundScene ? quests : null;
+        }
+    }
+
+    private void RestoreCompletedReport()
+    {
+        var quests = Level1Quests;
+        if (!FareGranted && quests != null && quests.GetQuestStatus(ChiefQuestId) == QuestStatus.Completed)
+            TrySettleTrainingReport(quests.GetQuestData(ChiefQuestId), out _);
+    }
+
+    internal bool TrySettleTrainingReport(QuestData report, out string reason)
+    {
+        reason = "Your training report is unavailable. Return to the Chief in the village.";
+        var quests = Level1Quests;
+        if (quests == null || report == null || quests.GetQuestData(ChiefQuestId) != report) return false;
+
+        var status = quests.GetQuestStatus(ChiefQuestId);
+        if (status == QuestStatus.InProgress)
+        {
+            reason = quests.GetChiefProgress(out bool ready);
+            if (!ready) return false;
+        }
+        else if (status != QuestStatus.Completed) return false;
+
+        if (!FareGranted)
+        {
+            if (coins > int.MaxValue - PassageFare)
+            {
+                reason = $"Make room in your wallet for the {PassageFare} gold boat fare and return to the Chief.";
+                return false;
+            }
+            // CompleteQuest sets the status before notifying the quest UI and map.
+            // Those observers must see the new balance and the matching receipt together.
+            coins += PassageFare;
+            passage = PassageState.Reserved;
+        }
+        if (status == QuestStatus.InProgress) quests.CompleteQuest(ChiefQuestId);
+        RefreshCoinLabels();
+        reason = null;
+        return true;
+    }
+
+    private bool HasReportedTraining(out string reason)
+    {
+        var quests = Level1Quests;
+        reason = "Return to the village and report your training to the Chief before boarding.";
+        return quests != null && quests.GetQuestStatus(ChiefQuestId) == QuestStatus.Completed;
+    }
+
+    internal bool TryPayFare(int quotedPrice, out string reason)
+    {
+        if (!HasReportedTraining(out reason)) return false;
+        if (FarePaid)
+        {
+            reason = "Your passage is already paid. You can board the boat.";
+            return false;
+        }
+        if (quotedPrice != PassageFare)
+        {
+            reason = "The fare quote is no longer valid. Ask Marro for a new quote.";
+            return false;
+        }
+        if (passage != PassageState.Reserved)
+        {
+            reason = $"Return to the Chief to collect the {PassageFare} gold reserved for your passage.";
+            return false;
+        }
+        if (coins < PassageFare)
+        {
+            reason = $"Your wallet is short of the reserved fare by {PassageFare - coins} gold. Collect it and return to Marro.";
+            return false;
+        }
+        passage = PassageState.Paid;
+        SetCoins(coins - PassageFare);
+        reason = null;
+        return true;
+    }
+
+    internal bool CanDepartLevel1(out string reason)
+    {
+        if (!HasReportedTraining(out reason)) return false;
+        if (!FarePaid)
+        {
+            reason = FareGranted
+                ? $"Speak to Marro at the dock and pay the {PassageFare} gold fare before boarding."
+                : "Collect your boat fare from the Chief in the village, then pay Marro at the dock.";
+            return false;
+        }
+        reason = null;
+        return true;
+    }
+
+    public bool TryCreditCoins(int amount)
+    {
+        if (instance != this || amount <= 0 || amount > int.MaxValue - coins) return false;
+        SetCoins(coins + amount);
+        return true;
+    }
+
+    private void RedeemStoredMoney()
+    {
+        if (Inventory == null) return;
+        int redeemed = Inventory.TakeStoredMoney(int.MaxValue - coins);
+        if (redeemed > 0) SetCoins(coins + redeemed, true);
+    }
+
+    internal bool TryBuyOne(string itemName, Sprite sprite, string description, int price, out string reason)
+    {
+        reason = "This product is unavailable.";
+        if (instance != this || Inventory == null || price <= 0 || string.IsNullOrEmpty(itemName) ||
+            itemName == InventoryController.MoneyKey || sprite == null) return false;
+        if (SpendableCoins < price)
+        {
+            reason = $"Not enough gold. You have {SpendableCoins} spendable gold. This item costs {price}.";
+            if (ReservedFare > 0) reason += $" The other {ReservedFare} gold is reserved for Marro's boat.";
+            return false;
+        }
+        // Adding a single unit through the normal stacking rules either fits completely or changes nothing.
+        if (Inventory.StoreItems(itemName, 1, sprite, description, "Untagged") != 0)
+        {
+            reason = "Your bag has no room for this item.";
+            return false;
+        }
+        SetCoins(coins - price, true);
+        UIManager.instance?.ShowFirstPickup(itemName, sprite, InventoryController.GetDisplayName(itemName),
+            Inventory.PickupPurpose(itemName, description));
+        reason = null;
+        return true;
+    }
+
+    internal bool TrySellOne(string itemName, int price, out string reason)
+    {
+        reason = "This item is unavailable.";
+        if (instance != this || Inventory == null || price <= 0 || string.IsNullOrEmpty(itemName) ||
+            itemName == InventoryController.MoneyKey) return false;
+        if (price > int.MaxValue - coins)
+        {
+            reason = "Your wallet cannot hold the proceeds.";
+            return false;
+        }
+        if (!Inventory.TryRemoveOne(itemName))
+        {
+            reason = "You no longer have this item.";
+            return false;
+        }
+        SetCoins(coins + price, true);
+        reason = null;
+        return true;
+    }
+
     public void CloseShop()
     {
-        ShopScreen.SetActive(false);
+        if (instance == this && UIManager.instance != null)
+            UIManager.instance.CloseShopPanel();
     }
+
     public void Find()
     {
-        GameObject newBag = GameObject.FindWithTag("BagScreen");
-        if (newBag != null)
-        {
-            BagScreen = newBag;
-            BagScreen.SetActive(false);
-        }
-
-        GameObject newStory = GameObject.FindWithTag("StoryScreen");
-        if (newStory != null)
-        {
-            StoryScreen = newStory;
-            StoryScreen.SetActive(false);
-        }
-    }
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        StartCoroutine(DelayedFind());
-    }
-
-    IEnumerator DelayedFind()
-    {
-        yield return null; // 等待一帧，确保新场景加载完成
-        Find();
+        BindSceneUI(SceneManager.GetActiveScene(), DontDestroy.GetRunObject(DontDestroy.InventorySlot),
+            DontDestroy.GetRunObject(DontDestroy.StoryCanvasSlot));
     }
 }

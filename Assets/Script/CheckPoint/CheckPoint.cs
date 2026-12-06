@@ -13,11 +13,10 @@ public class CheckPoint : MonoBehaviour
         {
             if(PlayerPrefs.GetString(SceneManager.GetActiveScene().name + "_cp") == cpName)
             {
-                PlayerController.instance.GetComponent<CharacterController>().enabled = false;
-                PlayerController.instance.transform.position = transform.position;
-                PlayerController.instance.transform.rotation = transform.rotation;
+                var player = PlayerController.instance;
+                if (player == null || player.gameObject.scene != gameObject.scene) return;
+                player.Relocate(transform.position, transform.rotation);
                 Debug.Log("Player starting at " + cpName);
-                PlayerController.instance.GetComponent<CharacterController>().enabled = true;
             }
         }
     }

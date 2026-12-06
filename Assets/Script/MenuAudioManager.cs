@@ -10,7 +10,7 @@ public class MenuAudioManager : MonoBehaviour
     public static MenuAudioManager instance;
     private void Awake()
     {
-        if (instance == null)
+        if (instance == null || !instance.isActiveAndEnabled)
         {
             instance = this;
         }

@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
 
     Animator anim;
     CharacterController CC;
+    private Vector3 spawnPosition;
+    private Quaternion spawnRotation;
 
     public bool canMove;
 
@@ -53,20 +55,56 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        CC = GetComponent<CharacterController>();
+        if (activeWeapon == null) currentWeapon = -1;
+        spawnPosition = transform.position;
+        spawnRotation = transform.rotation;
+    }
+
+    private void OnEnable()
+    {
         instance = this;
+    }
+
+    private void OnDisable()
+    {
+        if (instance == this) instance = null;
+    }
+
+    public void Relocate(Vector3 position, Quaternion rotation)
+    {
+        fallingSpeed = 0f;
+        var parent = transform.parent;
+        if (parent != null && parent.TryGetComponent<Boat>(out var boat) &&
+            boat.TryDisembark(this, position, rotation)) return;
+
+        bool restoreController = CC.enabled;
+        if (restoreController) CC.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        if (restoreController) CC.enabled = true;
+    }
+
+    public void RespawnAtStart()
+    {
+        Relocate(spawnPosition, spawnRotation);
     }
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         anim = GetComponent<Animator>();
-        CC = GetComponent<CharacterController>();
         canMove = true; // 默认允许移动
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (UIController.BlocksGameplayInput ||
+            (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingLesson))
+        {
+            anim.SetFloat("Speed", 0);
+            return;
+        }
         PlayerMovement();
         SurfaceCheck();
         //Debug.Log("Player on Surface" + onSurface);
@@ -173,6 +211,54 @@ public class PlayerController : MonoBehaviour
     {
         CC.enabled = hasControl;
     }
+
+    internal static bool WeaponAttackPressed()
+    {
+        return !UIController.BlocksGameplayInput && Input.GetMouseButtonDown(0) &&
+               (TimelineManager.Instance == null || !TimelineManager.Instance.IsPlayingLesson) &&
+               (DialogueManager.Instance == null || !DialogueManager.Instance.IsQuestReminder);
+    }
+
+    private Weapon TrainingWeapon(TrainingSkill skill)
+    {
+        int index = (int)skill;
+        return index >= 0 && index < allWeapons.Count ? allWeapons[index] : null;
+    }
+
+    internal bool HasTrainingWeapon(TrainingSkill skill)
+    {
+        var weapon = TrainingWeapon(skill);
+        if (weapon == null) return false;
+        if (skill == TrainingSkill.Fist)
+            return weapon.TryGetComponent<FistFight>(out var fist) && fist.anim != null;
+        return skill == TrainingSkill.Sword && weapon.TryGetComponent<SwordManager>(out var sword) &&
+               sword.playerCon == this && sword.anim != null && sword.sword != null &&
+               sword.sword.TryGetComponent<Collider>(out _);
+    }
+
+    internal void SetTrainingWeaponUnlocked(TrainingSkill skill, bool learned)
+    {
+        var weapon = TrainingWeapon(skill);
+        if (weapon == null) return;
+        weapon.isUnlocked = learned;
+        if (learned) return;
+        if (weapon.gameObject.activeSelf)
+        {
+            weapon.GetComponent<IWeaponHandler>()?.QuitWeapon();
+            weapon.gameObject.SetActive(false);
+        }
+        if (activeWeapon == weapon)
+        {
+            activeWeapon = null;
+            currentWeapon = -1;
+        }
+    }
+
+    internal bool IsTrainingWeaponEquipped(TrainingSkill skill)
+    {
+        return activeWeapon != null && activeWeapon == TrainingWeapon(skill) && activeWeapon.isUnlocked;
+    }
+
     public void SwitchWeaponTo(int weaponIndex)
     {
         if (weaponIndex == currentWeapon && activeWeapon != null)

@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.Playables;
+using System.Collections.Generic;
 
 [System.Serializable]
 public class TimelineState
 {
     public PlayableDirector timeline;
+    public bool isLevel1Departure;
     public bool canRepeat = false;
     public bool hasPlayed = false;
     public string requiredItemId = "";
@@ -17,12 +19,74 @@ public class TimelineCondition : MonoBehaviour
     public TimelineState[] timelineStates;
     private int currentStateIndex = 0;
 
+    [Header("Quest conversation")]
+    [SerializeField] private QuestData offeredQuest;
+    [SerializeField] private PlayableDirector introduction;
+    [SerializeField] private DialogueNode inProgressDialogue;
+    [SerializeField] private DialogueNode completedDialogue;
+    [SerializeField] private bool showInventoryProgress;
+    [SerializeField] private PlayableDirector lesson;
+    [SerializeField] private DialogueNode paidPassageDialogue;
+
+    private const string FistQuestId = "S11";
+    private const string SwordQuestId = "S12";
+
+    internal bool IsInteractionAvailable()
+    {
+        var manager = TimelineManager.Instance;
+        var dialogue = DialogueManager.Instance;
+        if (manager == null || manager.IsPlayingLesson || manager.IsPlayingDeparture ||
+            (dialogue != null && dialogue.dialogueBox.activeInHierarchy)) return false;
+        if (offeredQuest != null)
+        {
+            if (dialogue == null || introduction == null || !introduction.isActiveAndEnabled ||
+                introduction.state == PlayState.Playing) return false;
+            var status = QuestManager.Instance != null ? QuestManager.Instance.GetQuestStatus(offeredQuest.questID) : QuestStatus.NotStarted;
+            if (status == QuestStatus.InProgress) return inProgressDialogue != null;
+            if (status == QuestStatus.Completed) return completedDialogue != null;
+            return introduction.playableAsset != null;
+        }
+        if (paidPassageDialogue != null && UIController.instance != null && UIController.instance.FarePaid)
+            return dialogue != null;
+        for (int i = currentStateIndex; timelineStates != null && i < timelineStates.Length; i++)
+        {
+            var state = timelineStates[i];
+            if (state == null || state.timeline == null || !state.timeline.isActiveAndEnabled ||
+                state.timeline.playableAsset == null || state.timeline.state == PlayState.Playing) continue;
+            // The boat also handles ineligible players by giving the next step.
+            if (state.isLevel1Departure || CanPlayState(state)) return true;
+        }
+        return false;
+    }
+
     public bool TryPlayTimeline()
     {
+        var manager = TimelineManager.Instance;
+        if (manager != null && (manager.IsPlayingLesson || manager.IsPlayingDeparture))
+            return false;
+        if (offeredQuest != null)
+            return TryQuestConversation();
+        if (paidPassageDialogue != null && UIController.instance != null && UIController.instance.FarePaid)
+        {
+            var dialogue = DialogueManager.Instance;
+            if (dialogue == null || dialogue.dialogueBox.activeInHierarchy) return false;
+            dialogue.StartQuestReminder(paidPassageDialogue, null);
+            return true;
+        }
+
         Debug.Log(">>> TryPlayTimeline called");
 
         if (currentStateIndex >= timelineStates.Length)
             return false;
+
+        var state = timelineStates[currentStateIndex];
+        if (state.isLevel1Departure)
+        {
+            string reason = "The departure timeline is unavailable. Try the boat again.";
+            if (manager != null && manager.TryPlayDeparture(state.timeline, out reason)) return true;
+            if (UIManager.instance != null) UIManager.instance.ShowNotification(reason, 4f);
+            return false;
+        }
 
         // 尝试播放当前状态
         if (CanPlayCurrentTimeline())
@@ -36,6 +100,146 @@ public class TimelineCondition : MonoBehaviour
             Debug.Log($"Current state {currentStateIndex} cannot play, trying to advance...");
             return TryAdvanceToNextPlayableState();
         }
+    }
+
+    private bool TryQuestConversation()
+    {
+        var dialogue = DialogueManager.Instance;
+        if (dialogue == null || dialogue.dialogueBox.activeInHierarchy ||
+            introduction == null || introduction.state == PlayState.Playing)
+            return false;
+
+        var status = QuestManager.Instance != null
+            ? QuestManager.Instance.GetQuestStatus(offeredQuest.questID)
+            : QuestStatus.NotStarted;
+        if (status == QuestStatus.NotStarted || status == QuestStatus.Failed)
+        {
+            if (TimelineManager.Instance == null) return false;
+            // Recreate dialogue clips on a retry, including their per-graph played flags.
+            introduction.Stop();
+            introduction.time = 0;
+            TimelineManager.Instance.Play(introduction);
+            return true;
+        }
+
+        var node = status == QuestStatus.InProgress ? inProgressDialogue : completedDialogue;
+        if (node == null) return false;
+        if (status == QuestStatus.InProgress && showInventoryProgress)
+        {
+            string progress = GetInventoryProgress(out bool ready);
+            if (ready) dialogue.StartQuestReminder(node, progress, "Confirm delivery", ConfirmTraining);
+            else dialogue.StartQuestReminder(node, progress);
+        }
+        else if (offeredQuest.questID == UIController.ChiefQuestId)
+        {
+            if (status == QuestStatus.Completed) ReportTraining();
+            else
+            {
+                string progress = QuestManager.Instance.GetChiefProgress(out bool ready);
+                if (ready) dialogue.StartQuestReminder(node, progress, "Report training", ReportTraining);
+                else dialogue.StartQuestReminder(node, progress);
+            }
+        }
+        else dialogue.StartQuestReminder(node, null);
+        return true;
+    }
+
+    private string GetInventoryProgress(out bool ready)
+    {
+        ready = false;
+        var inventory = InventoryController.instance;
+        if (inventory == null) return "Your inventory is unavailable. Check back in a moment.";
+        if (offeredQuest.objectives == null || offeredQuest.objectives.Count == 0)
+            return "The delivery requirements are unavailable.";
+
+        var lines = new List<string>();
+        ready = true;
+        foreach (var objective in offeredQuest.objectives)
+        {
+            if (objective == null || string.IsNullOrEmpty(objective.objectiveID) || objective.requiredAmount <= 0)
+            {
+                ready = false;
+                return "The delivery requirements are unavailable.";
+            }
+            int held = inventory.GetItemCount(objective.objectiveID);
+            int missing = Mathf.Max(0, objective.requiredAmount - held);
+            string line = $"{objective.description}: {held}/{objective.requiredAmount}";
+            if (missing > 0)
+            {
+                line += $" (need {missing} more)";
+                ready = false;
+            }
+            lines.Add(line);
+        }
+        if (ready) lines.Add("You have everything. Ready to deliver.");
+        return string.Join("\n", lines);
+    }
+
+    private bool CanSubmitQuest(out QuestManager quests)
+    {
+        quests = QuestManager.Instance;
+        if (quests == null || offeredQuest == null || quests.GetQuestData(offeredQuest.questID) != offeredQuest)
+        {
+            DialogueManager.Instance.StartQuestReminder(inProgressDialogue, "This quest is unavailable. Please return later.");
+            return false;
+        }
+        QuestStatus status = quests.GetQuestStatus(offeredQuest.questID);
+        if (status == QuestStatus.InProgress) return true;
+        if (status == QuestStatus.Completed)
+            DialogueManager.Instance.StartQuestReminder(completedDialogue, null);
+        else
+            DialogueManager.Instance.StartQuestReminder(inProgressDialogue, "Accept the quest before reporting back.");
+        return false;
+    }
+
+    private void ConfirmTraining()
+    {
+        if (!CanSubmitQuest(out var quests)) return;
+        var dialogue = DialogueManager.Instance;
+        string progress = GetInventoryProgress(out bool ready);
+        if (!ready)
+        {
+            dialogue.StartQuestReminder(inProgressDialogue, progress);
+            return;
+        }
+
+        var game = GameManager.Instance;
+        bool isFist = offeredQuest.questID == FistQuestId;
+        TrainingSkill skill = isFist ? TrainingSkill.Fist : TrainingSkill.Sword;
+        if ((!isFist && offeredQuest.questID != SwordQuestId) || game == null || !game.CanGrantTraining(skill))
+        {
+            dialogue.StartQuestReminder(inProgressDialogue, "Your training equipment is unavailable. Please return later.");
+            return;
+        }
+        var timelines = TimelineManager.Instance;
+        string reason = "The lesson is unavailable. Please return later.";
+        if (timelines == null || !timelines.CanPlayLesson(lesson, out reason))
+        {
+            dialogue.StartQuestReminder(inProgressDialogue, reason);
+            return;
+        }
+
+        if (isFist && !InventoryController.instance.TryConsumeQuestItems(offeredQuest, out reason))
+        {
+            dialogue.StartQuestReminder(inProgressDialogue, reason);
+            return;
+        }
+        game.GrantTraining(skill);
+        quests.CompleteQuest(offeredQuest.questID);
+        if (!timelines.PlayLesson(lesson))
+            dialogue.StartQuestReminder(completedDialogue, "Your training has been recorded. The lesson could not play.");
+    }
+
+    private void ReportTraining()
+    {
+        if (this == null || gameObject.scene != UnityEngine.SceneManagement.SceneManager.GetActiveScene()) return;
+        var wallet = UIController.instance;
+        string reason = "Your wallet is unavailable. Please return to the Chief in a moment.";
+        if (wallet != null && wallet.TrySettleTrainingReport(offeredQuest, out reason))
+            DialogueManager.Instance.StartQuestReminder(completedDialogue,
+                wallet.FarePaid ? "Marro has received your fare. Your boat is ready to board." : null);
+        else
+            DialogueManager.Instance.StartQuestReminder(inProgressDialogue, reason);
     }
 
     private bool TryAdvanceToNextPlayableState()
@@ -82,7 +286,12 @@ public class TimelineCondition : MonoBehaviour
         if (currentStateIndex >= timelineStates.Length)
             return false;
 
-        TimelineState currentState = timelineStates[currentStateIndex];
+        return CanPlayState(timelineStates[currentStateIndex]);
+    }
+
+    private bool CanPlayState(TimelineState currentState)
+    {
+        if (currentState == null || currentState.timeline == null) return false;
 
         // 如果已经播放过且不能重复，返回false
         if (currentState.hasPlayed && !currentState.canRepeat)
@@ -100,7 +309,6 @@ public class TimelineCondition : MonoBehaviour
         if (!string.IsNullOrEmpty(currentState.requiredQuestId))
         {
             bool isCompleted = IsQuestCompleted(currentState.requiredQuestId);
-            Debug.Log($"Quest {currentState.requiredQuestId} completed: {isCompleted}, required: {currentState.isQuestComplete}");
             
             // 如果需要任务完成但未完成，或需要任务未完成但已完成，返回false
             if (currentState.isQuestComplete && !isCompleted)
@@ -124,10 +332,8 @@ public class TimelineCondition : MonoBehaviour
     {
         if (QuestManager.Instance != null)
         {
-            Debug.Log("Checking if quest " + questId + " is completed: " + (QuestManager.Instance.GetQuestStatus(questId) == QuestStatus.Completed));
             return QuestManager.Instance.GetQuestStatus(questId) == QuestStatus.Completed;
         }
-        Debug.LogWarning("QuestManager not found in scene!");
         return false;
     }
 
@@ -145,6 +351,9 @@ public class TimelineCondition : MonoBehaviour
     // 添加一个公共方法来获取当前状态信息（用于调试）
     public string GetCurrentStateInfo()
     {
+        if (offeredQuest != null)
+            return $"{offeredQuest.questID}: {QuestManager.Instance?.GetQuestStatus(offeredQuest.questID)}";
+
         if (currentStateIndex >= timelineStates.Length)
             return "No more states available";
             

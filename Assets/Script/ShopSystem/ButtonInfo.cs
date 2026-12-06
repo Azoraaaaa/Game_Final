@@ -1,8 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
-using System.Collections.Generic;
 
 public class ButtonInfo : MonoBehaviour
 {
@@ -18,19 +16,19 @@ public class ButtonInfo : MonoBehaviour
     public Sprite sprite;
     public string itemDescription;
 
+    internal string DisplayedKey { get; private set; }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    internal void Display(string key, string name, Sprite image, string description, string action)
     {
-        itemImage.sprite = sprite;
-        shopItemName.text = itemName;
-        des.text = itemDescription;
-        PriceText.text = "$" + ShopController.instance.shopItems[2, ItemID].ToString();
+        DisplayedKey = key;
+        itemImage.sprite = image;
+        shopItemName.text = name;
+        des.text = description;
+        PriceText.text = action;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SelectForTrade()
     {
-        
+        GetComponentInParent<ShopController>()?.SelectListing(this);
     }
 }

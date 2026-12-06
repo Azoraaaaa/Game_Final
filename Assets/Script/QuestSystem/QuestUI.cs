@@ -11,6 +11,7 @@ public class QuestUI : MonoBehaviour
     public Transform mainQuestContainer;
     public Transform sideQuestContainer;
     public GameObject questItemPrefab;
+    [SerializeField] private bool showObjectives;
     
     private List<GameObject> activeQuestItems = new List<GameObject>();
     
@@ -58,6 +59,7 @@ public class QuestUI : MonoBehaviour
         if (questItemUI != null)
         {
             questItemUI.SetupQuest(quest);
+            if (showObjectives) questItemUI.ShowObjective();
         }
     }
     
@@ -72,6 +74,8 @@ public class QuestUI : MonoBehaviour
     {
         foreach (var item in activeQuestItems)
         {
+            if (item == null) continue;
+            item.SetActive(false);
             Destroy(item);
         }
         activeQuestItems.Clear();
@@ -108,4 +112,4 @@ public class QuestUI : MonoBehaviour
             questPanel.SetActive(false);
         }
     }
-} 
+}

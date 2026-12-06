@@ -36,12 +36,9 @@ public class HealthSystemSetup : MonoBehaviour
         }
         
         // 检查是否已有PlayerHealthSystem组件
-        PlayerHealthSystem healthSystem = playerController.GetComponent<PlayerHealthSystem>();
-        if (healthSystem == null)
+        if (PlayerHealthSystem.instance == null)
         {
-            // 添加PlayerHealthSystem组件
-            healthSystem = playerController.gameObject.AddComponent<PlayerHealthSystem>();
-            Debug.Log("已自动添加PlayerHealthSystem组件到PlayerController。");
+            new GameObject("HealthController").AddComponent<PlayerHealthSystem>();
         }
         
         // 设置初始值（通过反射或者公共方法）
@@ -61,7 +58,7 @@ public class HealthSystemSetup : MonoBehaviour
 === 健康系统使用说明 ===
 
 1. 基础设置：
-   - 将 PlayerHealthSystem.cs 脚本添加到您的玩家GameObject上
+   - 将 PlayerHealthSystem.cs 脚本添加到独立根对象 HealthController
    - 将 HealthBarUI.cs 脚本添加到UI Canvas上的某个GameObject上
    - 或者使用 HealthSystemSetup.cs 进行自动设置
 

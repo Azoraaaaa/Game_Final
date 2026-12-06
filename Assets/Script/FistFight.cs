@@ -72,7 +72,7 @@ public class FistFight : MonoBehaviour, IWeaponHandler
 
     void FistFightModes()
     {
-        if(Input.GetMouseButtonDown(0))
+        if(PlayerController.WeaponAttackPressed())
         {
             FistFightVal = Random.Range(1, 7);
 

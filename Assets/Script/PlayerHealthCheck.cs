@@ -45,15 +45,9 @@ public class PlayerHealthCheck : MonoBehaviour
         {
             Debug.Log($"✓ PlayerController 实例存在");
             
-            // 检查玩家对象上的组件
-            PlayerHealthSystem healthSystem = PlayerController.instance.GetComponent<PlayerHealthSystem>();
-            if (healthSystem != null)
+            if (GameManager.Instance == null || GameManager.Instance.player != PlayerController.instance.gameObject)
             {
-                Debug.Log($"✓ PlayerController 上有 PlayerHealthSystem 组件");
-            }
-            else
-            {
-                Debug.LogError("✗ PlayerController 上没有 PlayerHealthSystem 组件！");
+                Debug.LogError("GameManager.player 与当前 PlayerController 不一致。");
             }
             
             // 检查玩家对象的 Tag

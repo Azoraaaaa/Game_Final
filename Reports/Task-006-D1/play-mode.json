@@ -1,0 +1,7164 @@
+{
+  "unity": "6000.1.7f1",
+  "branch": "feature/game-flow-fix",
+  "finalProjectFileSHA256": {
+    "Assets/EnemyDrop/meat.prefab": "07e5875cbb842534ca310e5fab0481840dca9552c43dae05e88d2c731c87a4f6",
+    "Assets/EnemyDrop/money_bag.prefab": "6f6b1019bd2a381a3a30f7494849c6eba60494d901d54aa3dde41d20f006564d",
+    "Assets/Prefabs/Dialogue/L1_DockMerchant/L1_Start5.asset": "e2d712016afce0a5b0845f257e838c1a2bcf3a70839cc74ee4d263dbda1d10bc",
+    "Assets/Prefabs/Dialogue/Shop/Shop_Intro.asset": "d8d8c27a92d1868f0426391c68f8b54df12962909962de82768f1e1837b93df2",
+    "Assets/Prefabs/ShopCanvas.prefab": "634f4562e7b42967cf552eff42b600c37c0e79eb897e543d651f84644f004c4e",
+    "Assets/Script/BagSystem/InventoryController.cs": "1cd4620b6f33cc6dae981d07e333418bf913836452ce80a15f8f9fe219e898a4",
+    "Assets/Script/BagSystem/Item.cs": "460bcc6d1df9fdefa01775ccbc9740647b2922160f4602f29b45bb5977653519",
+    "Assets/Script/DialogueSystem/DialogueManager.cs": "3de1f5552fe134a781bbdd31a8abc872c5ccfc1d719ffa35c5090abd3916ef15",
+    "Assets/Script/ShopSystem/ButtonInfo.cs": "4aaa010be50a6b00a534a43e80409d149a082017c07fd20a4b7729cbebf96930",
+    "Assets/Script/ShopSystem/ShopController.cs": "1662fb217eb13492bc61ea2ea2a2c718b8eaa121a15f5f4d9eb3696ad481da08",
+    "Assets/Script/UIController.cs": "f1a04329451c9aa7dcb0dd5484e96d8d8f2423472d164a5c95d9973fa3f8944c",
+    "Assets/Script/UIManager.cs": "1bbcfc305838113c5c04fe8711493dc69527aff8841c7367b7c3b16d614f3e41"
+  },
+  "untouchedSceneSHA256": {
+    "Assets/Scenes/Home.unity": "d5bd8b8f96c8d9391aac74d3d81b7ed0ba6f13faf25451856acbfd1e509d1d19",
+    "Assets/Scenes/Level1.unity": "243f1b29395282fecb6d1bd918a787768f534fae2251b8d9cf71a77d5dfed90c",
+    "Assets/Scenes/Level2.unity": "42bd59dd323ce9ddd110373336b7bb3cb18cedaf6e2fdb79835a3ecb4b02f04a",
+    "Assets/Scenes/Level3.unity": "6cb61c45b75f1bad49d2d5415e14935d2d9ac4a27d66c9bd0313069f9e24e681"
+  },
+  "screenshotsSHA256": {
+    "level1-sell.png": "35e95af1d2a342f854d7ded932ff6e12846e936f843b4e670bbc6e12ec066902",
+    "level1-buy.png": "3a7f2e500ba10233ebcad9e4a06a8c4adc117cfc52a032104eeb8e45b937c0bb",
+    "level2-buy.png": "ffcf3357b3a683960fa2e9189304c73dd3726f8bb0599d94876b474a497f7cb6"
+  },
+  "runs": {
+    "freshStart": [
+      {
+        "step": "wait/Home",
+        "value": {
+          "scene": "Home",
+          "time": 1.0,
+          "wallet": -1,
+          "bagText": "",
+          "shopText": "",
+          "bag": false,
+          "shop": false,
+          "visible": true,
+          "blocked": false,
+          "dialogue": false,
+          "slots": null,
+          "hp": -1.0,
+          "feedback": "",
+          "rows": null
+        }
+      },
+      {
+        "step": "play/final",
+        "value": "Canvas/menu/PlayButton"
+      },
+      {
+        "step": "wait/Level1",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "0",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      },
+      {
+        "step": "snapshot/start",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "0",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      }
+    ],
+    "wolfAndLoot": [
+      {
+        "shot": 1,
+        "nativeMouse": false,
+        "before": 100.0,
+        "after": 50.0,
+        "wolf": 358322,
+        "enemy": "(157.01, 32.96, 231.79)",
+        "player": "(157.97, 31.58, 232.86)",
+        "fire": "(157.50, 33.15, 231.99)",
+        "force": 20.0,
+        "damage": 50.0
+      },
+      {
+        "shot": 2,
+        "nativeMouse": false,
+        "before": 50.0,
+        "after": 0.0,
+        "wolf": 358322,
+        "enemy": "(155.08, 33.15, 232.97)",
+        "player": "(154.13, 31.51, 234.39)",
+        "fire": "(154.76, 33.07, 233.63)",
+        "force": 20.0,
+        "damage": 50.0
+      },
+      {
+        "end": "death",
+        "loot": [
+          {
+            "name": "meat(Clone)",
+            "id": "Meat",
+            "qty": 1,
+            "p": "(155.71, 33.65, 232.33)",
+            "instance": -898444
+          },
+          {
+            "name": "money_bag(Clone)",
+            "id": "Money",
+            "qty": 6,
+            "p": "(156.21, 33.65, 232.33)",
+            "instance": -898470
+          }
+        ]
+      }
+    ],
+    "marroAndTrade": [
+      {
+        "step": "loot/Meat",
+        "value": {
+          "records": [
+            {
+              "instance": -898444,
+              "before": {
+                "scene": "Level1",
+                "time": 1.0,
+                "wallet": 0,
+                "bagText": "0",
+                "shopText": "0",
+                "bag": false,
+                "shop": false,
+                "visible": false,
+                "blocked": false,
+                "dialogue": false,
+                "slots": [],
+                "hp": 90.0,
+                "feedback": "Select an item to buy.",
+                "rows": null
+              }
+            }
+          ],
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Select an item to buy.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "loot/Money",
+        "value": {
+          "alreadyCollected": true,
+          "observed": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Select an item to buy.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "snapshot/paid",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Meat",
+              "qty": 1
+            }
+          ],
+          "hp": 85.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      },
+      {
+        "step": "merchant/TimeTrigger_DockMerchant/Trade",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_DockMerchant",
+              "inside": true
+            },
+            {
+              "node": "L1_Start1",
+              "body": "So... you’re the girl the whole island whispers about.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start2",
+              "body": "I need passage. ",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start3",
+              "body": "Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start4",
+              "body": "How much?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start5",
+              "body": "Fifty gold coins.\nNo haggling. No favors. No tales of destiny.",
+              "choice": "Trade",
+              "options": [
+                "Accept",
+                "Cancel",
+                "Trade"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "rects/BUY",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "scaler": 0.4,
+          "balance": "(1409.79, 813.24, 0.00)",
+          "renderCamera": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "mainGameSize": "(640.00, 480.00)",
+          "screen": [
+            640,
+            480
+          ],
+          "buttons": [
+            {
+              "name": "ShopCanvas/List (2)",
+              "low": "(261.08, 410.54, 0.00)",
+              "high": "(758.12, 581.86, 0.00)",
+              "center": "(509.60, 496.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (2)/Button",
+              "low": "(666.19, 518.99, 0.00)",
+              "high": "(751.49, 578.71, 0.00)",
+              "center": "(708.84, 548.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (3)",
+              "low": "(774.28, 410.54, 0.00)",
+              "high": "(1271.32, 581.86, 0.00)",
+              "center": "(1022.80, 496.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (3)/Button",
+              "low": "(1179.39, 518.99, 0.00)",
+              "high": "(1264.69, 578.71, 0.00)",
+              "center": "(1222.04, 548.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (4)",
+              "low": "(261.08, 222.54, 0.00)",
+              "high": "(758.12, 393.86, 0.00)",
+              "center": "(509.60, 308.20)",
+              "inView": true,
+              "hit": "des",
+              "same": true
+            },
+            {
+              "name": "ShopCanvas/List (4)/Button",
+              "low": "(666.19, 330.99, 0.00)",
+              "high": "(751.49, 390.71, 0.00)",
+              "center": "(708.84, 360.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (5)",
+              "low": "(777.48, 222.54, 0.00)",
+              "high": "(1274.52, 393.86, 0.00)",
+              "center": "(1026.00, 308.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (5)/Button",
+              "low": "(1182.59, 330.99, 0.00)",
+              "high": "(1267.89, 390.71, 0.00)",
+              "center": "(1225.24, 360.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/Close",
+              "low": "(1289.83, 672.41, 0.00)",
+              "high": "(1366.17, 742.39, 0.00)",
+              "center": "(1328.00, 707.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/BuyTab",
+              "low": "(553.20, 621.80, 0.00)",
+              "high": "(757.20, 669.00, 0.00)",
+              "center": "(655.20, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/SellTab",
+              "low": "(778.80, 621.80, 0.00)",
+              "high": "(982.80, 669.00, 0.00)",
+              "center": "(880.80, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/ConfirmTrade",
+              "low": "(1051.60, 143.80, 0.00)",
+              "high": "(1248.40, 192.60, 0.00)",
+              "center": "(1150.00, 168.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            }
+          ]
+        }
+      },
+      {
+        "step": "priceLines/L1",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "balance": "6",
+          "labels": [
+            {
+              "product": "Bread",
+              "price": "5 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Sword Skill",
+              "price": "10 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Health Potion",
+              "price": "15 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Energy Potion",
+              "price": "15 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            }
+          ]
+        }
+      },
+      {
+        "step": "capture/level1-buy",
+        "value": {
+          "bytes": 1672178,
+          "colors": 5642,
+          "state": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Sell",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Meat",
+              "qty": 1
+            }
+          ],
+          "hp": 85.0,
+          "feedback": "Select an item from your bag.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Meat x1",
+              "price": "5 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Meat",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Meat x1",
+              "price": "5 G",
+              "des": "Sell one for 5 gold.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "rects/SELL",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "scaler": 0.4,
+          "balance": "(1409.79, 813.24, 0.00)",
+          "renderCamera": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "mainGameSize": "(640.00, 480.00)",
+          "screen": [
+            640,
+            480
+          ],
+          "buttons": [
+            {
+              "name": "ShopCanvas/List (2)",
+              "low": "(261.08, 410.54, 0.00)",
+              "high": "(758.12, 581.86, 0.00)",
+              "center": "(509.60, 496.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/List (2)/Button",
+              "low": "(666.19, 518.99, 0.00)",
+              "high": "(751.49, 578.71, 0.00)",
+              "center": "(708.84, 548.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/Close",
+              "low": "(1289.83, 672.41, 0.00)",
+              "high": "(1366.17, 742.39, 0.00)",
+              "center": "(1328.00, 707.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/BuyTab",
+              "low": "(553.20, 621.80, 0.00)",
+              "high": "(757.20, 669.00, 0.00)",
+              "center": "(655.20, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/SellTab",
+              "low": "(778.80, 621.80, 0.00)",
+              "high": "(982.80, 669.00, 0.00)",
+              "center": "(880.80, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "ShopCanvas/ConfirmTrade",
+              "low": "(1051.60, 143.80, 0.00)",
+              "high": "(1248.40, 192.60, 0.00)",
+              "center": "(1150.00, 168.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            }
+          ]
+        }
+      },
+      {
+        "step": "capture/level1-sell",
+        "value": {
+          "bytes": 1587012,
+          "colors": 5038,
+          "state": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 11,
+            "bagText": "11",
+            "shopText": "11",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 85.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": []
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 11,
+            "bagText": "11",
+            "shopText": "11",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 85.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": []
+          }
+        }
+      },
+      {
+        "step": "mode/Buy",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 11,
+          "bagText": "11",
+          "shopText": "11",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [],
+          "hp": 85.0,
+          "feedback": "Select an item to buy.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 11,
+            "bagText": "11",
+            "shopText": "11",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 85.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 11,
+            "bagText": "11",
+            "shopText": "11",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 85.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 85.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeKey/shop",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 1
+            }
+          ],
+          "hp": 85.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "hurt/partial",
+        "value": {
+          "before": 85.0,
+          "now": 85.0,
+          "why": "isolate consumable effect when wolf dealt no damage"
+        }
+      },
+      {
+        "step": "tab/open",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 1
+            }
+          ],
+          "hp": 85.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      },
+      {
+        "failed": "useBread/use",
+        "message": "System.Exception: Can't click InventoryCanvas/UseButton\r\n  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__2 (UnityEngine.UI.Button b) [0x00053] in <13687bebe6f74af6b183c2cbce999e1a>:0 \r\n  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__7 () [0x00f1b] in <13687bebe6f74af6b183c2cbce999e1a>:0 ",
+        "history": [],
+        "last": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 1
+            }
+          ],
+          "hp": 85.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      }
+    ],
+    "screenHitTests": [
+      {
+        "context": "Editor callback",
+        "screen": [
+          640,
+          480
+        ],
+        "actualCanvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+        "display": 640,
+        "frame": 50630,
+        "rows": [
+          {
+            "button": "Close",
+            "at": "(1328.00, 707.40)",
+            "top": null,
+            "handler": null,
+            "same": false
+          },
+          {
+            "button": "BuyTab",
+            "at": "(655.20, 645.40)",
+            "top": null,
+            "handler": null,
+            "same": false
+          },
+          {
+            "button": "SellTab",
+            "at": "(880.80, 645.40)",
+            "top": null,
+            "handler": null,
+            "same": false
+          },
+          {
+            "button": "ConfirmTrade",
+            "at": "(1150.00, 168.20)",
+            "top": null,
+            "handler": null,
+            "same": false
+          }
+        ]
+      },
+      {
+        "context": "PlayerLoop coroutine",
+        "screen": [
+          1536,
+          866
+        ],
+        "actualCanvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+        "display": 1536,
+        "frame": 50631,
+        "rows": [
+          {
+            "button": "Close",
+            "at": "(1328.00, 707.40)",
+            "top": "Close",
+            "handler": "Close",
+            "same": true
+          },
+          {
+            "button": "BuyTab",
+            "at": "(655.20, 645.40)",
+            "top": "BuyTab",
+            "handler": "BuyTab",
+            "same": true
+          },
+          {
+            "button": "SellTab",
+            "at": "(880.80, 645.40)",
+            "top": "SellTab",
+            "handler": "SellTab",
+            "same": true
+          },
+          {
+            "button": "ConfirmTrade",
+            "at": "(1150.00, 168.20)",
+            "top": "ConfirmTrade",
+            "handler": "ConfirmTrade",
+            "same": true
+          }
+        ]
+      },
+      {
+        "context": "Canvas.willRenderCanvases",
+        "screen": [
+          1536,
+          866
+        ],
+        "actualCanvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+        "display": 1536,
+        "frame": 50631,
+        "rows": [
+          {
+            "button": "Close",
+            "at": "(1328.00, 707.40)",
+            "top": "Close",
+            "handler": "Close",
+            "same": true
+          },
+          {
+            "button": "BuyTab",
+            "at": "(655.20, 645.40)",
+            "top": "BuyTab",
+            "handler": "BuyTab",
+            "same": true
+          },
+          {
+            "button": "SellTab",
+            "at": "(880.80, 645.40)",
+            "top": "SellTab",
+            "handler": "SellTab",
+            "same": true
+          },
+          {
+            "button": "ConfirmTrade",
+            "at": "(1150.00, 168.20)",
+            "top": "ConfirmTrade",
+            "handler": "ConfirmTrade",
+            "same": true
+          }
+        ]
+      },
+      {
+        "context": "PlayerLoop coroutine",
+        "screen": [
+          1536,
+          866
+        ],
+        "actualCanvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+        "display": 1536,
+        "frame": 50632,
+        "rows": [
+          {
+            "button": "Close",
+            "at": "(1328.00, 707.40)",
+            "top": "Close",
+            "handler": "Close",
+            "same": true
+          },
+          {
+            "button": "BuyTab",
+            "at": "(655.20, 645.40)",
+            "top": "BuyTab",
+            "handler": "BuyTab",
+            "same": true
+          },
+          {
+            "button": "SellTab",
+            "at": "(880.80, 645.40)",
+            "top": "SellTab",
+            "handler": "SellTab",
+            "same": true
+          },
+          {
+            "button": "ConfirmTrade",
+            "at": "(1150.00, 168.20)",
+            "top": "ConfirmTrade",
+            "handler": "ConfirmTrade",
+            "same": true
+          }
+        ]
+      }
+    ],
+    "closeAndConsume": [
+      {
+        "action": "close by real ray",
+        "screen": [
+          1536,
+          866
+        ],
+        "target": "Close",
+        "top": "Close",
+        "matched": true,
+        "before": {
+          "wallet": 6,
+          "shop": true,
+          "bag": false,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        },
+        "after": {
+          "wallet": 6,
+          "shop": false,
+          "bag": false,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 1.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": false
+        }
+      },
+      {
+        "action": "virtual Tab open",
+        "view": {
+          "wallet": 6,
+          "shop": false,
+          "bag": false,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 1.0,
+          "blocked": false,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": false
+        }
+      },
+      {
+        "action": "fallback original bag open method",
+        "view": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        }
+      },
+      {
+        "action": "select actual occupied slot",
+        "screen": [
+          1536,
+          866
+        ],
+        "target": "ItemSlot",
+        "top": "ItemImage",
+        "matched": true,
+        "before": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        },
+        "after": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        }
+      },
+      {
+        "action": "use actual Bread button",
+        "screen": [
+          1536,
+          866
+        ],
+        "target": "UseButton",
+        "top": "UseButton",
+        "matched": true,
+        "before": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 1,
+          "hp": 85.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        },
+        "after": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 0,
+          "hp": 100.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        }
+      },
+      {
+        "action": "virtual Tab close",
+        "view": {
+          "wallet": 6,
+          "shop": false,
+          "bag": true,
+          "bread": 0,
+          "hp": 100.0,
+          "scale": 0.0,
+          "blocked": true,
+          "shopText": "6",
+          "bagText": "6",
+          "shown": true
+        }
+      }
+    ],
+    "walletBoundariesAndTransition": [
+      {
+        "step": "snapshot/after-real-use",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": null
+        }
+      },
+      {
+        "step": "legacy/rebind",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Money",
+                "qty": 11
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          },
+          "twice": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "assetSample/Meat/2",
+        "value": {
+          "asset": "Assets/EnemyDrop/meat.prefab",
+          "setup": true,
+          "now": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "merchant/TimeTrigger_DockMerchant/Trade",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_DockMerchant",
+              "inside": true
+            },
+            {
+              "node": "L1_Start1",
+              "body": "So... you’re the girl the whole island whispers about.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start2",
+              "body": "I need passage. ",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start3",
+              "body": "Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start4",
+              "body": "How much?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start5",
+              "body": "Fifty gold coins.\nNo haggling. No favors. No tales of destiny.",
+              "choice": "Trade",
+              "options": [
+                "Accept",
+                "Cancel",
+                "Trade"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Sell",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 17,
+          "bagText": "17",
+          "shopText": "17",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Meat",
+              "qty": 2
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item from your bag.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Meat x2",
+              "price": "5 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Meat",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Meat x2",
+              "price": "5 G",
+              "des": "Sell one for 5 gold.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x2",
+                "price": "5 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x2",
+                "price": "5 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Meat",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Meat x1",
+              "price": "5 G",
+              "des": "Sell one for 5 gold.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "deplete/Meat",
+        "value": {
+          "testPreparation": "simulate selected stock disappearing before confirmation",
+          "was": 1,
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": []
+          }
+        }
+      },
+      {
+        "step": "confirm/stateChanged",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": []
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "You no longer have this item.",
+            "rows": []
+          }
+        }
+      },
+      {
+        "step": "mode/Buy",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 22,
+          "bagText": "22",
+          "shopText": "22",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "pay/test",
+        "value": {
+          "fixture": "insufficient funds",
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "now": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/noFunds",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "credit/20",
+        "value": {
+          "fixture": true,
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "now": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "fill/full",
+        "value": {
+          "fullStacks": 42,
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/full",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeButton/leave",
+        "value": {
+          "path": "ShopCanvas/Close",
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "cashContact/full",
+        "value": {
+          "fixture": "authored money_bag, kept in overlap until protected ends",
+          "before": 20,
+          "after": 26,
+          "now": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 26,
+            "bagText": "26",
+            "shopText": "26",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "doubleCash/again",
+        "value": {
+          "prep": "two trigger callbacks on same original-prefab copy before delayed Destroy",
+          "pre": 26,
+          "once": 32,
+          "twice": 32,
+          "world": 0,
+          "bag": 0
+        }
+      },
+      {
+        "step": "next/L2",
+        "value": "GameManager.Instance.LoadNextScene"
+      },
+      {
+        "step": "wait/Level2",
+        "value": {
+          "scene": "Level2",
+          "time": 1.0,
+          "wallet": 32,
+          "bagText": "32",
+          "shopText": "32",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 99
+            },
+            {
+              "key": "QA filler",
+              "qty": 4059
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      },
+      {
+        "failed": "merchant/ShopArea/BUY",
+        "message": "System.Exception: Outside trigger\r\n  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__7 () [0x00708] in <6350d9fe166e456eaa8692ec6f46db5b>:0 ",
+        "history": [],
+        "last": {
+          "scene": "Level2",
+          "time": 1.0,
+          "wallet": 32,
+          "bagText": "32",
+          "shopText": "32",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 99
+            },
+            {
+              "key": "QA filler",
+              "qty": 4059
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      }
+    ],
+    "laterShopAndNewRun": [
+      {
+        "step": "merchant/ShopArea/BUY",
+        "value": {
+          "history": [
+            {
+              "trigger": "ShopArea",
+              "inside": true
+            },
+            {
+              "node": "Shop_Intro",
+              "body": "Weclome! Good morrning~Good afternoon~Good evening~~~",
+              "choice": "BUY",
+              "options": [
+                "BUY",
+                "SELL",
+                "Nothing"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Rice",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Bomb Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Book",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Magic",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "priceLines/L2",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "balance": "32",
+          "labels": [
+            {
+              "product": "Rice",
+              "price": "5 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Bomb Skill",
+              "price": "10 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Health Book",
+              "price": "15 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "Energy Magic",
+              "price": "15 G",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            }
+          ]
+        }
+      },
+      {
+        "step": "capture/level2-buy",
+        "value": {
+          "bytes": 1842768,
+          "colors": 5744,
+          "state": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Rice",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Bomb Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Book",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Magic",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeButton/leave",
+        "value": {
+          "path": "All Canvas/ShopCanvas/Close",
+          "after": {
+            "scene": "Level2",
+            "time": 1.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "settle/ShopArea",
+        "value": {
+          "state": "Paused",
+          "time": 0.0,
+          "duration": 4.999999999999,
+          "canRepeat": true
+        }
+      },
+      {
+        "step": "merchant/ShopArea/SELL",
+        "value": {
+          "history": [
+            {
+              "trigger": "ShopArea",
+              "inside": true
+            },
+            {
+              "node": "Shop_Intro",
+              "body": "Weclome! Good morrning~Good afternoon~Good evening~~~",
+              "choice": "SELL",
+              "options": [
+                "BUY",
+                "SELL",
+                "Nothing"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "QA filler x4059",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "priceLines/L2sell",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "balance": "32",
+          "labels": [
+            {
+              "product": "Bread x99",
+              "price": "View",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            },
+            {
+              "product": "QA filler x4059",
+              "price": "View",
+              "lines": 1,
+              "overflow": false,
+              "font": 32.0,
+              "rect": "(x:-44.00, y:-20.00, width:88.00, height:40.00)"
+            }
+          ]
+        }
+      },
+      {
+        "step": "capture/level2-sell",
+        "value": {
+          "bytes": 1799336,
+          "colors": 5399,
+          "state": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "QA filler x4059",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeButton/leave",
+        "value": {
+          "path": "All Canvas/ShopCanvas/Close",
+          "after": {
+            "scene": "Level2",
+            "time": 1.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "home/fromL2",
+        "value": {
+          "before": {
+            "scene": "Level2",
+            "time": 1.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 4059
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": null
+          },
+          "path": "All Canvas/PauseCanvas/BCG/Home"
+        }
+      },
+      {
+        "step": "wait/Home",
+        "value": {
+          "scene": "Home",
+          "time": 1.0,
+          "wallet": -1,
+          "bagText": "",
+          "shopText": "",
+          "bag": false,
+          "shop": false,
+          "visible": true,
+          "blocked": false,
+          "dialogue": false,
+          "slots": null,
+          "hp": 100.0,
+          "feedback": "",
+          "rows": null
+        }
+      },
+      {
+        "step": "parked/actual",
+        "value": {
+          "coins": 32,
+          "oldRunActive": false,
+          "snapshot": {
+            "scene": "Home",
+            "time": 1.0,
+            "wallet": -1,
+            "bagText": "",
+            "shopText": "",
+            "bag": false,
+            "shop": false,
+            "visible": true,
+            "blocked": false,
+            "dialogue": false,
+            "slots": null,
+            "hp": 100.0,
+            "feedback": "",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "play/second",
+        "value": "Canvas/menu/PlayButton"
+      },
+      {
+        "step": "wait/Level1",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "0",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      },
+      {
+        "step": "snapshot/fresh",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "0",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      }
+    ],
+    "protectionAndEdgeCases": [
+      {
+        "step": "loot/Luminseeds",
+        "value": {
+          "records": [
+            {
+              "instance": 342662,
+              "before": {
+                "scene": "Level1",
+                "time": 1.0,
+                "wallet": 6,
+                "bagText": "6",
+                "shopText": "6",
+                "bag": false,
+                "shop": false,
+                "visible": false,
+                "blocked": false,
+                "dialogue": false,
+                "slots": [],
+                "hp": 100.0,
+                "feedback": "Bought 1 Bread for 5 gold.",
+                "rows": null
+              }
+            }
+          ],
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "loot/Dreamshroom",
+        "value": {
+          "records": [
+            {
+              "instance": 342178,
+              "before": {
+                "scene": "Level1",
+                "time": 1.0,
+                "wallet": 6,
+                "bagText": "6",
+                "shopText": "6",
+                "bag": false,
+                "shop": false,
+                "visible": false,
+                "blocked": false,
+                "dialogue": false,
+                "slots": [
+                  {
+                    "key": "Luminseeds",
+                    "qty": 1
+                  }
+                ],
+                "hp": 100.0,
+                "feedback": "Bought 1 Bread for 5 gold.",
+                "rows": null
+              }
+            }
+          ],
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "loot/Sword",
+        "value": {
+          "records": [
+            {
+              "instance": 344458,
+              "before": {
+                "scene": "Level1",
+                "time": 1.0,
+                "wallet": 6,
+                "bagText": "6",
+                "shopText": "6",
+                "bag": false,
+                "shop": false,
+                "visible": false,
+                "blocked": false,
+                "dialogue": false,
+                "slots": [
+                  {
+                    "key": "Luminseeds",
+                    "qty": 1
+                  },
+                  {
+                    "key": "Dreamshroom",
+                    "qty": 1
+                  }
+                ],
+                "hp": 100.0,
+                "feedback": "Bought 1 Bread for 5 gold.",
+                "rows": null
+              }
+            }
+          ],
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "merchant/TimeTrigger_DockMerchant/Trade",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_DockMerchant",
+              "inside": true
+            },
+            {
+              "node": "L1_Start1",
+              "body": "So... you’re the girl the whole island whispers about.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start2",
+              "body": "I need passage. ",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start3",
+              "body": "Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start4",
+              "body": "How much?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start5",
+              "body": "Fifty gold coins.\nNo haggling. No favors. No tales of destiny.",
+              "choice": "Trade",
+              "options": [
+                "Accept",
+                "Cancel",
+                "Trade"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Sell",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 1
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 1
+            },
+            {
+              "key": "Sword",
+              "qty": 1
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item from your bag.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Dreamshroom x1",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Luminseeds x1",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Virelith x1",
+              "price": "View"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Luminseeds",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (3)/Button",
+              "title": "Luminseeds x1",
+              "price": "View",
+              "des": "Training material for Herran. Keep it for delivery.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Training material for Herran. Keep it for delivery.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Dreamshroom",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Dreamshroom x1",
+              "price": "View",
+              "des": "Training material for Herran. Keep it for delivery.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Training material for Herran. Keep it for delivery.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Sword",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (4)/Button",
+              "title": "Virelith x1",
+              "price": "View",
+              "des": "Kaelen needs to see Virelith. Keep the ancient sword.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeButton/leave",
+        "value": {
+          "path": "ShopCanvas/Close",
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "teacher/TimeTrigger_Master1/Find Plants",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_Master1",
+              "inside": true
+            },
+            {
+              "node": "L1_Master1_Start1",
+              "body": "So... the village girl comes knocking. What is it you seek, child?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start2",
+              "body": "I want to become stronger. I need to fight. I need to know.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start3",
+              "body": "Strength isn’t given—it’s earned.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start3",
+              "body": "You say you want to fight, but do you know what it means to carry that power?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start4",
+              "body": "I’m not afraid.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start5",
+              "body": "Good. Then let’s begin.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start5",
+              "body": "In the forest lie two rare plants—Luminseeds and Dreamshrooms. They grow only in the hidden corners of this land.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start5",
+              "body": "Bring me five of each. Let’s see if you have the will to find them.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master1_Start6",
+              "body": "I’ll be back soon. With all of them.",
+              "choice": "Find Plants",
+              "options": [
+                "Find Plants"
+              ]
+            }
+          ],
+          "quests": [
+            "InProgress",
+            "NotStarted"
+          ]
+        }
+      },
+      {
+        "step": "teacher/TimeTrigger_Master2/Find Sword",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_Master2",
+              "inside": true
+            },
+            {
+              "node": "L1_Master2_Start1",
+              "body": "So… you’ve come. I’ve heard of you—Ina, the orphan of the fire night.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start2",
+              "body": "I need to learn the way of the sword. The village elder said you could help me.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start3",
+              "body": "Help? No. A sword does not help. It chooses.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start3",
+              "body": "Before I teach you anything, there is something you must prove.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start3",
+              "body": "High above this land, in the cliffs of Stormspire Peak, lies an ancient blade—Virelith.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start3",
+              "body": "It has waited for someone with a steady heart and unshaking hands.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Master2_Start3",
+              "body": "Bring it to me. If the blade chooses you… so will I.",
+              "choice": "Find Sword",
+              "options": [
+                "Find Sword"
+              ]
+            }
+          ],
+          "quests": [
+            "InProgress",
+            "InProgress"
+          ]
+        }
+      },
+      {
+        "step": "merchant/TimeTrigger_DockMerchant/Trade",
+        "value": {
+          "history": [
+            {
+              "trigger": "TimeTrigger_DockMerchant",
+              "inside": true
+            },
+            {
+              "node": "L1_Start1",
+              "body": "So... you’re the girl the whole island whispers about.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start2",
+              "body": "I need passage. ",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start3",
+              "body": "Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin.",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start4",
+              "body": "How much?",
+              "choice": "Button",
+              "options": []
+            },
+            {
+              "node": "L1_Start5",
+              "body": "Fifty gold coins.\nNo haggling. No favors. No tales of destiny.",
+              "choice": "Trade",
+              "options": [
+                "Accept",
+                "Cancel",
+                "Trade"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Sell",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 1
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 1
+            },
+            {
+              "key": "Sword",
+              "qty": 1
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item from your bag.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Dreamshroom x1",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Luminseeds x1",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Virelith x1",
+              "price": "View"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Luminseeds",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (3)/Button",
+              "title": "Luminseeds x1",
+              "price": "View",
+              "des": "Training material for Herran. Keep it for delivery.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Training material for Herran. Keep it for delivery.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Dreamshroom",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Dreamshroom x1",
+              "price": "View",
+              "des": "Training material for Herran. Keep it for delivery.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Training material for Herran. Keep it for delivery.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Sword",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (4)/Button",
+              "title": "Virelith x1",
+              "price": "View",
+              "des": "Kaelen needs to see Virelith. Keep the ancient sword.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeKey/leave",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 1
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 1
+            },
+            {
+              "key": "Sword",
+              "qty": 1
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+          "rows": null
+        }
+      },
+      {
+        "step": "legacy/rebind",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Money",
+                "qty": 11
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          },
+          "twice": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "assetSample/Meat/2",
+        "value": {
+          "asset": "Assets/EnemyDrop/meat.prefab",
+          "setup": true,
+          "now": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 1
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "sample/Luminseeds/1",
+        "value": {
+          "testPreparation": true,
+          "qty": 1,
+          "remaining": 0,
+          "now": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "6",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Kaelen needs to see Virelith. Keep the ancient sword.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "openExisting/bounds",
+        "value": {
+          "setup": "existing scene panel directly for failure/transaction boundary",
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item to buy.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Sell",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 17,
+          "bagText": "17",
+          "shopText": "17",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 2
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 1
+            },
+            {
+              "key": "Sword",
+              "qty": 1
+            },
+            {
+              "key": "Meat",
+              "qty": 2
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item from your bag.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Meat x2",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Dreamshroom x1",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Luminseeds x2",
+              "price": "View"
+            },
+            {
+              "row": "Button",
+              "title": "Virelith x1",
+              "price": "View"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Meat",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Meat x2",
+              "price": "5 G",
+              "des": "Sell one for 5 gold.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x2",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x2",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sold 1 Meat for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Meat",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Meat x1",
+              "price": "5 G",
+              "des": "Sell one for 5 gold.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Meat",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Meat x1",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "deplete/Meat",
+        "value": {
+          "testPreparation": "simulate selected stock disappearing before confirmation",
+          "was": 1,
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/stateChanged",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Sell 1 Meat for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "You no longer have this item.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Dreamshroom x1",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x2",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Virelith x1",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "mode/Buy",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 22,
+          "bagText": "22",
+          "shopText": "22",
+          "bag": false,
+          "shop": true,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 2
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 1
+            },
+            {
+              "key": "Sword",
+              "qty": 1
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": [
+            {
+              "row": "Button",
+              "title": "Bread",
+              "price": "5 G"
+            },
+            {
+              "row": "Button",
+              "title": "Sword Skill",
+              "price": "10 G"
+            },
+            {
+              "row": "Button",
+              "title": "Health Potion",
+              "price": "15 G"
+            },
+            {
+              "row": "Button",
+              "title": "Energy Potion",
+              "price": "15 G"
+            }
+          ]
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 22,
+            "bagText": "22",
+            "shopText": "22",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/repeat",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 17,
+            "bagText": "17",
+            "shopText": "17",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "once": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "afterReplay": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "pay/test",
+        "value": {
+          "fixture": "insufficient funds",
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 12,
+            "bagText": "12",
+            "shopText": "12",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "now": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/noFunds",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "credit/20",
+        "value": {
+          "fixture": true,
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 0,
+            "bagText": "0",
+            "shopText": "0",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "now": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 2
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 1
+              },
+              {
+                "key": "Sword",
+                "qty": 1
+              },
+              {
+                "key": "Bread",
+                "qty": 2
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "fill/full",
+        "value": {
+          "fullStacks": 42,
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Not enough gold.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "select/Bread",
+        "value": {
+          "listing": [
+            {
+              "path": "ShopCanvas/List (2)/Button",
+              "title": "Bread",
+              "price": "5 G",
+              "des": "Resume 50 health immediately.",
+              "canSelect": true
+            }
+          ],
+          "view": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "confirm/full",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Buy 1 Bread for 5 gold?",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread",
+                "price": "5 G"
+              },
+              {
+                "row": "Button",
+                "title": "Sword Skill",
+                "price": "10 G"
+              },
+              {
+                "row": "Button",
+                "title": "Health Potion",
+                "price": "15 G"
+              },
+              {
+                "row": "Button",
+                "title": "Energy Potion",
+                "price": "15 G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeButton/leave",
+        "value": {
+          "path": "ShopCanvas/Close",
+          "after": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 20,
+            "bagText": "20",
+            "shopText": "20",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "cashContact/full",
+        "value": {
+          "fixture": "authored money_bag, kept in overlap until protected ends",
+          "before": 20,
+          "after": 26,
+          "now": {
+            "scene": "Level1",
+            "time": 1.0,
+            "wallet": 26,
+            "bagText": "26",
+            "shopText": "20",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Your bag has no room for this item.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "snapshot/full",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 26,
+          "bagText": "26",
+          "shopText": "20",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 99
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 99
+            },
+            {
+              "key": "Sword",
+              "qty": 99
+            },
+            {
+              "key": "Bread",
+              "qty": 99
+            },
+            {
+              "key": "QA filler",
+              "qty": 3762
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Your bag has no room for this item.",
+          "rows": null
+        }
+      }
+    ],
+    "virtualKeyboardReceipt": [
+      {
+        "step": "closeKey/retry",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 1
+            }
+          ],
+          "hp": 90.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": null
+        }
+      },
+      {
+        "step": "tab/open",
+        "value": {
+          "scene": "Level1",
+          "time": 0.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": true,
+          "shop": false,
+          "visible": true,
+          "blocked": true,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Bread",
+              "qty": 1
+            }
+          ],
+          "hp": 90.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": null
+        }
+      },
+      {
+        "step": "useBread/use",
+        "value": {
+          "before": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": true,
+            "shop": false,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Bread",
+                "qty": 1
+              }
+            ],
+            "hp": 90.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          },
+          "after": {
+            "scene": "Level1",
+            "time": 0.0,
+            "wallet": 6,
+            "bagText": "6",
+            "shopText": "6",
+            "bag": true,
+            "shop": false,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [],
+            "hp": 100.0,
+            "feedback": "Bought 1 Bread for 5 gold.",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "tab/close",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": null
+        }
+      },
+      {
+        "step": "snapshot/end",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 6,
+          "bagText": "6",
+          "shopText": "6",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Bought 1 Bread for 5 gold.",
+          "rows": null
+        }
+      }
+    ],
+    "earlierLevel2Escape": [
+      {
+        "step": "merchant/ShopArea/SELL",
+        "value": {
+          "history": [
+            {
+              "trigger": "ShopArea",
+              "inside": true
+            },
+            {
+              "node": "Shop_Intro",
+              "body": "Weclome! Good morrning~Good afternoon~Good evening~~~",
+              "choice": "SELL",
+              "options": [
+                "BUY",
+                "SELL",
+                "Nothing"
+              ]
+            }
+          ],
+          "opened": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "QA filler x3762",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "rects/L2SELL",
+        "value": {
+          "canvas": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "scaler": 0.4,
+          "balance": "(1409.79, 813.24, 0.00)",
+          "renderCamera": "(x:0.00, y:0.00, width:1536.00, height:866.00)",
+          "mainGameSize": "(640.00, 480.00)",
+          "screen": [
+            640,
+            480
+          ],
+          "buttons": [
+            {
+              "name": "All Canvas/ShopCanvas/List (2)",
+              "low": "(261.08, 410.54, 0.00)",
+              "high": "(758.12, 581.86, 0.00)",
+              "center": "(509.60, 496.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (2)/Button",
+              "low": "(666.19, 518.99, 0.00)",
+              "high": "(751.49, 578.71, 0.00)",
+              "center": "(708.84, 548.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (3)",
+              "low": "(774.28, 410.54, 0.00)",
+              "high": "(1271.32, 581.86, 0.00)",
+              "center": "(1022.80, 496.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (3)/Button",
+              "low": "(1179.39, 518.99, 0.00)",
+              "high": "(1264.69, 578.71, 0.00)",
+              "center": "(1222.04, 548.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (4)",
+              "low": "(261.08, 222.54, 0.00)",
+              "high": "(758.12, 393.86, 0.00)",
+              "center": "(509.60, 308.20)",
+              "inView": true,
+              "hit": "des",
+              "same": true
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (4)/Button",
+              "low": "(666.19, 330.99, 0.00)",
+              "high": "(751.49, 390.71, 0.00)",
+              "center": "(708.84, 360.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (5)",
+              "low": "(777.48, 222.54, 0.00)",
+              "high": "(1274.52, 393.86, 0.00)",
+              "center": "(1026.00, 308.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/List (5)/Button",
+              "low": "(1182.59, 330.99, 0.00)",
+              "high": "(1267.89, 390.71, 0.00)",
+              "center": "(1225.24, 360.85)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/Close",
+              "low": "(1289.83, 672.41, 0.00)",
+              "high": "(1366.17, 742.39, 0.00)",
+              "center": "(1328.00, 707.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/BuyTab",
+              "low": "(553.20, 621.80, 0.00)",
+              "high": "(757.20, 669.00, 0.00)",
+              "center": "(655.20, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/SellTab",
+              "low": "(778.80, 621.80, 0.00)",
+              "high": "(982.80, 669.00, 0.00)",
+              "center": "(880.80, 645.40)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/ConfirmTrade",
+              "low": "(1051.60, 143.80, 0.00)",
+              "high": "(1248.40, 192.60, 0.00)",
+              "center": "(1150.00, 168.20)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            },
+            {
+              "name": "All Canvas/ShopCanvas/PreviousPage",
+              "low": "(500.00, 74.20, 0.00)",
+              "high": "(658.40, 115.80, 0.00)",
+              "center": "(579.20, 95.00)",
+              "inView": true,
+              "hit": "PreviousPage",
+              "same": true
+            },
+            {
+              "name": "All Canvas/ShopCanvas/NextPage",
+              "low": "(877.60, 74.20, 0.00)",
+              "high": "(1036.00, 115.80, 0.00)",
+              "center": "(956.80, 95.00)",
+              "inView": true,
+              "hit": null,
+              "same": false
+            }
+          ]
+        }
+      },
+      {
+        "step": "capture/level2-sell",
+        "value": {
+          "bytes": 1840088,
+          "colors": 5785,
+          "state": {
+            "scene": "Level2",
+            "time": 0.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": true,
+            "visible": true,
+            "blocked": true,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": [
+              {
+                "row": "Button",
+                "title": "Bread x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Dreamshroom x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "Luminseeds x99",
+                "price": "View"
+              },
+              {
+                "row": "Button",
+                "title": "QA filler x3762",
+                "price": "View"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "step": "closeKey/shop",
+        "value": {
+          "scene": "Level2",
+          "time": 1.0,
+          "wallet": 32,
+          "bagText": "32",
+          "shopText": "32",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [
+            {
+              "key": "Luminseeds",
+              "qty": 99
+            },
+            {
+              "key": "Dreamshroom",
+              "qty": 99
+            },
+            {
+              "key": "Sword",
+              "qty": 99
+            },
+            {
+              "key": "Bread",
+              "qty": 99
+            },
+            {
+              "key": "QA filler",
+              "qty": 3762
+            }
+          ],
+          "hp": 100.0,
+          "feedback": "Select an item from your bag.",
+          "rows": null
+        }
+      },
+      {
+        "step": "home/fromL2",
+        "value": {
+          "before": {
+            "scene": "Level2",
+            "time": 1.0,
+            "wallet": 32,
+            "bagText": "32",
+            "shopText": "32",
+            "bag": false,
+            "shop": false,
+            "visible": false,
+            "blocked": false,
+            "dialogue": false,
+            "slots": [
+              {
+                "key": "Luminseeds",
+                "qty": 99
+              },
+              {
+                "key": "Dreamshroom",
+                "qty": 99
+              },
+              {
+                "key": "Sword",
+                "qty": 99
+              },
+              {
+                "key": "Bread",
+                "qty": 99
+              },
+              {
+                "key": "QA filler",
+                "qty": 3762
+              }
+            ],
+            "hp": 100.0,
+            "feedback": "Select an item from your bag.",
+            "rows": null
+          },
+          "path": "All Canvas/PauseCanvas/BCG/Home"
+        }
+      },
+      {
+        "step": "wait/Home",
+        "value": {
+          "scene": "Home",
+          "time": 1.0,
+          "wallet": -1,
+          "bagText": "",
+          "shopText": "",
+          "bag": false,
+          "shop": false,
+          "visible": true,
+          "blocked": false,
+          "dialogue": false,
+          "slots": null,
+          "hp": 100.0,
+          "feedback": "",
+          "rows": null
+        }
+      },
+      {
+        "step": "parked/actual",
+        "value": {
+          "coins": 32,
+          "oldRunActive": false,
+          "snapshot": {
+            "scene": "Home",
+            "time": 1.0,
+            "wallet": -1,
+            "bagText": "",
+            "shopText": "",
+            "bag": false,
+            "shop": false,
+            "visible": true,
+            "blocked": false,
+            "dialogue": false,
+            "slots": null,
+            "hp": 100.0,
+            "feedback": "",
+            "rows": null
+          }
+        }
+      },
+      {
+        "step": "play/second",
+        "value": "Canvas/menu/PlayButton"
+      },
+      {
+        "step": "wait/Level1",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "99.99",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      },
+      {
+        "step": "snapshot/fresh",
+        "value": {
+          "scene": "Level1",
+          "time": 1.0,
+          "wallet": 0,
+          "bagText": "0",
+          "shopText": "99.99",
+          "bag": false,
+          "shop": false,
+          "visible": false,
+          "blocked": false,
+          "dialogue": false,
+          "slots": [],
+          "hp": 100.0,
+          "feedback": "Select an item to buy.",
+          "rows": null
+        }
+      }
+    ],
+    "editorExit": {
+      "project": "C:/Temp/TW006QA/TideWhispererQA006/Assets",
+      "scene": "Home",
+      "dirty": false,
+      "playing": false,
+      "compiling": false,
+      "compileFailed": false,
+      "errors": 0,
+      "warnings": 44,
+      "logs": 20
+    }
+  }
+}

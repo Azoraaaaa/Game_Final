@@ -16,6 +16,7 @@ public class SwordTrigger : MonoBehaviour
     }
     public void hasLearned()
     {
-        SwordUI.SetActive(true);
+        if (SwordUI != null && GameManager.Instance != null)
+            SwordUI.SetActive(GameManager.Instance.HasLearned(TrainingSkill.Sword));
     }
 }

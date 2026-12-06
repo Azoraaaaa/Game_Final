@@ -4,7 +4,8 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager Instance { get; private set; }
 
-    public bool IsUIMode { get; private set; }
+    public bool IsUIMode => PauseCanvas != null && PauseCanvas.activeSelf;
+    public GameObject PauseCanvas { private get; set; }
     
     private void Awake()
     {
@@ -16,39 +17,27 @@ public class InputManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
         }
 
         // 默认设置为游戏模式
-        SetGameMode();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     public void SetUIMode()
     {
-        IsUIMode = true;
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
+        if (PauseCanvas == null || IsUIMode) return;
+        PauseCanvas.SetActive(true);
+        UIController.instance?.PanelChanged(PauseCanvas, true);
     }
 
     public void SetGameMode()
     {
-        IsUIMode = false;
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-    }
-
-    private void Update()
-    {
-        // ESC键在两种模式之间切换
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (IsUIMode)
         {
-            if (IsUIMode)
-            {
-                SetGameMode();
-            }
-            else
-            {
-                SetUIMode();
-            }
+            PauseCanvas.SetActive(false);
+            UIController.instance?.PanelChanged(PauseCanvas, false);
         }
     }
-} 
+}

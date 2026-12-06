@@ -16,6 +16,13 @@ public class WeaponManager : MonoBehaviour
         instance = this;
     }
 
+    internal GameObject GetTrainingIcon(TrainingSkill skill)
+    {
+        if (skill == TrainingSkill.Fist && TryGetComponent<FistTrigger>(out var fist)) return fist.FistUI;
+        if (skill == TrainingSkill.Sword && TryGetComponent<SwordTrigger>(out var sword)) return sword.SwordUI;
+        return null;
+    }
+
     void Start()
     {
         /*

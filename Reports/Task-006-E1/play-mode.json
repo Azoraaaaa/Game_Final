@@ -1,0 +1,2467 @@
+{
+  "unity": "6000.1.7f1",
+  "project": "TideWhispererQA006",
+  "branch": "feature/game-flow-fix",
+  "sourceSHA256": {
+    "Assets/EnemyDrop/meat.prefab": "85ab76b42e7fc449bc1273aefaf9fbef1110aa0af262cb60cc311a4691d5e492",
+    "Assets/Prefabs/Dialogue/L1_Master1Boxing/L1_Master1_During.asset": "67343067e7f64758f35ef6b6dd96ec116a67bf8339eb734b641fe85647ce6a2f",
+    "Assets/Prefabs/Dialogue/L1_Master1Boxing/L1_Master1_Start5.asset": "2bb4656aeee396d118a682635bdc749b80d43699907b7ac62e8becfafc8f811f",
+    "Assets/Prefabs/Quest/S11.asset": "265da5a5e9627fff24d7eaac0ef2a696c023aae001911c1b48885c549a9e6c73",
+    "Assets/Scenes/Level1.unity": "089404ae98249101b45d36b5c559625ec7365dce35e3f89902631cd7afe5888c",
+    "Assets/Script/BagSystem/InventoryController.cs": "890f10ed0ba58b3927aa9b17f79753a05e144fd5d5802225160c6865a998cf12",
+    "Assets/Script/BagSystem/Item.cs": "bb64bb4621547353904fb56874c2e4decc6426dfece338e36ed34fd88945a2c2",
+    "Assets/Script/BagSystem/WorldPickup.cs": "74c03527bc1ddf894c387079a401b16ed9a34197a0c5f5a806410296c9914e33",
+    "Assets/Script/BagSystem/WorldPickup.cs.meta": "714a109b487c73d149fd06612fa3f652e4ae56982039c69ea693333d25461a43",
+    "Assets/Script/BoatSystem/DockingPoint.cs": "bca6ddd70cf39ce5ee7b4d54b5309af10a7c316ef667e7385e68fb805219aa4d",
+    "Assets/Script/Interaction/InteractionZone.cs": "3b01619fa421dc679febc0be2e72baec6d6026765511a4ef0154ae2dcef4d225",
+    "Assets/Script/Interaction/PlayerInteraction.cs": "a8a948b8cb2499d29b73e60b12ba09f3ac4cbd445279d102eb08a0bddc67c64d",
+    "Assets/Script/Interaction/WorldInteraction.cs": "0204325ad974d40d316b97388f66fdd5fce6d75602141f41f834c1710050e379",
+    "Assets/Script/Interaction/WorldInteraction.cs.meta": "fac40c98a333fa7bdaa0d9a4b55217ef13a4af189d19764c94c1975ffc61baa7",
+    "Assets/Script/MapController/LocationTrigger.cs": "4f9a2dea9c73728046155db16abe21bf277597ce43db7f81a704fbe118be9930",
+    "Assets/Script/MapController/LocationTrigger1.cs": "ae28a1bdc860b374dc07adeec654ff246c62c8a00d36c8759b99d7dfb9ba8869",
+    "Assets/Script/StorySystem/Story1.cs": "e5f500cad9181839ffe1f351581df7de440fe15d018bb36a2a8b31e70a99be59",
+    "Assets/Script/StorySystem/Story2.cs": "a369ccd2ecfbaca04306651bc1c92d3a858c9096520ff23d6f323f09c648a1dd",
+    "Assets/Script/StorySystem/Story3.cs": "25bf3476bb8c8316a6e1a1f74a0a813fd8fcf0bb84d04ad5041091b7a2133584",
+    "Assets/Script/StorySystem/Story4.cs": "c1169b0271b2c621869fdfb2305f2547ca2ae3529aba18951ae40fda587440f2",
+    "Assets/Script/StorySystem/Story5.cs": "c61ed1c032b0c3eee0ea09ffcc81e376b62fe85557134c6912150e05c65618fb",
+    "Assets/Script/StorySystem/StoryManager.cs": "33018bb91fe8b8f1df2597431b80ac9fa48f59e369277759f686d57c587c9632",
+    "Assets/Script/StorySystem/StoryPagePickup.cs": "e21b0a7dcdae7af7131dbaf635771aa26843b734549ec64f3c0c39a3f1aed237",
+    "Assets/Script/StorySystem/StoryPagePickup.cs.meta": "64110abccede5e80703d1ad19f271f3b14534e6d4e6f34c4628772b12393bcd8",
+    "Assets/Script/TimelineTools/TimelineCondition.cs": "f79c4a268509d3b946ba7d8dd5fd7e555ec2ac7916c7c0f0c42d5e2c82fa7ea1",
+    "Assets/Script/TimelineTools/TimelineTrigger.cs": "85b1e54947ea84e7489a8d99793743561bb16b8b5a53635d76c6a9fc6348f44b",
+    "Assets/Script/UIController.cs": "64c96870661f5d02271485a8b43b8d9a124a3df27146e98239f244a593a1382a",
+    "Assets/Script/UIManager.cs": "9bb788197e2a03843068bada58aa128e91e7fbada418ffe01b46b455bb1842ca"
+  },
+  "stationPositions": [
+    {
+      "name": "Dreamshroom1",
+      "world": [
+        101,
+        14.536,
+        139
+      ]
+    },
+    {
+      "name": "Dreamshroom2",
+      "world": [
+        99,
+        14.8437,
+        143
+      ]
+    },
+    {
+      "name": "Dreamshroom3",
+      "world": [
+        94,
+        14.049,
+        145
+      ]
+    },
+    {
+      "name": "Dreamshroom4",
+      "world": [
+        94,
+        13.0109,
+        151
+      ]
+    },
+    {
+      "name": "Dreamshroom5",
+      "world": [
+        94,
+        13.0109,
+        155
+      ]
+    },
+    {
+      "name": "Dreamshroom6",
+      "world": [
+        91,
+        11.4561,
+        159
+      ]
+    },
+    {
+      "name": "Dreamshroom7",
+      "world": [
+        85,
+        13.0109,
+        152
+      ]
+    },
+    {
+      "name": "Dreamshroom8",
+      "world": [
+        84,
+        11.0058,
+        157
+      ]
+    },
+    {
+      "name": "Luminseeds1",
+      "world": [
+        101,
+        14.999,
+        142
+      ]
+    },
+    {
+      "name": "Luminseeds2",
+      "world": [
+        97,
+        14.6591,
+        144
+      ]
+    },
+    {
+      "name": "Luminseeds3",
+      "world": [
+        92,
+        13.0809,
+        147
+      ]
+    },
+    {
+      "name": "Luminseeds4",
+      "world": [
+        95,
+        13.0809,
+        153
+      ]
+    },
+    {
+      "name": "Luminseeds5",
+      "world": [
+        93,
+        13.0254,
+        157
+      ]
+    },
+    {
+      "name": "Luminseeds6",
+      "world": [
+        90,
+        11.0418,
+        161
+      ]
+    },
+    {
+      "name": "Luminseeds7",
+      "world": [
+        84,
+        11.9037,
+        154
+      ]
+    },
+    {
+      "name": "Luminseeds8",
+      "world": [
+        83,
+        11.0758,
+        159
+      ]
+    },
+    {
+      "name": "TrailMeat1",
+      "world": [
+        89,
+        10.8064,
+        163
+      ]
+    },
+    {
+      "name": "TrailMeat2",
+      "world": [
+        86,
+        10.1779,
+        167
+      ]
+    }
+  ],
+  "visibility": {
+    "level": "Level1",
+    "method": true,
+    "renderers": 2507,
+    "treeMeshes": 12,
+    "errors": [],
+    "outcomes": [
+      {
+        "eye": "(103.70, 16.49, 138.80)",
+        "rays": [
+          {
+            "to": "(85.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 16.127142,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 3.608443
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 3.608443
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 3.608443
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 3.608443
+              }
+            ]
+          },
+          {
+            "to": "(85.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 16.7264061,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 3.33609
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 3.33609
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 3.33609
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 3.33609
+              }
+            ]
+          },
+          {
+            "to": "(85.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 15.9960995,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 3.13336325
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 3.13336325
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 3.13336325
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 3.13336325
+              }
+            ]
+          },
+          {
+            "to": "(88.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 16.45494,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 16.206377,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 3.33879256
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 3.33879256
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 3.33879256
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 3.33879256
+              }
+            ]
+          },
+          {
+            "to": "(88.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 18.02903,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 4.191232
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 4.191232
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 4.191232
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 4.191232
+              }
+            ]
+          },
+          {
+            "to": "(91.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 15.2655611,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 15.49792,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 19.7994652,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 4.36741734
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 4.36741734
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 4.36741734
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 4.36741734
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eye": "(101.00, 16.12, 139.00)",
+        "rays": [
+          {
+            "to": "(85.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 13.8293962,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 13.7526588,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 12.2492476,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 13.9774952,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 14.2474232,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 13.6410131,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 14.0734234,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 1.27517831
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 1.27517831
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 1.27517831
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 1.27517831
+              }
+            ]
+          },
+          {
+            "to": "(91.34, 22.73, 150.01)",
+            "treeSurface": false,
+            "treeDistance": 16.0717125,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 1.16056871
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 1.16056871
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 1.16056871
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 1.16056871
+              }
+            ]
+          },
+          {
+            "to": "(91.34, 24.73, 150.01)",
+            "treeSurface": false,
+            "treeDistance": 16.9920578,
+            "physics": [],
+            "mesh": [
+              {
+                "n": "Leaves1_LOD0",
+                "d": 1.08558655
+              },
+              {
+                "n": "Leaves1_LOD1",
+                "d": 1.08558655
+              },
+              {
+                "n": "Leaves1_LOD2",
+                "d": 1.08558655
+              },
+              {
+                "n": "Leaves1_LOD3",
+                "d": 1.08558655
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eye": "(99.00, 16.43, 143.00)",
+        "rays": [
+          {
+            "to": "(85.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 10.0009737,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 11.1875553,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 10.75273,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 9.866727,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 10.7400751,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 12.517787,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 10.0570726,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.967796,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 24.73, 150.01)",
+            "treeSurface": false,
+            "treeDistance": 13.2929163,
+            "physics": [],
+            "mesh": []
+          }
+        ]
+      },
+      {
+        "eye": "(97.00, 16.17, 144.00)",
+        "rays": [
+          {
+            "to": "(85.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 7.92507839,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 7.547686,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.672687,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 11.8073759,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.312958,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.68151951,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.556754,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.473188,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 8.329009,
+            "physics": [],
+            "mesh": []
+          }
+        ]
+      },
+      {
+        "eye": "(94.00, 15.68, 145.00)",
+        "rays": [
+          {
+            "to": "(85.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.40433025,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 6.23364639,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(85.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.67145157,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.464597,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 6.047048,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(88.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 6.373488,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 20.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.93246031,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 22.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.980235,
+            "physics": [],
+            "mesh": []
+          },
+          {
+            "to": "(91.34, 24.73, 150.01)",
+            "treeSurface": true,
+            "treeDistance": 5.611533,
+            "physics": [],
+            "mesh": []
+          }
+        ]
+      }
+    ]
+  },
+  "runs": {
+    "play-route": [
+      {
+        "step": "table approach setup",
+        "value": {
+          "pos": "(101.50, 14.62, 138.20)",
+          "target": "Dreamshroom1"
+        },
+        "frame": 11775
+      },
+      {
+        "step": "table approach setup",
+        "value": {
+          "pos": "(102.00, 14.65, 137.90)",
+          "target": "Dreamshroom1"
+        },
+        "frame": 11823
+      },
+      {
+        "step": "table approach setup",
+        "value": {
+          "pos": "(102.50, 14.59, 137.35)",
+          "target": "Dreamshroom1"
+        },
+        "frame": 11866
+      },
+      {
+        "step": "table approach setup",
+        "value": {
+          "pos": "(103.00, 14.59, 136.80)",
+          "target": "Dreamshroom1"
+        },
+        "frame": 11883
+      },
+      {
+        "step": "table approach setup",
+        "value": {
+          "pos": "(102.70, 14.59, 136.50)",
+          "target": "TimeTrigger_Master1"
+        },
+        "frame": 11936
+      },
+      {
+        "step": "NPC",
+        "value": {
+          "pos": "(102.70, 14.59, 136.50)",
+          "target": "TimeTrigger_Master1",
+          "prompt": "E  Talk to Herran"
+        },
+        "frame": 11961
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(102.70, 14.59, 136.50)",
+          "target": "TimeTrigger_Master1",
+          "prompt": "E  Talk to Herran",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 11962
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "So... the village girl comes knocking. What is it you seek, child?"
+        },
+        "frame": 12510
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I want to become stronger. I need to fight. I need to know."
+        },
+        "frame": 12681
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Strength isn’t given—it’s earned."
+        },
+        "frame": 12828
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "You say you want to fight, but do you know what it means to carry that power?"
+        },
+        "frame": 12905
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I’m not afraid."
+        },
+        "frame": 13033
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Good. Then let’s begin."
+        },
+        "frame": 13165
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "From my table, look northwest for the great ash with the broad crown. Follow the glints in the grass toward its trunk."
+        },
+        "frame": 13283
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Bring me five of each. Let’s see if you have the will to find them."
+        },
+        "frame": 13350
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": "Find Plants",
+          "line": "I’ll be back soon. With all of them."
+        },
+        "frame": 13510
+      },
+      {
+        "step": "views",
+        "value": {
+          "tree": true,
+          "pos": "(102.70, 14.59, 136.50)",
+          "treeScreen": "(-0.078, 0.882, 16.104)",
+          "glintsInView": [
+            "Luminseeds6",
+            "Dreamshroom3",
+            "Dreamshroom1",
+            "Luminseeds2",
+            "Luminseeds4",
+            "Luminseeds1",
+            "Dreamshroom2",
+            "Dreamshroom5",
+            "Luminseeds3",
+            "Dreamshroom6",
+            "Luminseeds5",
+            "Dreamshroom4"
+          ],
+          "cycledOff": true,
+          "screenshotQueued": true
+        },
+        "frame": 13879
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(102.70, 14.59, 136.50)",
+          "to": "(103.70, 14.89, 138.80)",
+          "arrived": "(103.57, 14.95, 138.47)",
+          "metres": 2.17350245,
+          "maxVerticalStep": 0.0150175095,
+          "remaining": 0.35302043
+        },
+        "frame": 13930
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(103.57, 14.95, 138.47)",
+          "to": "(101.00, 14.54, 139.00)",
+          "arrived": "(101.35, 14.68, 138.93)",
+          "metres": 2.27040124,
+          "maxVerticalStep": 0.0165710449,
+          "remaining": 0.35849008
+        },
+        "frame": 13991
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(101.35, 14.67, 138.93)",
+          "target": "Dreamshroom1",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14017
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Dreamshroom1",
+          "key": "Dreamshroom",
+          "pos": "(101.35, 14.67, 138.93)",
+          "prompt": "E  Pick up Dreamshroom",
+          "before": 0,
+          "after": 1,
+          "card": "Dreamshroom +1  (1/5 for Herran).",
+          "intro": "<b>Dreamshroom</b>\nHerran needs 5 Dreamshroom for your training.",
+          "coins": 0
+        },
+        "frame": 14050
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(101.35, 14.67, 138.93)",
+          "to": "(101.00, 15.00, 142.00)",
+          "arrived": "(101.04, 14.96, 141.66)",
+          "metres": 2.74581718,
+          "maxVerticalStep": 0.009217262,
+          "remaining": 0.3464634
+        },
+        "frame": 14124
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(101.04, 14.96, 141.66)",
+          "target": "Luminseeds1",
+          "prompt": "E  Pick up Luminseeds",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14146
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Luminseeds1",
+          "key": "Luminseeds",
+          "pos": "(101.04, 14.96, 141.66)",
+          "prompt": "E  Pick up Luminseeds",
+          "before": 0,
+          "after": 1,
+          "card": "Luminseeds +1  (1/5 for Herran).",
+          "intro": "<b>Dreamshroom</b>\nHerran needs 5 Dreamshroom for your training.",
+          "coins": 0
+        },
+        "frame": 14174
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(101.04, 14.96, 141.66)",
+          "to": "(99.00, 14.84, 143.00)",
+          "arrived": "(99.30, 14.98, 142.80)",
+          "metres": 2.08435035,
+          "maxVerticalStep": 0.004968643,
+          "remaining": 0.358154923
+        },
+        "frame": 14221
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(99.30, 14.98, 142.80)",
+          "target": "Dreamshroom2",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14243
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Dreamshroom2",
+          "key": "Dreamshroom",
+          "pos": "(99.30, 14.98, 142.80)",
+          "prompt": "E  Pick up Dreamshroom",
+          "before": 1,
+          "after": 2,
+          "card": "Dreamshroom +1  (2/5 for Herran).",
+          "intro": "<b>Dreamshroom</b>\nHerran needs 5 Dreamshroom for your training.",
+          "coins": 0
+        },
+        "frame": 14271
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(99.30, 14.98, 142.80)",
+          "to": "(97.00, 14.66, 144.00)",
+          "arrived": "(97.32, 14.72, 143.83)",
+          "metres": 2.22958541,
+          "maxVerticalStep": 0.0135297775,
+          "remaining": 0.362447679
+        },
+        "frame": 14323
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(97.32, 14.70, 143.83)",
+          "target": "Luminseeds2",
+          "prompt": "E  Pick up Luminseeds",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14343
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Luminseeds2",
+          "key": "Luminseeds",
+          "pos": "(97.32, 14.70, 143.83)",
+          "prompt": "E  Pick up Luminseeds",
+          "before": 1,
+          "after": 2,
+          "card": "Luminseeds +1  (2/5 for Herran).",
+          "intro": "<b>Luminseeds</b>\nHerran needs 5 Luminseeds for your training.",
+          "coins": 0
+        },
+        "frame": 14372
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(97.32, 14.70, 143.83)",
+          "to": "(94.00, 14.05, 145.00)",
+          "arrived": "(94.34, 14.31, 144.88)",
+          "metres": 3.1585412,
+          "maxVerticalStep": 0.0214109421,
+          "remaining": 0.362115353
+        },
+        "frame": 14439
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(94.34, 14.27, 144.88)",
+          "target": "Dreamshroom3",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14460
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Dreamshroom3",
+          "key": "Dreamshroom",
+          "pos": "(94.34, 14.27, 144.88)",
+          "prompt": "E  Pick up Dreamshroom",
+          "before": 2,
+          "after": 3,
+          "card": "Dreamshroom +1  (3/5 for Herran).",
+          "intro": "<b>Luminseeds</b>\nHerran needs 5 Luminseeds for your training.",
+          "coins": 0
+        },
+        "frame": 14487
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.34, 14.27, 144.88)",
+          "to": "(92.00, 13.08, 147.00)",
+          "arrived": "(92.28, 13.15, 146.79)",
+          "metres": 2.8142004,
+          "maxVerticalStep": 0.0814561844,
+          "remaining": 0.3480282
+        },
+        "frame": 14544
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(92.27, 13.09, 146.73)",
+          "target": "Luminseeds3",
+          "prompt": "E  Pick up Luminseeds",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14566
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Luminseeds3",
+          "key": "Luminseeds",
+          "pos": "(92.27, 13.09, 146.73)",
+          "prompt": "E  Pick up Luminseeds",
+          "before": 2,
+          "after": 3,
+          "card": "Luminseeds +1  (3/5 for Herran).",
+          "intro": null,
+          "coins": 0
+        },
+        "frame": 14598
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(92.27, 13.09, 146.73)",
+          "to": "(94.00, 13.01, 151.00)",
+          "arrived": "(93.87, 13.09, 150.67)",
+          "metres": 4.247212,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.3551664
+        },
+        "frame": 14729
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(93.87, 13.09, 150.67)",
+          "target": "Dreamshroom4",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14756
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Dreamshroom4",
+          "key": "Dreamshroom",
+          "pos": "(93.87, 13.09, 150.67)",
+          "prompt": "E  Pick up Dreamshroom",
+          "before": 3,
+          "after": 4,
+          "card": "Dreamshroom +1  (4/5 for Herran).",
+          "intro": null,
+          "coins": 0
+        },
+        "frame": 14792
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.87, 13.09, 150.67)",
+          "to": "(95.00, 13.08, 153.00)",
+          "arrived": "(94.85, 13.09, 152.69)",
+          "metres": 2.24577379,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.344506174
+        },
+        "frame": 14846
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(94.85, 13.09, 152.69)",
+          "target": "Luminseeds4",
+          "prompt": "E  Pick up Luminseeds",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14869
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Luminseeds4",
+          "key": "Luminseeds",
+          "pos": "(94.85, 13.09, 152.69)",
+          "prompt": "E  Pick up Luminseeds",
+          "before": 3,
+          "after": 4,
+          "card": "Luminseeds +1  (4/5 for Herran).",
+          "intro": null,
+          "coins": 0
+        },
+        "frame": 14901
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.85, 13.09, 152.69)",
+          "to": "(94.00, 13.01, 155.00)",
+          "arrived": "(94.13, 13.09, 154.65)",
+          "metres": 2.08964634,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.371322572
+        },
+        "frame": 14954
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(94.13, 13.09, 154.65)",
+          "target": "Dreamshroom5",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 14981
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Dreamshroom5",
+          "key": "Dreamshroom",
+          "pos": "(94.13, 13.09, 154.65)",
+          "prompt": "E  Pick up Dreamshroom",
+          "before": 4,
+          "after": 5,
+          "card": "Dreamshroom +1  (5/5 for Herran).",
+          "intro": null,
+          "coins": 0
+        },
+        "frame": 15018
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.13, 13.09, 154.65)",
+          "to": "(93.00, 13.03, 157.00)",
+          "arrived": "(93.16, 13.07, 156.66)",
+          "metres": 2.22608066,
+          "maxVerticalStep": 0.00364494324,
+          "remaining": 0.379339069
+        },
+        "frame": 15077
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(93.16, 13.06, 156.66)",
+          "target": "Luminseeds5",
+          "prompt": "E  Pick up Luminseeds",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 15103
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Luminseeds5",
+          "key": "Luminseeds",
+          "pos": "(93.16, 13.06, 156.66)",
+          "prompt": "E  Pick up Luminseeds",
+          "before": 4,
+          "after": 5,
+          "card": "Luminseeds +1  (5/5 for Herran).",
+          "intro": null,
+          "coins": 0
+        },
+        "frame": 15132
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.16, 13.06, 156.66)",
+          "to": "(94.00, 13.01, 155.00)",
+          "arrived": "(93.85, 13.09, 155.31)",
+          "metres": 1.51343107,
+          "maxVerticalStep": 0.00590133667,
+          "remaining": 0.34335503
+        },
+        "frame": 15169
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.85, 13.09, 155.31)",
+          "to": "(95.00, 13.08, 153.00)",
+          "arrived": "(94.84, 13.09, 153.32)",
+          "metres": 2.21735,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.362071365
+        },
+        "frame": 15221
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.84, 13.09, 153.32)",
+          "to": "(94.00, 13.01, 151.00)",
+          "arrived": "(94.12, 13.09, 151.33)",
+          "metres": 2.11906481,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.351172328
+        },
+        "frame": 15267
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.12, 13.09, 151.33)",
+          "to": "(92.00, 13.08, 147.00)",
+          "arrived": "(92.15, 13.09, 147.32)",
+          "metres": 4.469395,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.351664037
+        },
+        "frame": 15374
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(92.15, 13.09, 147.32)",
+          "to": "(94.00, 14.05, 145.00)",
+          "arrived": "(93.79, 13.99, 145.26)",
+          "metres": 2.623567,
+          "maxVerticalStep": 0.0533208847,
+          "remaining": 0.3376606
+        },
+        "frame": 15423
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.79, 13.99, 145.26)",
+          "to": "(97.00, 14.66, 144.00)",
+          "arrived": "(96.66, 14.66, 144.14)",
+          "metres": 3.081242,
+          "maxVerticalStep": 0.0428657532,
+          "remaining": 0.369085342
+        },
+        "frame": 15485
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(96.66, 14.66, 144.14)",
+          "to": "(99.00, 14.84, 143.00)",
+          "arrived": "(98.67, 14.91, 143.16)",
+          "metres": 2.24063873,
+          "maxVerticalStep": 0.0122833252,
+          "remaining": 0.36327365
+        },
+        "frame": 15533
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(98.67, 14.91, 143.16)",
+          "to": "(101.00, 15.00, 142.00)",
+          "arrived": "(100.67, 15.03, 142.16)",
+          "metres": 2.23156071,
+          "maxVerticalStep": 0.00715065,
+          "remaining": 0.367756218
+        },
+        "frame": 15584
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(100.67, 15.03, 142.16)",
+          "to": "(101.00, 14.54, 139.00)",
+          "arrived": "(100.96, 14.69, 139.36)",
+          "metres": 2.81674671,
+          "maxVerticalStep": 0.0132284164,
+          "remaining": 0.3642302
+        },
+        "frame": 15651
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(100.96, 14.69, 139.36)",
+          "to": "(103.57, 14.95, 138.47)",
+          "arrived": "(103.24, 14.89, 138.59)",
+          "metres": 2.40182042,
+          "maxVerticalStep": 0.008381844,
+          "remaining": 0.358967572
+        },
+        "frame": 15710
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(103.24, 14.89, 138.59)",
+          "to": "(102.70, 14.59, 136.50)",
+          "arrived": "(102.79, 14.59, 136.87)",
+          "metres": 1.77478409,
+          "maxVerticalStep": 0.0254278183,
+          "remaining": 0.37870267
+        },
+        "frame": 15750
+      },
+      {
+        "step": "NPC",
+        "value": {
+          "pos": "(102.79, 14.59, 136.87)",
+          "target": "TimeTrigger_Master1",
+          "prompt": "E  Talk to Herran"
+        },
+        "frame": 15770
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(102.79, 14.59, 136.87)",
+          "target": "TimeTrigger_Master1",
+          "prompt": "E  Talk to Herran",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 15771
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": "Confirm delivery",
+          "line": "The plants grow northwest of my table, near the great ash. Let us see what you have gathered.\nLuminseeds: 5/5\nDreamshrooms (NW of Herran): 5/5\nYou have everything. Ready to deliver."
+        },
+        "frame": 15953
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I found them—all ten. It wasn’t easy, but I did it."
+        },
+        "frame": 16644
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Hahah... you're more stubborn than you look."
+        },
+        "frame": 16789
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "That’s good. You’ll need it."
+        },
+        "frame": 16817
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "So… now will you teach me?"
+        },
+        "frame": 16954
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Now… let me show you what you’ve earned."
+        },
+        "frame": 17087
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "This is the Fist of the Earth.\nIt strikes not with anger, but with control."
+        },
+        "frame": 17162
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "When your mind is clear, your enemies will fall before you."
+        },
+        "frame": 17221
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": "Back",
+          "line": "Use it well. Your journey is only just beginning."
+        },
+        "frame": 17270
+      },
+      {
+        "step": "delivered",
+        "value": {
+          "seed": 0,
+          "mush": 0,
+          "fist": true
+        },
+        "frame": 17479
+      },
+      {
+        "step": "done",
+        "value": "route",
+        "frame": 17479
+      }
+    ],
+    "play-trade": [
+      {
+        "step": "walk",
+        "value": {
+          "from": "(102.79, 14.59, 136.87)",
+          "to": "(103.70, 14.89, 138.80)",
+          "arrived": "(103.55, 14.94, 138.48)",
+          "metres": 1.77963424,
+          "maxVerticalStep": 0.016919136,
+          "remaining": 0.355270177
+        },
+        "frame": 17759
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(103.55, 14.94, 138.48)",
+          "to": "(101.00, 14.52, 139.00)",
+          "arrived": "(101.37, 14.68, 138.93)",
+          "metres": 2.2284615,
+          "maxVerticalStep": 0.0117197037,
+          "remaining": 0.373621166
+        },
+        "frame": 17814
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(101.37, 14.68, 138.93)",
+          "to": "(101.00, 14.92, 142.00)",
+          "arrived": "(101.04, 14.96, 141.65)",
+          "metres": 2.73909831,
+          "maxVerticalStep": 0.008662224,
+          "remaining": 0.357517332
+        },
+        "frame": 17881
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(101.04, 14.96, 141.65)",
+          "to": "(99.00, 14.83, 143.00)",
+          "arrived": "(99.31, 14.99, 142.79)",
+          "metres": 2.07451248,
+          "maxVerticalStep": 0.00412464142,
+          "remaining": 0.376380444
+        },
+        "frame": 17935
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(99.31, 14.99, 142.79)",
+          "to": "(97.00, 14.57, 144.00)",
+          "arrived": "(97.31, 14.71, 143.84)",
+          "metres": 2.25819826,
+          "maxVerticalStep": 0.013794899,
+          "remaining": 0.351848781
+        },
+        "frame": 17989
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(97.31, 14.71, 143.84)",
+          "to": "(94.00, 14.08, 145.00)",
+          "arrived": "(94.36, 14.32, 144.87)",
+          "metres": 3.132425,
+          "maxVerticalStep": 0.0178480148,
+          "remaining": 0.3776818
+        },
+        "frame": 18055
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.36, 14.32, 144.87)",
+          "to": "(92.00, 13.00, 147.00)",
+          "arrived": "(92.26, 13.09, 146.79)",
+          "metres": 2.83779025,
+          "maxVerticalStep": 0.05384159,
+          "remaining": 0.333323061
+        },
+        "frame": 18115
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(92.26, 13.09, 146.79)",
+          "to": "(94.00, 13.00, 151.00)",
+          "arrived": "(93.86, 13.09, 150.66)",
+          "metres": 4.287636,
+          "maxVerticalStep": 0.00137901306,
+          "remaining": 0.3676846
+        },
+        "frame": 18247
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.86, 13.09, 150.66)",
+          "to": "(95.00, 13.00, 153.00)",
+          "arrived": "(94.85, 13.09, 152.69)",
+          "metres": 2.26188087,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.3408838
+        },
+        "frame": 18325
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.85, 13.09, 152.69)",
+          "to": "(94.00, 13.00, 155.00)",
+          "arrived": "(94.12, 13.09, 154.67)",
+          "metres": 2.107908,
+          "maxVerticalStep": 9.536743e-07,
+          "remaining": 0.350639075
+        },
+        "frame": 18373
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(94.12, 13.09, 154.67)",
+          "to": "(93.00, 12.95, 157.00)",
+          "arrived": "(93.16, 13.06, 156.67)",
+          "metres": 2.222313,
+          "maxVerticalStep": 0.00514888763,
+          "remaining": 0.362555176
+        },
+        "frame": 18424
+      },
+      {
+        "step": "walk",
+        "value": {
+          "from": "(93.16, 13.06, 156.67)",
+          "to": "(89.00, 10.81, 163.00)",
+          "arrived": "(89.20, 10.80, 162.70)",
+          "metres": 7.32974339,
+          "maxVerticalStep": 0.0581617355,
+          "remaining": 0.364729971
+        },
+        "frame": 18642
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(89.20, 10.80, 162.70)",
+          "target": "TrailMeat1",
+          "prompt": "E  Pick up Meat",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 18667
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "TrailMeat1",
+          "key": "Meat",
+          "pos": "(89.20, 10.80, 162.70)",
+          "prompt": "E  Pick up Meat",
+          "before": 0,
+          "after": 1,
+          "card": "Picked up Meat x1.",
+          "intro": "<b>Meat</b>\nMarro buys wolf meat for 5 gold apiece at the village dock.",
+          "coins": 0
+        },
+        "frame": 18701
+      },
+      {
+        "step": "NPC",
+        "value": {
+          "pos": "(26.75, 7.58, 275.55)",
+          "target": "TimeTrigger_DockMerchant",
+          "prompt": "E  Talk to Marro"
+        },
+        "frame": 18790
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(26.75, 7.58, 275.55)",
+          "target": "TimeTrigger_DockMerchant",
+          "prompt": "E  Talk to Marro",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 18791
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "So... you’re the girl the whole island whispers about."
+        },
+        "frame": 19637
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I need passage. "
+        },
+        "frame": 19758
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Urgent always comes with a price, kid. This boat doesn’t sail on hopes and dreams—it runs on coin."
+        },
+        "frame": 19961
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "How much?"
+        },
+        "frame": 20081
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": "Trade",
+          "line": "Fifty gold coins.\nNo haggling. No favors. No tales of destiny.\nWallet: 0 gold (0 spendable, 0 reserved for passage)."
+        },
+        "frame": 20300
+      },
+      {
+        "step": "Meat",
+        "value": {
+          "balance": 5,
+          "meat": 0,
+          "bread": 0
+        },
+        "frame": 20301
+      },
+      {
+        "step": "Bread",
+        "value": {
+          "balance": 0,
+          "meat": 0,
+          "bread": 1
+        },
+        "frame": 20301
+      },
+      {
+        "step": "done",
+        "value": "trade",
+        "frame": 20301
+      }
+    ],
+    "play-bounds": [
+      {
+        "step": "E",
+        "value": {
+          "pos": "(94.01, 12.17, 159.06)",
+          "target": "Dreamshroom6(Clone)",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 751
+      },
+      {
+        "step": "full",
+        "value": {
+          "qty": 4,
+          "card": "Bag full. Dreamshroom x4 left here.",
+          "count": 0
+        },
+        "frame": 899
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(94.01, 12.17, 159.06)",
+          "target": "Dreamshroom6(Clone)",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 900
+      },
+      {
+        "step": "partial",
+        "value": {
+          "qty": 2,
+          "slot": 99,
+          "card": "Dreamshroom +2  (99/5 for Herran). Bag full. Dreamshroom x2 left here."
+        },
+        "frame": 1031
+      },
+      {
+        "step": "intro",
+        "value": {
+          "text": "<b>Dreamshroom</b>\nHerran needs 5 Dreamshroom for your training.",
+          "card": "Dreamshroom +2  (99/5 for Herran). Bag full. Dreamshroom x2 left here.",
+          "icon": true,
+          "canMove": true,
+          "blocked": false,
+          "qty": 2
+        },
+        "frame": 1031
+      },
+      {
+        "step": "cardExpiry",
+        "value": {
+          "card": null,
+          "intro": false,
+          "qty": 2
+        },
+        "frame": 1297
+      },
+      {
+        "step": "done",
+        "value": "bounds",
+        "frame": 1297
+      }
+    ],
+    "play-overlap": [
+      {
+        "step": "overlapBefore",
+        "value": {
+          "prompt": "E  Talk to Herran",
+          "target": "TimeTrigger_Master1",
+          "pre": 0,
+          "isNpcEligible": true,
+          "hint": "E  Talk to Herran",
+          "both": true
+        },
+        "frame": 857
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(100.86, 15.03, 136.44)",
+          "target": "TimeTrigger_Master1",
+          "prompt": "E  Talk to Herran",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 858
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "So... the village girl comes knocking. What is it you seek, child?"
+        },
+        "frame": 1475
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I want to become stronger. I need to fight. I need to know."
+        },
+        "frame": 1632
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Strength isn’t given—it’s earned."
+        },
+        "frame": 1780
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "You say you want to fight, but do you know what it means to carry that power?"
+        },
+        "frame": 1857
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "I’m not afraid."
+        },
+        "frame": 1969
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Good. Then let’s begin."
+        },
+        "frame": 2089
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "From my table, look northwest for the great ash with the broad crown. Follow the glints in the grass toward its trunk."
+        },
+        "frame": 2207
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": null,
+          "line": "Bring me five of each. Let’s see if you have the will to find them."
+        },
+        "frame": 2274
+      },
+      {
+        "step": "dialogue",
+        "value": {
+          "label": "Find Plants",
+          "line": "I’ll be back soon. With all of them."
+        },
+        "frame": 2446
+      },
+      {
+        "step": "overlap NPC-only",
+        "value": {
+          "pre": 0,
+          "after": 0,
+          "quest": "InProgress"
+        },
+        "frame": 2640
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(92.00, 10.08, 166.00)",
+          "target": "Dreamshroom1(Clone)",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 2688
+      },
+      {
+        "step": "hold",
+        "value": {
+          "after": 1,
+          "quest": "InProgress",
+          "dialogue": false,
+          "prompt": "E  Pick up Dreamshroom",
+          "card": "Dreamshroom +1  (1/5 for Herran)."
+        },
+        "frame": 2812
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(92.00, 10.08, 166.00)",
+          "target": "Dreamshroom1(Clone)",
+          "prompt": "E  Pick up Dreamshroom",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 2813
+      },
+      {
+        "step": "after two distinct presses",
+        "value": {
+          "count": 2,
+          "target": null
+        },
+        "frame": 2890
+      },
+      {
+        "step": "done",
+        "value": "overlap",
+        "frame": 2890
+      }
+    ],
+    "play-mini-wallet": [
+      {
+        "key": "start",
+        "obj": {
+          "mode": "wallet",
+          "scene": "Level1",
+          "player": "Player 1"
+        },
+        "frame": 20518
+      },
+      {
+        "key": "wait no auto",
+        "obj": {
+          "pre": 0,
+          "now": 0,
+          "prompt": "E  Pick up Coin pouch",
+          "player": "(89.24, 10.75, 162.77)",
+          "bag": "(89.73, 11.61, 162.84)"
+        },
+        "frame": 20679
+      },
+      {
+        "key": "wallet",
+        "obj": {
+          "pre": 0,
+          "after": 6,
+          "despawn": true
+        },
+        "frame": 20729
+      },
+      {
+        "key": "done",
+        "obj": "wallet",
+        "frame": 20729
+      }
+    ],
+    "play-sword": [
+      {
+        "step": "E",
+        "value": {
+          "pos": "(169.72, 35.09, 212.54)",
+          "target": "Viking_Sword",
+          "prompt": "E  Pick up Virelith",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 21047
+      },
+      {
+        "step": "picked",
+        "value": {
+          "name": "Viking_Sword",
+          "key": "Sword",
+          "pos": "(169.72, 35.09, 212.54)",
+          "prompt": "E  Pick up Virelith",
+          "before": 0,
+          "after": 1,
+          "card": "Picked up Virelith x1.",
+          "intro": "<b>Virelith</b>\nShow the ancient sword to Kaelen for training. You keep it.",
+          "coins": 6
+        },
+        "frame": 21081
+      },
+      {
+        "step": "done",
+        "value": "sword",
+        "frame": 21081
+      }
+    ],
+    "play-page1": [
+      {
+        "step": "before",
+        "value": {
+          "target": "paper",
+          "prompt": "E  Pick up Story page 1",
+          "pos": "(34.90, 9.09, 131.86)",
+          "world": "(35.02, 9.61, 131.64)",
+          "can": true,
+          "dialogue": false,
+          "blocked": false,
+          "scale": 1.0,
+          "page": "paper",
+          "journal": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "frame": 21338
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(34.90, 9.09, 131.86)",
+          "target": "paper",
+          "prompt": "E  Pick up Story page 1",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 21339
+      },
+      {
+        "step": "after",
+        "value": {
+          "journal": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "card": "Journal updated: page 1."
+        },
+        "frame": 21454
+      },
+      {
+        "step": "done",
+        "value": "page1",
+        "frame": 21454
+      }
+    ],
+    "play-map1": [
+      {
+        "step": "mapBefore",
+        "value": {
+          "spot": "Chief",
+          "pos": "(33.56, 9.09, 118.74)",
+          "target": "TriggerArea_Chief",
+          "prompt": "E  Activate Chief"
+        },
+        "frame": 21692
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(33.56, 9.09, 118.74)",
+          "target": "TriggerArea_Chief",
+          "prompt": "E  Activate Chief",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 21693
+      },
+      {
+        "step": "mapAfter",
+        "value": {
+          "spot": "Chief",
+          "discovered": true
+        },
+        "frame": 21732
+      },
+      {
+        "step": "done",
+        "value": "map1",
+        "frame": 21732
+      }
+    ],
+    "supplement-chest": [
+      {
+        "mode": "chest",
+        "scene": "Level1",
+        "subject": "Treasure",
+        "at": "(-84.810, 41.821, -83.572)",
+        "player": "(167.765, 14.084, 99.988)",
+        "origin": "Player 1",
+        "playing": []
+      },
+      {
+        "press": 11,
+        "stable": 8,
+        "edge": true,
+        "prompt": "E  Open chest",
+        "p": "(-84.81, 42.32, -84.92)",
+        "pt": "(-84.81, 42.32, -83.57)"
+      },
+      {
+        "ok": true,
+        "press": 11,
+        "n": 21,
+        "stable": 0,
+        "after": null,
+        "all": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "supplement-page": [
+      {
+        "mode": "page",
+        "scene": "Level2",
+        "subject": "paper",
+        "at": "(20.600, 118.955, 175.987)",
+        "player": "(98.232, 47.063, 144.472)",
+        "origin": "Player",
+        "playing": [
+          "Timeline1_opening"
+        ]
+      },
+      {
+        "press": 9,
+        "stable": 8,
+        "edge": true,
+        "prompt": "E  Pick up Story page 3",
+        "p": "(98.45, 47.05, 145.29)",
+        "pt": "(98.45, 47.85, 145.57)"
+      },
+      {
+        "ok": true,
+        "press": 9,
+        "n": 19,
+        "stable": 0,
+        "after": null,
+        "all": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ],
+    "supplement-map": [
+      {
+        "mode": "map",
+        "scene": "Level2",
+        "subject": "TriggerArea_Enemy",
+        "at": "(243.310, 123.610, 239.620)",
+        "player": "(99.321, 49.602, 148.386)",
+        "origin": "Player",
+        "playing": []
+      },
+      {
+        "press": 11,
+        "stable": 8,
+        "edge": true,
+        "prompt": "E  Activate Enemy",
+        "p": "(99.32, 49.60, 148.39)",
+        "pt": "(99.32, 50.40, 148.67)"
+      },
+      {
+        "ok": true,
+        "press": 11,
+        "n": 21,
+        "stable": 0,
+        "after": null,
+        "all": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ],
+    "play-page3": [
+      {
+        "step": "before",
+        "value": {
+          "target": "paper",
+          "prompt": "E  Pick up Story page 5",
+          "pos": "(75.09, 1.69, 73.99)",
+          "world": "(75.21, 2.35, 73.77)",
+          "can": true,
+          "dialogue": false,
+          "blocked": false,
+          "scale": 1.0,
+          "page": "paper",
+          "journal": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "frame": 625
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(75.09, 1.69, 73.99)",
+          "target": "paper",
+          "prompt": "E  Pick up Story page 5",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 626
+      },
+      {
+        "step": "after",
+        "value": {
+          "journal": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "card": "Journal updated: page 5."
+        },
+        "frame": 652
+      },
+      {
+        "step": "done",
+        "value": "page3",
+        "frame": 652
+      }
+    ],
+    "play-map3": [
+      {
+        "step": "mapBefore",
+        "value": {
+          "spot": "Cave",
+          "pos": "(70.48, 1.45, 93.54)",
+          "target": "TriggerArea_Cave",
+          "prompt": "E  Activate Cave"
+        },
+        "frame": 703
+      },
+      {
+        "step": "E",
+        "value": {
+          "pos": "(70.48, 1.45, 93.54)",
+          "target": "TriggerArea_Cave",
+          "prompt": "E  Activate Cave",
+          "edge": true,
+          "device": true,
+          "current": true
+        },
+        "frame": 704
+      },
+      {
+        "step": "mapAfter",
+        "value": {
+          "spot": "Cave",
+          "discovered": true
+        },
+        "frame": 714
+      },
+      {
+        "step": "done",
+        "value": "map3",
+        "frame": 714
+      }
+    ],
+    "play-mini-level2": [
+      {
+        "key": "start",
+        "obj": {
+          "mode": "level2",
+          "scene": "Level2",
+          "player": "Player"
+        },
+        "frame": 2732
+      },
+      {
+        "key": "page target",
+        "obj": {
+          "num": 3,
+          "center": "(20.48, 118.96, 176.21)",
+          "world": "(20.60, 118.96, 175.99)"
+        },
+        "frame": 2732
+      },
+      {
+        "key": "range",
+        "obj": {
+          "pos": "(20.48, 119.05, 176.21)",
+          "prompt": "E  Pick up Story page 3",
+          "can": true,
+          "blocked": false,
+          "dm": false
+        },
+        "frame": 2735
+      },
+      {
+        "key": "journal",
+        "obj": {
+          "num": 3,
+          "ok": true
+        },
+        "frame": 2739
+      },
+      {
+        "key": "map range",
+        "obj": {
+          "locationID": "Enemy",
+          "center": "(243.31, 123.61, 239.62)",
+          "pos": "(243.31, 121.89, 239.62)",
+          "prompt": "E  Activate Enemy"
+        },
+        "frame": 2742
+      },
+      {
+        "key": "discovery",
+        "obj": true,
+        "frame": 2746
+      },
+      {
+        "key": "done",
+        "obj": "level2",
+        "frame": 2746
+      }
+    ],
+    "level2-opening-failure": [
+      {
+        "key": "start",
+        "obj": {
+          "mode": "level2",
+          "scene": "Level2",
+          "player": "Player"
+        },
+        "frame": 712
+      },
+      {
+        "key": "page target",
+        "obj": {
+          "num": 3,
+          "center": "(20.48, 118.96, 176.21)",
+          "world": "(20.60, 118.96, 175.99)"
+        },
+        "frame": 712
+      },
+      {
+        "key": "range",
+        "obj": {
+          "pos": "(93.12, 49.28, 125.57)",
+          "prompt": null,
+          "can": false,
+          "blocked": false,
+          "dm": false
+        },
+        "frame": 715
+      },
+      {
+        "key": "page target",
+        "obj": {
+          "num": 4,
+          "center": "(34.99, 49.75, 62.10)",
+          "world": "(35.10, 49.75, 61.87)"
+        },
+        "frame": 715
+      },
+      {
+        "key": "range",
+        "obj": {
+          "pos": "(93.12, 49.28, 125.57)",
+          "prompt": null,
+          "can": false,
+          "blocked": false,
+          "dm": false
+        },
+        "frame": 718
+      },
+      {
+        "key": "map range",
+        "obj": {
+          "locationID": "Enemy",
+          "center": "(243.31, 123.61, 239.62)",
+          "pos": "(93.13, 49.28, 125.57)",
+          "prompt": null
+        },
+        "frame": 722
+      },
+      {
+        "key": "done",
+        "obj": "level2",
+        "frame": 722
+      }
+    ]
+  },
+  "setupNotes": [
+    "Movement used the current character controller. E was pressed through an Input System virtual keyboard.",
+    "Positive supplemental tests used the original scene objects. The Level2 page and map trigger were temporarily placed near the player in the isolated run. The Level1 chest test stabilized the player raycast at the elevated chest.",
+    "Initial QueueStateEvent attempts in the unfocused editor did not reach gameplay. An onAfterUpdate Dynamic key-edge probe verified input delivery for these tests.",
+    "The initial direct route from inside the furniture could not be walked. The recorded route begins beside the east edge of the table.",
+    "A final Level2 repeat stopped the opening director in the QA session only and positioned the player at the original unmoved page and map trigger."
+  ],
+  "checks": {
+    "editorErrors": 0,
+    "editorCompilerWarnings": 35,
+    "playerErrors": 0,
+    "playerCompilerWarnings": 36,
+    "runtimeFinalConsoleErrors": 0,
+    "qaEndedInScene": "Home",
+    "qaDirty": false,
+    "qaPlaying": false,
+    "projectEqualsQAFiles": 28,
+    "mainHomeSHA256": "d5bd8b8f96c8d9391aac74d3d81b7ed0ba6f13faf25451856acbfd1e509d1d19"
+  }
+}

@@ -13,14 +13,24 @@ MonoBehaviour:
   m_Name: S11
   m_EditorClassIdentifier: 
   questID: S11
-  questTitle: Collect Luminseeds and Dreamshrooms
-  questDescription: 
-  questType: 0
+  questTitle: Gather herbs by the great ash
+  questDescription: From Herran's table, walk northwest to the great ash. Gather five of each plant and return to him.
+  questType: 1
   prerequisiteQuests: []
   requiredLevel: 0
-  objectives: []
+  objectives:
+  - objectiveID: Luminseeds
+    description: Luminseeds
+    requiredAmount: 5
+    currentAmount: 0
+    isCompleted: 0
+  - objectiveID: Dreamshroom
+    description: Dreamshrooms (NW of Herran)
+    requiredAmount: 5
+    currentAmount: 0
+    isCompleted: 0
   experienceReward: 0
   goldReward: 0
   itemRewards: []
-  questLocation: {x: 0, y: 0, z: 0}
+  questLocation: {x: 94, y: 13.01, z: 151}
   showOnMap: 1

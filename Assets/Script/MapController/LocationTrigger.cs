@@ -1,55 +1,55 @@
-
 using UnityEngine;
 
-public class LocationTrigger : MonoBehaviour
+public class LocationTrigger : MonoBehaviour, IWorldInteraction
 {
     public static LocationTrigger instance;
-    private void Awake()
+    public string locationID;
+    private bool playerIsInZone;
+    private Collider zone;
+    private string prompt;
+
+    protected virtual void Awake() => instance = this;
+    protected void OnEnable()
     {
-        instance = this;
+        zone = GetComponent<Collider>();
+        prompt = "E  Activate " + locationID;
+        WorldInteraction.Register(this);
     }
 
-    public string locationID; // 与MapLocation中的ID对应
-    private bool playerIsInZone = false;
-
-    void OnTriggerEnter(Collider other)
+    protected void OnDisable()
     {
-        if (other.CompareTag("Player"))
-        {
-            playerIsInZone = true;
-            GameManager.Instance.isNearTeleporter = true;
-
-            // 检查地点是否已被发现
-            if (!GameManager.Instance.discoveredLocations.Contains(locationID))
-            {
-                UIManager.instance.ShowPersistentNotification("Press <b>E</b> Activate the Teleportation Point");
-            }
-        }
+        WorldInteraction.Unregister(this);
+        playerIsInZone = false;
     }
 
-    void OnTriggerExit(Collider other)
+    protected void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerIsInZone = false;
-            GameManager.Instance.isNearTeleporter = false;
-            UIManager.instance.HideNotification();
-
-            //ChaseTrigger.instance.isTriggered = true;
-        }
+        if (!other.CompareTag("Player") || GameManager.Instance == null) return;
+        playerIsInZone = true;
+        GameManager.Instance.isNearTeleporter = true;
     }
 
-    void Update()
+    protected void OnTriggerExit(Collider other)
     {
-        // 如果玩家在区域内并且按下了E键
-        if (playerIsInZone && Input.GetKeyDown(KeyCode.E))
-        {
-            // 检查地点是否是第一次被激活
-            if (GameManager.Instance.discoveredLocations.Add(locationID))
-            {
-                Debug.Log("Location discovered: " + locationID);
-                UIManager.instance.ShowNotification("Teleportation Point Activated", 2f); // 显示一个短暂的成功提示
-            }
-        }
+        if (!other.CompareTag("Player") || GameManager.Instance == null) return;
+        playerIsInZone = false;
+        GameManager.Instance.isNearTeleporter = false;
     }
-} 
+
+    public bool TryGetInteraction(PlayerController player, out Vector3 point, out string text)
+    {
+        point = transform.position;
+        text = prompt;
+        return playerIsInZone && WorldInteraction.StillInside(zone, player) &&
+            GameManager.Instance != null && !GameManager.Instance.discoveredLocations.Contains(locationID);
+    }
+
+    public void Interact(PlayerController player)
+    {
+        if (!playerIsInZone || !GameManager.Instance.discoveredLocations.Add(locationID)) return;
+        UIManager.instance?.ShowNotification("Teleportation Point Activated", 2f);
+        OnActivated();
+    }
+
+    protected virtual void OnActivated() { }
+}

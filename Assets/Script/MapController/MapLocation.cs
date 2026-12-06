@@ -55,7 +55,9 @@ public class MapLocation : MonoBehaviour
                 return;
             }
 
-            if (GameManager.Instance == null || GameManager.Instance.player == null)
+            var player = PlayerController.instance;
+            if (player == null || GameManager.Instance.player != player.gameObject ||
+                player.gameObject.scene != teleportDestination.gameObject.scene)
             {
                 Debug.LogError("GameManager or Player not found!");
                 return;
@@ -63,20 +65,7 @@ public class MapLocation : MonoBehaviour
 
             Debug.Log("Teleporting player to " + locationID);
 
-            // 如果玩家对象上有CharacterController，传送前需要先禁用它
-            CharacterController controller = GameManager.Instance.player.GetComponent<CharacterController>();
-            if (controller != null)
-            {
-                controller.enabled = false;
-            }
-
-            GameManager.Instance.player.transform.position = teleportDestination.position;
-
-            // 传送后再启用CharacterController
-            if (controller != null)
-            {
-                controller.enabled = true;
-            }
+            player.Relocate(teleportDestination.position, player.transform.rotation);
         }
         else
         {

@@ -25,6 +25,7 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (UIController.BlocksGameplayInput) return;
         invertXValue = (invertX) ? -1 : 1; //invert rotation of the camera, true(-1) or false(1) value
         invertYValue = (invertX) ? -1 : 1;
 

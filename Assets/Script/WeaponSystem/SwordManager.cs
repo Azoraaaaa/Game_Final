@@ -24,7 +24,7 @@ public class SwordManager : MonoBehaviour, PlayerController.IWeaponHandler
     }
     void SwordAttackModes()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (PlayerController.WeaponAttackPressed())
         {
             SwordAttackVal = Random.Range(1, 6);
 

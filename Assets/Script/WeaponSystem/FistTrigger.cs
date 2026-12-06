@@ -16,6 +16,7 @@ public class FistTrigger : MonoBehaviour
     }
     public void hasLearned()
     {
-        FistUI.SetActive(true);
+        if (FistUI != null && GameManager.Instance != null)
+            FistUI.SetActive(GameManager.Instance.HasLearned(TrainingSkill.Fist));
     }
 }

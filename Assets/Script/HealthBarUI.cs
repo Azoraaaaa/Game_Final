@@ -105,6 +105,9 @@ public class HealthBarUI : MonoBehaviour
         if (smoothTransition)
         {
             targetHealthValue = healthPercentage;
+            // Inventory actions change HP while gameplay animation is paused.
+            if (Time.timeScale == 0f)
+                SetHealthSliderValue(healthPercentage);
             
             // 如果血量减少，启动背景血量条动画
             if (healthPercentage < (healthSlider ? healthSlider.value : 1f))

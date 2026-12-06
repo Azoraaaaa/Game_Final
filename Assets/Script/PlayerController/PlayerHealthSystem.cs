@@ -81,25 +81,23 @@ public class PlayerHealthSystem : MonoBehaviour
         OnSkillChanged?.Invoke(currentSkillPoints, maxSkillPoints);
 
 
-        string cpKey = SceneManager.GetActiveScene().name + "_cp";
+        var player = PlayerController.instance;
+        if (player == null || player.gameObject.scene != SceneManager.GetActiveScene()) return;
+
+        var scene = player.gameObject.scene;
+        string cpKey = scene.name + "_cp";
         string cpName = PlayerPrefs.GetString(cpKey, "");
 
         CheckPoint[] checkpoints = FindObjectsByType<CheckPoint>(FindObjectsSortMode.None);
         foreach (var cp in checkpoints)
         {
-            if (cp.cpName == cpName)
+            if (cp.gameObject.scene == scene && !string.IsNullOrEmpty(cpName) && cp.cpName == cpName)
             {
-                CharacterController controller = GetComponent<CharacterController>();
-                if (controller) controller.enabled = false;
-
-                transform.position = cp.transform.position;
-                transform.rotation = cp.transform.rotation;
-
-                if (controller) controller.enabled = true;
-
-                break;
+                player.Relocate(cp.transform.position, cp.transform.rotation);
+                return;
             }
         }
+        player.RespawnAtStart();
     }
 
 

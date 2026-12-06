@@ -11650,14 +11650,6 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.00005106628
       objectReference: {fileID: 0}
-    - target: {fileID: 5060725558560260476, guid: 40d09a57587adf240ad682175985a04c, type: 3}
-      propertyPath: currentHealth
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5060725558560260476, guid: 40d09a57587adf240ad682175985a04c, type: 3}
-      propertyPath: currentSkillPoints
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 5258906228828644394, guid: 40d09a57587adf240ad682175985a04c, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.3761624
@@ -20522,6 +20514,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1460444716}
+        m_TargetAssemblyTypeName: MenuNavigation, Assembly-CSharp
+        m_MethodName: CloseMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &406181398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27320,6 +27324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3788455f8311b1e4880b4749aa0703a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  runUIPrefab: {fileID: 5171271088902457470, guid: 61512ea4259ed4949b08e44454379fc0, type: 3}
   shopPanel: {fileID: 0}
   bagPanel: {fileID: 0}
   notificationText: {fileID: 42359187}
@@ -56851,6 +56856,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1460444715}
+  - component: {fileID: 1460444716}
   m_Layer: 0
   m_Name: All Canvas
   m_TagString: Untagged
@@ -56858,6 +56864,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1460444716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460444714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feada76456b7433c9a0df56c53c062a7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pauseCanvas: {fileID: 214177192}
 --- !u!4 &1460444715
 Transform:
   m_ObjectHideFlags: 0
@@ -64380,9 +64399,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1718319098}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: LoadScene0
+      - m_Target: {fileID: 1460444716}
+        m_TargetAssemblyTypeName: MenuNavigation, Assembly-CSharp
+        m_MethodName: ReturnToHome
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
