@@ -53,7 +53,7 @@ public abstract class WorldPickup : MonoBehaviour, IWorldInteraction
             var bounds = pickupCollider.bounds;
             var point = new Vector3(bounds.center.x, bounds.max.y + 0.32f, bounds.center.z);
             float distance = (point - player.transform.position).sqrMagnitude;
-            float phase = Mathf.Repeat(Time.time + (GetInstanceID() & 15) * 0.11f, 2.35f);
+            float phase = Mathf.Repeat(Time.time + (GetEntityId().GetHashCode() & 15) * 0.11f, 2.35f);
             visible = distance <= 28f * 28f && phase < 0.85f;
             if (visible)
             {

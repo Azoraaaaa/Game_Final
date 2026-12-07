@@ -75,7 +75,7 @@ public sealed class WorldInteraction : MonoBehaviour
         IWorldInteraction best = null;
         string text = null;
         float bestScore = float.PositiveInfinity;
-        int bestId = int.MaxValue;
+        EntityId bestId = EntityId.None;
         foreach (var entry in candidates)
         {
             var component = (MonoBehaviour)entry;
@@ -88,8 +88,8 @@ public sealed class WorldInteraction : MonoBehaviour
             facing.y = 0f;
             var planar = new Vector3(offset.x, 0, offset.z);
             float score = offset.magnitude + 1.5f * (1f - Vector3.Dot(facing.normalized, planar.normalized));
-            int id = component.GetInstanceID();
-            if (score > bestScore || (score == bestScore && id >= bestId)) continue;
+            EntityId id = component.GetEntityId();
+            if (score > bestScore || (score == bestScore && best != null && id >= bestId)) continue;
             best = entry;
             bestScore = score;
             bestId = id;

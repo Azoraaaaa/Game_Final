@@ -958,8 +958,11 @@ namespace MH.WaterCausticsModules {
                 }
             }
 
-            [System.Obsolete]
 #endif // ---------------------- Unity 6000以上 ここまで ----------------------
+#if !UNITY_6000_6_OR_NEWER // URP 17.6 (Unity 6000.6) removed ScriptableRenderPass.Execute; RecordRenderGraph is the only path.
+#if UNITY_6000_0_OR_NEWER
+            [System.Obsolete]
+#endif
             public override void Execute (ScriptableRenderContext context, ref RenderingData rendData) {
                 // ※ renderPassEvent値でまとめて描画
                 if (s_hashSet.Contains (this.renderPassEvent)) return;
@@ -988,6 +991,7 @@ namespace MH.WaterCausticsModules {
                 context.ExecuteCommandBuffer (cmd);
                 CommandBufferPool.Release (cmd);
             }
+#endif
 
             public override void OnCameraCleanup (CommandBuffer cmd) {
                 s_hashSet.Clear ();
@@ -1065,8 +1069,11 @@ namespace MH.WaterCausticsModules {
                 }
             }
 
-            [System.Obsolete]
 #endif // ---------------------- Unity 6000以上 ここまで ----------------------
+#if !UNITY_6000_6_OR_NEWER // URP 17.6 (Unity 6000.6) removed ScriptableRenderPass.Execute; RecordRenderGraph is the only path.
+#if UNITY_6000_0_OR_NEWER
+            [System.Obsolete]
+#endif
             public override void Execute (ScriptableRenderContext context, ref RenderingData rendData) {
                 if (!_mat) return;
                 CommandBuffer cmd = CommandBufferPool.Get ();
@@ -1096,6 +1103,7 @@ namespace MH.WaterCausticsModules {
                 context.ExecuteCommandBuffer (cmd);
                 CommandBufferPool.Release (cmd);
             }
+#endif
         }
 
         // ----------------------------------------------------------- Gizmo
