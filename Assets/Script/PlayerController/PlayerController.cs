@@ -96,11 +96,17 @@ public class PlayerController : MonoBehaviour
         canMove = true; // 默认允许移动
     }
 
+    // Menus, lessons, the departure and any open conversation (also while it waits behind the shop) hold the
+    // player in place: no walking, jumping, dashing, weapon switching or attacking. The camera stays free.
+    internal static bool ControlLocked =>
+        UIController.BlocksGameplayInput ||
+        (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingLesson) ||
+        (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen);
+
     // Update is called once per frame
     void Update()
     {
-        if (UIController.BlocksGameplayInput ||
-            (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingLesson))
+        if (ControlLocked)
         {
             anim.SetFloat("Speed", 0);
             return;
@@ -212,12 +218,7 @@ public class PlayerController : MonoBehaviour
         CC.enabled = hasControl;
     }
 
-    internal static bool WeaponAttackPressed()
-    {
-        return !UIController.BlocksGameplayInput && Input.GetMouseButtonDown(0) &&
-               (TimelineManager.Instance == null || !TimelineManager.Instance.IsPlayingLesson) &&
-               (DialogueManager.Instance == null || !DialogueManager.Instance.IsQuestReminder);
-    }
+    internal static bool WeaponAttackPressed() => !ControlLocked && Input.GetMouseButtonDown(0);
 
     private Weapon TrainingWeapon(TrainingSkill skill)
     {

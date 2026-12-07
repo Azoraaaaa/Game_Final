@@ -24,7 +24,7 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 
     private void Update()
     {
-        if (UIController.BlocksGameplayInput)
+        if (PlayerController.ControlLocked)
         {
             EndAim();
             return;
