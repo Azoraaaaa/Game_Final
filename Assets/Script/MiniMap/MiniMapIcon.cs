@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MiniMapIcon : MonoBehaviour
 {
@@ -6,10 +7,12 @@ public class MiniMapIcon : MonoBehaviour
     
     private RectTransform myRectTransform;
     private RectTransform mapContainer;
+    private Graphic iconGraphic;
 
     void Start()
     {
         myRectTransform = GetComponent<RectTransform>();
+        iconGraphic = GetComponent<Graphic>();
         
         GameObject contObj = GameObject.FindWithTag("MiniMapIconsContainer");
         if(contObj != null)
@@ -25,9 +28,17 @@ public class MiniMapIcon : MonoBehaviour
 
     void LateUpdate()
     {
-        if (target == null || mapContainer == null || MiniMapController.Instance == null)
+        bool visible = target != null && mapContainer != null && MiniMapController.Instance != null && MiniMapController.Instance.player != null;
+
+        // Hide the icon by switching its Graphic off. Parking it at float.MaxValue overflowed the
+        // overlay UI sort distance and triggered an "IsFinite(distanceForSort)" assertion every frame.
+        if (iconGraphic != null && iconGraphic.enabled != visible)
         {
-            myRectTransform.anchoredPosition = new Vector2(float.MaxValue, float.MaxValue);
+            iconGraphic.enabled = visible;
+        }
+
+        if (!visible)
+        {
             return;
         }
 
