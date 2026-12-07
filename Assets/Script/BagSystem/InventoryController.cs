@@ -54,8 +54,9 @@ public class InventoryController : MonoBehaviour
     {
         switch (key)
         {
-            case "Luminseeds":
-            case "Dreamshroom": return "Bring 5 Luminseeds and 5 Dreamshroom to Herran for training.";
+            case "Luminseeds": return "Bring 5 Luminseeds and 5 Dreamshroom to Herran for training.";
+            case "Dreamshroom": return "Bring 5 Luminseeds and 5 Dreamshroom to Herran for training. " +
+                "Marro at the dock buys spare Dreamshroom.";
             case "Sword": return "Show the ancient sword to Kaelen for training. You keep it.";
             default: return definition != null && definition.HasUseEffect
                 ? definition.UseDescription() : "No inventory use.";
@@ -65,7 +66,8 @@ public class InventoryController : MonoBehaviour
     internal string PickupPurpose(string key, string description)
     {
         if (key == MoneyKey) return "Each coin adds one gold to your wallet.";
-        if (key == "Luminseeds" || key == "Dreamshroom") return $"Herran needs 5 {key} for your training.";
+        if (key == "Luminseeds") return $"Herran needs 5 {key} for your training.";
+        if (key == "Dreamshroom") return $"Herran needs 5 {key} for your training. Marro buys spares at the dock.";
         if (key == "Sword") return GetPurpose(key, null);
         var definition = FindDefinition(key);
         return definition != null && definition.HasUseEffect ? definition.UseDescription() : description;

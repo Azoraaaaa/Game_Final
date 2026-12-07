@@ -12,6 +12,8 @@ public class Item : WorldPickup
     private float readyAt;
     private bool collecting;
     private SpriteRenderer droppedIcon;
+    // Set by the scene's GatherRespawner for natural gather points. Dropped items never have one.
+    internal GatherRespawner respawner;
 
     protected override string PickupName => InventoryController.GetDisplayName(itemName);
     protected override bool Available => !collecting && quantity > 0 && Time.time >= readyAt &&
@@ -36,10 +38,19 @@ public class Item : WorldPickup
             string result = "";
             if (accepted > 0)
             {
+                var wallet = UIController.instance;
+                int needed = wallet != null && wallet.HerbQuestPending ? wallet.GetHerbRequirement(itemName) : 0;
+                int held = inventory.GetItemCount(itemName);
                 if (itemName == InventoryController.MoneyKey)
                     result = $"Collected {accepted} gold. Wallet: {UIController.instance.Coins}.";
-                else if (itemName == "Dreamshroom" || itemName == "Luminseeds")
-                    result = $"{PickupName} +{accepted}  ({inventory.GetItemCount(itemName)}/5 for Herran).";
+                else if (needed > 0 && held <= needed)
+                    result = $"{PickupName} +{accepted}  ({held}/{needed} for Herran).";
+                else if (needed > 0 && itemName == "Dreamshroom")
+                    result = $"{PickupName} +{accepted}  ({needed}/{needed} for Herran, {held - needed} spare{(held - needed == 1 ? "" : "s")} for Marro).";
+                else if (needed > 0)
+                    result = $"{PickupName} +{accepted}  ({needed}/{needed} for Herran).";
+                else if (itemName == "Dreamshroom")
+                    result = $"{PickupName} +{accepted}. Marro buys spares at the dock.";
                 else result = $"Picked up {PickupName} x{accepted}.";
             }
             if (remaining > 0)
@@ -52,7 +63,11 @@ public class Item : WorldPickup
             if (accepted > 0 && ui != null)
                 ui.ShowFirstPickup(itemName, sprite, PickupName, inventory.PickupPurpose(itemName, itemDescription));
             ui?.ShowPickupResult(result);
-            if (remaining == 0) Destroy(gameObject);
+            if (remaining == 0)
+            {
+                if (respawner != null) respawner.Deplete(this);
+                else Destroy(gameObject);
+            }
         }
         finally { collecting = false; }
     }

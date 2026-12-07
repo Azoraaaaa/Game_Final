@@ -30,6 +30,14 @@ public class ShopController : MonoBehaviour
     private bool selling;
     private int page;
     private int selectionVersion;
+    private TMP_Text confirmLabel;
+    private string confirmText;
+
+    private void Awake()
+    {
+        confirmLabel = confirmButton != null ? confirmButton.GetComponentInChildren<TMP_Text>(true) : null;
+        if (confirmLabel != null) confirmText = confirmLabel.text;
+    }
 
     private void OnEnable()
     {
@@ -158,8 +166,7 @@ public class ShopController : MonoBehaviour
     {
         switch (key)
         {
-            case "Luminseeds":
-            case "Dreamshroom": reason = "Training material for Herran. Keep it for delivery."; return 0;
+            case "Luminseeds": reason = "Training material for Herran. Keep it for delivery."; return 0;
             case "Sword": reason = "Kaelen needs to see Virelith. Keep the ancient sword."; return 0;
         }
         foreach (var offer in salePrices)
@@ -187,27 +194,47 @@ public class ShopController : MonoBehaviour
             return;
         }
         string name = InventoryController.GetDisplayName(key);
-        feedback.text = selling ? $"Sell 1 {name} for {price} gold?" : $"Buy 1 {name} for {price} gold?";
+        int required = 0, held = 0;
+        bool warned = selling && WouldLeaveQuestShort(key, out required, out held);
+        if (warned)
+        {
+            // The sale stays allowed. The quote says what it costs and the button says so too.
+            feedback.text = $"Herran still needs {required} {name} for your training. Selling one leaves " +
+                $"you {held - 1}/{required}. Sell anyway for {price} gold?";
+            if (confirmLabel != null) confirmLabel.text = "Sell anyway";
+        }
+        else feedback.text = selling ? $"Sell 1 {name} for {price} gold?" : $"Buy 1 {name} for {price} gold?";
         int version = selectionVersion;
         confirmButton.interactable = true;
-        confirmButton.onClick.AddListener(() => Confirm(version, row, key, price));
+        confirmButton.onClick.AddListener(() => Confirm(version, row, key, price, warned));
+    }
+
+    // True when this sale takes the bag from enough to short of what Herran's open quest needs.
+    private bool WouldLeaveQuestShort(string key, out int required, out int held)
+    {
+        required = wallet != null ? wallet.GetActiveRequirement(key) : 0;
+        held = required > 0 && inventory != null ? inventory.GetItemCount(key) : 0;
+        return required > 0 && held >= required && held - 1 < required;
     }
 
     private void ClearSelection()
     {
         selectionVersion++;
         confirmButton.interactable = false;
+        if (confirmLabel != null) confirmLabel.text = confirmText;
         // A delayed callback from an earlier quote cannot submit a later selection.
         confirmButton.onClick = new Button.ButtonClickedEvent();
     }
 
-    private void Confirm(int version, ButtonInfo row, string key, int price)
+    private void Confirm(int version, ButtonInfo row, string key, int price, bool warned)
     {
         if (instance != this || version != selectionVersion) return;
         ClearSelection();
         string reason = "This offer changed. Select the item again.";
         int currentPrice = selling ? SaleGold(key, out reason) : BuyGold(row);
-        if (currentPrice != price || (!selling && row.itemName != key))
+        // A sale quoted without the quest warning must not go through once it would need one.
+        if (currentPrice != price || (!selling && row.itemName != key) ||
+            (selling && !warned && WouldLeaveQuestShort(key, out _, out _)))
         {
             feedback.text = reason ?? "This offer changed. Select the item again.";
             return;
@@ -215,8 +242,14 @@ public class ShopController : MonoBehaviour
         string name = InventoryController.GetDisplayName(key);
         bool success = selling ? wallet.TrySellOne(key, price, out reason)
             : wallet.TryBuyOne(key, row.sprite, row.itemDescription, price, out reason);
-        feedback.text = success
-            ? (selling ? $"Sold 1 {name} for {price} gold." : $"Bought 1 {name} for {price} gold.")
-            : reason;
+        if (!success) feedback.text = reason;
+        else if (!selling) feedback.text = $"Bought 1 {name} for {price} gold.";
+        else
+        {
+            feedback.text = $"Sold 1 {name} for {price} gold.";
+            int required = wallet.GetActiveRequirement(key);
+            int left = inventory != null ? inventory.GetItemCount(key) : 0;
+            if (required > left) feedback.text += $" You have {left}/{required} for Herran.";
+        }
     }
 }

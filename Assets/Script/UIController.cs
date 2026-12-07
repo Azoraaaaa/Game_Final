@@ -237,6 +237,42 @@ public class UIController : MonoBehaviour
         }
     }
 
+    internal const string HerbQuestId = "S11";
+
+    // Herran's herb quest is still ahead in this Level1 run (not yet accepted, or accepted and not delivered).
+    internal bool HerbQuestPending
+    {
+        get
+        {
+            var quests = Level1Quests;
+            if (quests == null) return false;
+            var status = quests.GetQuestStatus(HerbQuestId);
+            return status == QuestStatus.NotStarted || status == QuestStatus.InProgress;
+        }
+    }
+
+    // How many of this item Herran's herb quest asks for in this Level1 run (0 outside Level1 or for other items).
+    internal int GetHerbRequirement(string itemName)
+    {
+        var quests = Level1Quests;
+        if (quests == null || string.IsNullOrEmpty(itemName)) return 0;
+        var quest = quests.GetQuestData(HerbQuestId);
+        int required = 0;
+        if (quest != null && quest.objectives != null)
+            foreach (var objective in quest.objectives)
+                if (objective != null && objective.objectiveID == itemName && objective.requiredAmount > 0)
+                    required += objective.requiredAmount;
+        return required;
+    }
+
+    // While Herran's herb quest is in progress, how many of this item its delivery takes.
+    internal int GetActiveRequirement(string itemName)
+    {
+        var quests = Level1Quests;
+        if (quests == null || quests.GetQuestStatus(HerbQuestId) != QuestStatus.InProgress) return 0;
+        return GetHerbRequirement(itemName);
+    }
+
     private void RestoreCompletedReport()
     {
         var quests = Level1Quests;
