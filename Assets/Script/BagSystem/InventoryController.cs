@@ -16,6 +16,22 @@ public class InventoryController : MonoBehaviour
     [SerializeField] private Button useButton;
     [SerializeField] private Button dropButton;
     [SerializeField] private Text actionFeedback;
+    [Tooltip("3D models for items dropped from the bag. An item without one drops as its bag icon.")]
+    [SerializeField] private DropModel[] dropModels;
+
+    [System.Serializable]
+    internal sealed class DropModel
+    {
+        public string itemName;
+        [Tooltip("Prefab or model the item shows on the ground. Only its look is copied.")]
+        public GameObject model;
+        [Tooltip("Multiplies the model's own scale to match the item's size in the world.")]
+        public float scale = 1f;
+        [Tooltip("Extra turn for the model, such as laying a sword flat.")]
+        public Vector3 rotation;
+        [Tooltip("Optional material for every part of the model, when the world item uses a different one.")]
+        public Material material;
+    }
 
     private ItemSlot selected;
 
@@ -47,6 +63,14 @@ public class InventoryController : MonoBehaviour
         if (itemSOs != null)
             foreach (var item in itemSOs)
                 if (item != null && item.itemName == key) return item;
+        return null;
+    }
+
+    internal DropModel FindDropModel(string key)
+    {
+        if (dropModels != null && !string.IsNullOrEmpty(key))
+            foreach (var entry in dropModels)
+                if (entry != null && entry.model != null && entry.itemName == key) return entry;
         return null;
     }
 
