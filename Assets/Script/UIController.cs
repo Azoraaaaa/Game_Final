@@ -43,6 +43,17 @@ public class UIController : MonoBehaviour
     public static bool BlocksGameplayInput =>
         (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingDeparture) ||
         (instance != null && (instance.openPanels.Count != 0 || instance.panelChangeFrame == Time.frameCount));
+    internal static bool MenuOpen => instance != null && instance.openPanels.Count != 0;
+    internal bool IsTopPanel(GameObject panel) => openPanels.Count != 0 && openPanels[openPanels.Count - 1] == panel;
+
+    // Menus and conversations need the pointer for their buttons; exploring keeps it locked for the camera.
+    internal static void RefreshCursor()
+    {
+        var dialogue = DialogueManager.Instance;
+        bool free = MenuOpen || (dialogue != null && dialogue.IsOpen);
+        Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = free;
+    }
 
     private void OnEnable()
     {
@@ -135,8 +146,7 @@ public class UIController : MonoBehaviour
         }
         if (!hasMenu) previousSelection = null;
         Time.timeScale = hasMenu ? 0f : previousTimeScale;
-        Cursor.lockState = hasMenu ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = hasMenu;
+        RefreshCursor();
     }
 
     private static void SetPanelVisible(GameObject panel, bool visible)
@@ -159,6 +169,9 @@ public class UIController : MonoBehaviour
         var pause = InputManager.Instance;
         if (openPanels.Count == 0)
         {
+            // In a conversation, Esc first steps back to the options it opened with.
+            var dialogue = DialogueManager.Instance;
+            if (dialogue != null && dialogue.TryStepBack()) return;
             if (pause != null && Time.timeScale > 0f) pause.SetUIMode();
             return;
         }

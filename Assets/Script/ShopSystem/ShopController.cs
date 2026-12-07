@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ShopController : MonoBehaviour
@@ -32,11 +33,57 @@ public class ShopController : MonoBehaviour
     private int selectionVersion;
     private TMP_Text confirmLabel;
     private string confirmText;
+    // The row keyboard focus returns to after a trade, so Enter can keep trading.
+    private ButtonInfo focusRow;
 
     private void Awake()
     {
         confirmLabel = confirmButton != null ? confirmButton.GetComponentInChildren<TMP_Text>(true) : null;
         if (confirmLabel != null) confirmText = confirmLabel.text;
+        // Keyboard focus shows on a row's name and price, and on each other button's own label.
+        foreach (var row in listings)
+            if (row != null && row.TryGetComponent<Button>(out var pick))
+                SelectionHighlight.Attach(pick, false, row.shopItemName, row.PriceText);
+        foreach (var button in GetComponentsInChildren<Button>(true))
+        {
+            if (button.navigation.mode == Navigation.Mode.None || button.TryGetComponent<SelectionHighlight>(out _))
+                continue;
+            var labels = button.GetComponentsInChildren<TMP_Text>(true);
+            if (labels.Length > 0)
+            {
+                SelectionHighlight.Attach(button, false, labels);
+                continue;
+            }
+            // A button with no label (the close cross) could not show the focus. Esc closes the shop instead.
+            var navigation = button.navigation;
+            navigation.mode = Navigation.Mode.None;
+            button.navigation = navigation;
+        }
+    }
+
+    // Opening the shop, a trade or a tab change leaves no usable button selected. Put the keyboard back on a row.
+    private void Update()
+    {
+        var events = EventSystem.current;
+        if (instance != this || events == null || wallet == null || !wallet.IsTopPanel(gameObject)) return;
+        var selected = events.currentSelectedGameObject;
+        if (selected != null && selected.activeInHierarchy && selected.transform.IsChildOf(transform) &&
+            selected.TryGetComponent<Selectable>(out var current) && current.IsInteractable())
+            return;
+        var target = FocusTarget();
+        if (target != null) events.SetSelectedGameObject(target.gameObject);
+    }
+
+    private Selectable FocusTarget()
+    {
+        if (focusRow != null && focusRow.isActiveAndEnabled && focusRow.TryGetComponent<Button>(out var last) &&
+            last.IsInteractable())
+            return last;
+        foreach (var row in listings)
+            if (row != null && row.isActiveAndEnabled && row.TryGetComponent<Button>(out var pick) && pick.IsInteractable())
+                return pick;
+        // An empty sell list still offers the other tab.
+        return buyTab.IsInteractable() ? buyTab : sellTab.IsInteractable() ? sellTab : null;
     }
 
     private void OnEnable()
@@ -74,6 +121,7 @@ public class ShopController : MonoBehaviour
         if (instance != this) return;
         selling = sell;
         page = 0;
+        focusRow = null;
         buyTab.interactable = selling;
         sellTab.interactable = !selling;
         ClearSelection();
@@ -90,6 +138,7 @@ public class ShopController : MonoBehaviour
     {
         if (instance != this || !selling) return;
         page += direction;
+        focusRow = null;
         ClearSelection();
         feedback.text = "Select an item from your bag.";
         RefreshListings();
@@ -185,6 +234,7 @@ public class ShopController : MonoBehaviour
     {
         if (instance != this || !row.isActiveAndEnabled || Array.IndexOf(listings, row) < 0) return;
         ClearSelection();
+        focusRow = row;
         string key = row.DisplayedKey;
         string reason = "This product is unavailable.";
         int price = selling ? SaleGold(key, out reason) : BuyGold(row);
@@ -207,6 +257,8 @@ public class ShopController : MonoBehaviour
         int version = selectionVersion;
         confirmButton.interactable = true;
         confirmButton.onClick.AddListener(() => Confirm(version, row, key, price, warned));
+        // The next Enter confirms this quote. After the trade, focus returns to the row.
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(confirmButton.gameObject);
     }
 
     // True when this sale takes the bag from enough to short of what Herran's open quest needs.

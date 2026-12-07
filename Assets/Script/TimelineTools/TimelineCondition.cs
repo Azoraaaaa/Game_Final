@@ -28,6 +28,12 @@ public class TimelineCondition : MonoBehaviour
     [SerializeField] private PlayableDirector lesson;
     [SerializeField] private DialogueNode paidPassageDialogue;
 
+    [Header("Later visits")]
+    [Tooltip("After this run's first Timeline here, talking opens this conversation instead of replaying the Timeline.")]
+    [SerializeField] private DialogueNode revisitDialogue;
+    // Set when a Timeline here starts. Level1 loads fresh for each new run.
+    private bool introduced;
+
     private const string FistQuestId = "S11";
     private const string SwordQuestId = "S12";
 
@@ -48,6 +54,7 @@ public class TimelineCondition : MonoBehaviour
         }
         if (paidPassageDialogue != null && UIController.instance != null && UIController.instance.FarePaid)
             return dialogue != null;
+        if (introduced && revisitDialogue != null) return dialogue != null && CanRevisit();
         for (int i = currentStateIndex; timelineStates != null && i < timelineStates.Length; i++)
         {
             var state = timelineStates[i];
@@ -71,6 +78,13 @@ public class TimelineCondition : MonoBehaviour
             var dialogue = DialogueManager.Instance;
             if (dialogue == null || dialogue.dialogueBox.activeInHierarchy) return false;
             dialogue.StartQuestReminder(paidPassageDialogue, null);
+            return true;
+        }
+        if (introduced && revisitDialogue != null)
+        {
+            var dialogue = DialogueManager.Instance;
+            if (dialogue == null || dialogue.dialogueBox.activeInHierarchy || !CanRevisit()) return false;
+            dialogue.StartQuestReminder(revisitDialogue, null);
             return true;
         }
 
@@ -265,12 +279,23 @@ public class TimelineCondition : MonoBehaviour
         return false;
     }
 
+    // The first meeting's Timeline must finish before the short conversation takes over.
+    private bool CanRevisit()
+    {
+        if (!revisitDialogue.IsValid()) return false;
+        if (timelineStates != null)
+            foreach (var state in timelineStates)
+                if (state != null && state.timeline != null && state.timeline.state == PlayState.Playing) return false;
+        return true;
+    }
+
     private void PlayCurrentTimeline()
     {
         TimelineState currentState = timelineStates[currentStateIndex];
         
         // 播放timeline
         TimelineManager.Instance.Play(currentState.timeline);
+        introduced = true;
         Debug.Log($"Playing timeline at index: {currentStateIndex}");
 
         // 如果不能重复播放，标记为已播放并移动到下一个状态

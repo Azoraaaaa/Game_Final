@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdedd314c3c8ccb43833f9f854252f45, type: 3}
+  m_Name: L1_Revisit
+  m_EditorClassIdentifier: 
+  sentences:
+  - Back again, kid. Selling, or sailing?
+  speakerNames:
+  - Marro
+  defaultSpeakerName: Marro
+  choices:
+  - choiceText: Trade
+    nextNode: {fileID: 0}
+    eventType: 1
+    stringParameter: Sell
+    retryQuestOnFailure: 0
+  - choiceText: Fare
+    nextNode: {fileID: 11400000, guid: 5f952fe86ba64845831e7dede8583ec7, type: 2}
+    eventType: 6
+    stringParameter: '50'
+    retryQuestOnFailure: 0
+  - choiceText: Leave
+    nextNode: {fileID: 0}
+    eventType: 0
+    stringParameter: 
+    retryQuestOnFailure: 0
+  showPassageBalance: 0
+  finishTimelineOnExit: 0
