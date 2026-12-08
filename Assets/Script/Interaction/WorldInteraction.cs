@@ -68,10 +68,11 @@ public sealed class WorldInteraction : MonoBehaviour
         var camera = Camera.main;
         var dialogue = DialogueManager.Instance;
         var timeline = TimelineManager.Instance;
+        // Nothing is offered under an open big map: no prompt, no talk bubbles, and E does nothing until it closes.
         bool browsing = player != null && player.gameObject.scene == gameObject.scene &&
             SceneManager.GetActiveScene() == gameObject.scene && Time.timeScale > 0 && !UIController.BlocksGameplayInput &&
             (dialogue == null || !dialogue.dialogueBox.activeInHierarchy) &&
-            (timeline == null || !timeline.IsPlayingLesson);
+            (timeline == null || !timeline.IsPlayingLesson) && !MapController.IsOpenIn(gameObject.scene);
         IWorldInteraction best = null;
         string text = null;
         float bestScore = float.PositiveInfinity;
