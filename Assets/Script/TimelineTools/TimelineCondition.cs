@@ -37,6 +37,9 @@ public class TimelineCondition : MonoBehaviour
     private const string FistQuestId = "S11";
     private const string SwordQuestId = "S12";
 
+    // The quest map uses this to find the quest's giver.
+    internal QuestData OfferedQuest => offeredQuest;
+
     internal bool IsInteractionAvailable()
     {
         var manager = TimelineManager.Instance;

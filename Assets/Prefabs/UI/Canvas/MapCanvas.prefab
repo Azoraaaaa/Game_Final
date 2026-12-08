@@ -4307,6 +4307,87 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2471392344189281113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1549525574997333180}
+  - component: {fileID: 4586881960238748433}
+  m_Layer: 5
+  m_Name: QuestMarkers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1549525574997333180
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2471392344189281113}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5721849078011041449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4586881960238748433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2471392344189281113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de3a047ff8b757449c487c2dfe4bd24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestMapMarkers
+  projection: {fileID: 3045162574949923646}
+  rows:
+  - quest: {fileID: 11400000, guid: 80e3b1d0889c83c4d9c1fd11735b4f53, type: 2}
+    offeredDuring: {fileID: 0}
+    waitFor:
+    - {fileID: 11400000, guid: 01b25d189b5b9d145a33b8e22f14c630, type: 2}
+    - {fileID: 11400000, guid: c59533a2675b98e429f492f339fc50fa, type: 2}
+    fetchItem: 
+    thenGoTo: Marro
+    icon: {fileID: 21300000, guid: e6c56efe3cb30d94789b850e50b3c24c, type: 3}
+    itemIcon: {fileID: 0}
+  - quest: {fileID: 11400000, guid: 01b25d189b5b9d145a33b8e22f14c630, type: 2}
+    offeredDuring: {fileID: 11400000, guid: 80e3b1d0889c83c4d9c1fd11735b4f53, type: 2}
+    waitFor: []
+    fetchItem: 
+    thenGoTo: 
+    icon: {fileID: 21300000, guid: e6c56efe3cb30d94789b850e50b3c24c, type: 3}
+    itemIcon: {fileID: 0}
+  - quest: {fileID: 11400000, guid: c59533a2675b98e429f492f339fc50fa, type: 2}
+    offeredDuring: {fileID: 11400000, guid: 80e3b1d0889c83c4d9c1fd11735b4f53, type: 2}
+    waitFor: []
+    fetchItem: Sword
+    thenGoTo: 
+    icon: {fileID: 21300000, guid: e6c56efe3cb30d94789b850e50b3c24c, type: 3}
+    itemIcon: {fileID: 21300000, guid: c5632919c7eedf34ea3fce4ddb103880, type: 3}
+  ring: {fileID: 21300000, guid: fd552d614df815348a222df75e7cc276, type: 3}
+  ringColor: {r: 1, g: 1, b: 1, a: 1}
+  size: 150
+  iconScale: 0.6
+  showNames: 1
+  nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  nameSize: 60
+  nameColor: {r: 0.25, g: 0.13, b: 0.06, a: 1}
 --- !u!1 &2581494413573985664
 GameObject:
   m_ObjectHideFlags: 0
@@ -6921,6 +7002,7 @@ RectTransform:
   m_Children:
   - {fileID: 4519792523773833117}
   - {fileID: 7385637218549635120}
+  - {fileID: 1549525574997333180}
   - {fileID: 3584475384030206852}
   m_Father: {fileID: 1987474889724985947}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13194,7 +13276,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1968855330244426880
 RectTransform:
   m_ObjectHideFlags: 0

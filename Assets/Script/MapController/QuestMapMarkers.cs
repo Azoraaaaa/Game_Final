@@ -1,0 +1,299 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Marks on the big map where the current quests lead: the masters to visit, the item to fetch, the Chief to report to,
+// then the dock. Each row follows one quest. The markers are worked out afresh from quest status and the bag each time
+// the map opens, and again whenever either changes while it is open, so they never depend on the order of events.
+// They stand where the player arrow would stand at the same place in the level.
+[RequireComponent(typeof(RectTransform))]
+public sealed class QuestMapMarkers : MonoBehaviour
+{
+    [Serializable]
+    internal sealed class Row
+    {
+        [Tooltip("The quest this row follows. Its giver is the NPC whose Timeline Condition offers it (Offered Quest).")]
+        public QuestData quest;
+        [Tooltip("Optional. While this quest is in progress, the giver is marked before the row's quest is taken. " +
+            "Once this quest is complete, the row marks nothing until its own quest is complete.")]
+        public QuestData offeredDuring;
+        [Tooltip("Optional. The giver is marked once all of these quests are complete, whether or not the row's quest has been taken, and not before.")]
+        public QuestData[] waitFor;
+        [Tooltip("Optional bag key, such as Sword. While the quest is in progress and the bag holds none, " +
+            "the nearest one lying in the level is marked instead of the giver.")]
+        public string fetchItem;
+        [Tooltip("Optional speaker name, as on the NPC's Timeline Trigger, such as Marro. Marked once the quest is complete.")]
+        public string thenGoTo;
+        [Tooltip("Icon for the giver, and for the speaker in Then Go To.")]
+        public Sprite icon;
+        [Tooltip("Icon while the marker points at the fetch item.")]
+        public Sprite itemIcon;
+    }
+
+    private sealed class Marker
+    {
+        public RectTransform root;
+        public Image icon;
+        public TextMeshProUGUI label;
+        public Transform target;
+    }
+
+    [Tooltip("The player arrow on this map. Markers use its landmark fit, so both agree on where a place is.")]
+    [SerializeField] private MapPlayerMarker projection;
+    [Tooltip("One row for each quest the map leads the player through.")]
+    [SerializeField] private Row[] rows;
+
+    [Header("Look")]
+    [Tooltip("Drawn behind every icon. Leave empty for icons alone.")]
+    [SerializeField] private Sprite ring;
+    [SerializeField] private Color ringColor = Color.white;
+    [Tooltip("Width and height of each marker, in map units. The map is 3840 x 2160.")]
+    [SerializeField, Min(1f)] private float size = 150f;
+    [Tooltip("Icon size as a share of the marker. Keeps the icon inside the ring.")]
+    [SerializeField, Range(0.1f, 1f)] private float iconScale = 0.6f;
+    [Tooltip("Writes the NPC's speaker name, or the item's bag name, under its marker.")]
+    [SerializeField] private bool showNames = true;
+    [SerializeField] private TMP_FontAsset nameFont;
+    [SerializeField, Min(1f)] private float nameSize = 60f;
+    [SerializeField] private Color nameColor = new Color(0.25f, 0.13f, 0.06f);
+
+    private readonly List<Marker> markers = new List<Marker>();
+    private int shown;
+    private QuestManager quests;
+    private InventoryController bag;
+    private bool dirty;
+
+    // Markers listen only while the map is open; opening the map works them out again.
+    private void OnEnable()
+    {
+        dirty = true;
+        Refresh();
+    }
+
+    private void OnDisable() => Follow(null, null);
+
+    private void LateUpdate()
+    {
+        Refresh();
+        Place();
+    }
+
+    private void Refresh()
+    {
+        var level = QuestManager.Instance;
+        Follow(level != null && level.gameObject.scene == gameObject.scene ? level : null, InventoryController.instance);
+        if (!dirty) return;
+        dirty = false;
+        Resolve();
+    }
+
+    // The bag outlives the level, so the map lets go of it when it closes or unloads.
+    private void Follow(QuestManager nextQuests, InventoryController nextBag)
+    {
+        if (quests != nextQuests)
+        {
+            if (quests != null) quests.StatusChanged -= OnQuestChanged;
+            quests = nextQuests;
+            if (quests != null) quests.StatusChanged += OnQuestChanged;
+            dirty = true;
+        }
+        if (bag != nextBag)
+        {
+            if (bag != null) bag.ItemsChanged -= OnBagChanged;
+            bag = nextBag;
+            if (bag != null) bag.ItemsChanged += OnBagChanged;
+            dirty = true;
+        }
+    }
+
+    // A picked-up item still counts in the level when the bag reports it, so the work waits for LateUpdate.
+    private void OnQuestChanged(string questID, QuestStatus status) => dirty = true;
+    private void OnBagChanged() => dirty = true;
+
+    private void Resolve()
+    {
+        shown = 0;
+        if (quests != null && rows != null)
+        {
+            var player = PlayerController.instance;
+            Vector3 from = player != null ? player.transform.position : Vector3.zero;
+            foreach (var row in rows)
+                if (row != null && TryResolve(row, from, out var target, out var icon, out var name))
+                    Show(target, icon, name);
+        }
+        for (int i = shown; i < markers.Count; i++)
+        {
+            markers[i].target = null;
+            markers[i].root.gameObject.SetActive(false);
+        }
+    }
+
+    private bool TryResolve(Row row, Vector3 from, out Transform target, out Sprite icon, out string name)
+    {
+        target = null;
+        icon = row.icon;
+        name = null;
+        if (!HasId(row.quest)) return false;
+        var status = quests.GetQuestStatus(row.quest.questID);
+        if (status == QuestStatus.Completed)
+            return !string.IsNullOrEmpty(row.thenGoTo) && FindSpeaker(row.thenGoTo, out target, out name);
+        // An errand for a quest that is already over leads nowhere.
+        if (HasId(row.offeredDuring) && quests.GetQuestStatus(row.offeredDuring.questID) == QuestStatus.Completed)
+            return false;
+        if (row.waitFor != null && row.waitFor.Length > 0)
+            return AllComplete(row.waitFor) && FindGiver(row.quest, out target, out name);
+        if (status == QuestStatus.InProgress)
+        {
+            // The giver's check counts the bag, so an item in the bag is as good as delivered here.
+            if (!string.IsNullOrEmpty(row.fetchItem) && bag != null && bag.GetItemCount(row.fetchItem) <= 0 &&
+                FindItem(row.fetchItem, from, out target))
+            {
+                if (row.itemIcon != null) icon = row.itemIcon;
+                name = InventoryController.GetDisplayName(row.fetchItem);
+                return true;
+            }
+            return FindGiver(row.quest, out target, out name);
+        }
+        // Not taken yet: lead the player to the giver while the quest that sends them there is under way.
+        return HasId(row.offeredDuring) && quests.GetQuestStatus(row.offeredDuring.questID) == QuestStatus.InProgress &&
+            FindGiver(row.quest, out target, out name);
+    }
+
+    private static bool HasId(QuestData quest) => quest != null && !string.IsNullOrEmpty(quest.questID);
+
+    private bool AllComplete(QuestData[] list)
+    {
+        foreach (var quest in list)
+            if (HasId(quest) && quests.GetQuestStatus(quest.questID) != QuestStatus.Completed) return false;
+        return true;
+    }
+
+    // The NPC whose conversation offers the quest, marked where the NPC stands.
+    private bool FindGiver(QuestData quest, out Transform target, out string name)
+    {
+        foreach (var offer in FindObjectsByType<TimelineCondition>(FindObjectsInactive.Exclude))
+        {
+            var offered = offer.OfferedQuest;
+            if (offered == null || offered.questID != quest.questID || offer.gameObject.scene != gameObject.scene) continue;
+            var npc = offer.GetComponent<TimelineTrigger>();
+            target = npc != null ? Where(npc) : offer.transform;
+            name = npc != null ? npc.SpeakerName : null;
+            return true;
+        }
+        target = null;
+        name = null;
+        return false;
+    }
+
+    private bool FindSpeaker(string speaker, out Transform target, out string name)
+    {
+        foreach (var npc in FindObjectsByType<TimelineTrigger>(FindObjectsInactive.Exclude))
+        {
+            if (npc.SpeakerName != speaker || npc.gameObject.scene != gameObject.scene) continue;
+            target = Where(npc);
+            name = speaker;
+            return true;
+        }
+        target = null;
+        name = null;
+        return false;
+    }
+
+    // The NPC's body when it is in the level, otherwise the talk zone.
+    private static Transform Where(TimelineTrigger npc) =>
+        npc.TalkAnchor != null && npc.TalkAnchor.gameObject.activeInHierarchy ? npc.TalkAnchor : npc.transform;
+
+    // Any pickup with the key counts, including one the player dropped. Found by its Item, never by object name.
+    private bool FindItem(string key, Vector3 from, out Transform target)
+    {
+        target = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var item in FindObjectsByType<Item>(FindObjectsInactive.Exclude))
+        {
+            if (!item.isActiveAndEnabled || item.itemName != key || item.quantity <= 0 ||
+                item.gameObject.scene != gameObject.scene) continue;
+            float distance = (item.transform.position - from).sqrMagnitude;
+            if (distance >= nearest) continue;
+            nearest = distance;
+            target = item.transform;
+        }
+        return target != null;
+    }
+
+    private void Show(Transform target, Sprite icon, string name)
+    {
+        for (int i = 0; i < shown; i++)
+            if (markers[i].target == target) return;
+        if (shown == markers.Count) markers.Add(Create());
+        var marker = markers[shown++];
+        marker.target = target;
+        marker.icon.sprite = icon;
+        marker.icon.enabled = icon != null;
+        if (marker.label != null) marker.label.text = name ?? "";
+    }
+
+    // Every frame while open, so a marker keeps to its target. One whose target has gone is worked out again.
+    private void Place()
+    {
+        var player = PlayerController.instance;
+        bool sameLevel = projection != null && player != null && player.gameObject.scene == gameObject.scene;
+        var space = projection != null ? projection.transform.parent : null;
+        for (int i = 0; i < shown; i++)
+        {
+            var marker = markers[i];
+            var target = marker.target;
+            bool present = target != null && target.gameObject.activeInHierarchy;
+            if (!present) dirty = true;
+            Vector2 spot = default;
+            bool visible = sameLevel && present && space != null && projection.TryProject(target.position, out spot);
+            marker.root.gameObject.SetActive(visible);
+            if (!visible) continue;
+            Vector3 local = transform.InverseTransformPoint(space.TransformPoint(spot));
+            marker.root.localPosition = new Vector3(local.x, local.y, 0f);
+        }
+    }
+
+    private Marker Create()
+    {
+        var root = new GameObject("Quest marker", typeof(RectTransform)).GetComponent<RectTransform>();
+        root.SetParent(transform, false);
+        root.anchorMin = root.anchorMax = root.pivot = new Vector2(0.5f, 0.5f);
+        root.sizeDelta = new Vector2(size, size);
+        if (ring != null) AddImage(root, "Ring", ring, ringColor, size);
+        var marker = new Marker { root = root, icon = AddImage(root, "Icon", null, Color.white, ring != null ? size * iconScale : size) };
+        if (showNames)
+        {
+            var label = new GameObject("Name", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            var box = label.rectTransform;
+            box.SetParent(root, false);
+            box.anchorMin = box.anchorMax = new Vector2(0.5f, 0f);
+            box.pivot = new Vector2(0.5f, 1f);
+            box.anchoredPosition = Vector2.zero;
+            box.sizeDelta = new Vector2(size * 4f, nameSize * 1.4f);
+            if (nameFont != null) label.font = nameFont;
+            label.fontSize = nameSize;
+            label.fontStyle = FontStyles.Bold;
+            label.color = nameColor;
+            label.alignment = TextAlignmentOptions.Top;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.raycastTarget = false;
+            marker.label = label;
+        }
+        return marker;
+    }
+
+    // Markers never take clicks, so the map's own buttons beneath them still work.
+    private static Image AddImage(RectTransform parent, string name, Sprite sprite, Color color, float side)
+    {
+        var image = new GameObject(name, typeof(RectTransform)).AddComponent<Image>();
+        image.rectTransform.SetParent(parent, false);
+        image.rectTransform.sizeDelta = new Vector2(side, side);
+        image.sprite = sprite;
+        image.color = color;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        return image;
+    }
+}

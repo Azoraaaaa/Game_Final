@@ -17,6 +17,10 @@ public class TimelineTrigger : MonoBehaviour, IWorldInteraction
 
     public bool isChase;
 
+    // The quest map marks NPCs where they stand, under the name their talk prompt uses.
+    internal Transform TalkAnchor => talkAnchor;
+    internal string SpeakerName => speakerName;
+
     private void OnEnable() => WorldInteraction.Register(this);
     private void OnDisable()
     {

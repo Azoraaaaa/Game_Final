@@ -35,6 +35,15 @@ public sealed class MapPlayerMarker : MonoBehaviour
 
     private void LateUpdate() => Place();
 
+    // Where a world position falls on the map, in the parent's space, by the same fit as the arrow.
+    // Quest markers may ask before this marker has been enabled for the current opening.
+    internal bool TryProject(Vector3 world, out Vector2 local)
+    {
+        if (!calibrated) calibrated = Calibrate();
+        local = calibrated ? origin + east * world.x + north * world.z : default;
+        return calibrated;
+    }
+
     private void Place()
     {
         var player = PlayerController.instance;
@@ -53,6 +62,7 @@ public sealed class MapPlayerMarker : MonoBehaviour
 
     private bool Calibrate()
     {
+        if (layer == null) layer = transform.parent as RectTransform;
         if (layer == null || landmarks == null) return false;
         var canvas = GetComponentInParent<Canvas>(true);
         if (canvas == null) return false;

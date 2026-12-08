@@ -15,6 +15,39 @@ public class QuestUI : MonoBehaviour
     
     private List<GameObject> activeQuestItems = new List<GameObject>();
     
+    // The run's bag, followed while this panel is enabled. It outlives the level, so the panel lets go on unload.
+    private InventoryController bag;
+
+    private void OnEnable() => FollowBag();
+    private void OnDisable() => SetBag(null);
+    // The bag can be bound after this panel wakes, or rebound for a new run.
+    private void LateUpdate()
+    {
+        if (bag != InventoryController.instance) FollowBag();
+    }
+
+    private void FollowBag()
+    {
+        SetBag(InventoryController.instance);
+        RefreshObjectives();
+    }
+
+    private void SetBag(InventoryController next)
+    {
+        if (bag == next) return;
+        if (bag != null) bag.ItemsChanged -= RefreshObjectives;
+        bag = next;
+        if (bag != null) bag.ItemsChanged += RefreshObjectives;
+    }
+
+    // Held amounts follow the bag as items are picked up, dropped, used, sold or delivered.
+    private void RefreshObjectives()
+    {
+        if (!showObjectives) return;
+        foreach (var item in activeQuestItems)
+            if (item != null && item.TryGetComponent<QuestItemUI>(out var view)) view.ShowObjective();
+    }
+
     void Start()
     {
         if (questPanel != null)
