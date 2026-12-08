@@ -18,6 +18,8 @@ public sealed class MapPlayerMarker : MonoBehaviour
     // A point on the map, in the parent's space: origin + east * world x + north * world z.
     private Vector2 origin, east, north;
     private bool calibrated;
+    // The fit has been tried since the map opened. A map that cannot be fitted is tried once per opening, not every frame.
+    private bool tried;
 
     private void Awake()
     {
@@ -29,9 +31,12 @@ public sealed class MapPlayerMarker : MonoBehaviour
     // The map opens with the marker already in place, and keeps it in step every frame while it is open.
     private void OnEnable()
     {
+        tried = true;
         calibrated = Calibrate();
         Place();
     }
+
+    private void OnDisable() => tried = false;
 
     private void LateUpdate() => Place();
 
@@ -39,7 +44,11 @@ public sealed class MapPlayerMarker : MonoBehaviour
     // Quest markers may ask before this marker has been enabled for the current opening.
     internal bool TryProject(Vector3 world, out Vector2 local)
     {
-        if (!calibrated) calibrated = Calibrate();
+        if (!calibrated && !tried)
+        {
+            tried = true;
+            calibrated = Calibrate();
+        }
         local = calibrated ? origin + east * world.x + north * world.z : default;
         return calibrated;
     }

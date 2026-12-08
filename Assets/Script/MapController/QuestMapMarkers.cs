@@ -21,7 +21,8 @@ public sealed class QuestMapMarkers : MonoBehaviour
         public QuestData offeredDuring;
         [Tooltip("Optional. The giver is marked once all of these quests are complete, whether or not the row's quest has been taken, and not before.")]
         public QuestData[] waitFor;
-        [Tooltip("Optional bag key, such as Sword. While the quest is in progress and the bag holds none, " +
+        [Tooltip("Optional bag key, such as Sword. While the quest is in progress and the bag holds fewer than the quest asks for " +
+            "(the Required Amounts of its objectives with this ID added up, or one if none has it), " +
             "the nearest one lying in the level is marked instead of the giver.")]
         public string fetchItem;
         [Tooltip("Optional speaker name, as on the NPC's Timeline Trigger, such as Marro. Marked once the quest is complete.")]
@@ -146,8 +147,8 @@ public sealed class QuestMapMarkers : MonoBehaviour
             return AllComplete(row.waitFor) && FindGiver(row.quest, out target, out name);
         if (status == QuestStatus.InProgress)
         {
-            // The giver's check counts the bag, so an item in the bag is as good as delivered here.
-            if (!string.IsNullOrEmpty(row.fetchItem) && bag != null && bag.GetItemCount(row.fetchItem) <= 0 &&
+            // The giver counts what the bag holds, so the item is marked only until the bag holds as many as the quest asks for.
+            if (!string.IsNullOrEmpty(row.fetchItem) && bag != null && bag.GetItemCount(row.fetchItem) < Needed(row.quest, row.fetchItem) &&
                 FindItem(row.fetchItem, from, out target))
             {
                 if (row.itemIcon != null) icon = row.itemIcon;
@@ -162,6 +163,18 @@ public sealed class QuestMapMarkers : MonoBehaviour
     }
 
     private static bool HasId(QuestData quest) => quest != null && !string.IsNullOrEmpty(quest.questID);
+
+    // How many of the item the quest asks for: the Required Amounts of its objectives with that ID added up.
+    // With no such objective, one in the bag is enough.
+    private static int Needed(QuestData quest, string item)
+    {
+        int needed = 0;
+        if (quest.objectives != null)
+            foreach (var objective in quest.objectives)
+                if (objective != null && objective.objectiveID == item && objective.requiredAmount > 0)
+                    needed += objective.requiredAmount;
+        return needed > 0 ? needed : 1;
+    }
 
     private bool AllComplete(QuestData[] list)
     {
