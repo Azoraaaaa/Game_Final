@@ -64,6 +64,13 @@ public class Item : WorldPickup
             if (accepted > 0 && ui != null)
                 ui.ShowFirstPickup(itemName, sprite, PickupName, inventory.PickupPurpose(itemName, itemDescription));
             ui?.ShowPickupResult(result);
+            // One sound for each pickup that takes something: coins clink, anything else pops. A full bag stays silent.
+            var feedback = UIController.instance;
+            if (accepted > 0 && feedback != null)
+            {
+                if (itemName == InventoryController.MoneyKey) feedback.PlayCoinSound();
+                else feedback.PlayPickupSound();
+            }
             if (remaining == 0)
             {
                 if (respawner != null) respawner.Deplete(this);

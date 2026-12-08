@@ -32,6 +32,21 @@ public class UIController : MonoBehaviour
     public GameObject weaponCanvasPrefab;
     public InventoryController Inventory { get; private set; }
 
+    [Header("Reward and pickup feedback")]
+    [Tooltip("Shown in the pickup notice when the Chief's fare reaches the wallet.")]
+    [SerializeField] private Sprite coinIcon;
+    [Tooltip("A font with Chinese glyphs, for the Chief's reward notice.")]
+    [SerializeField] private TMP_FontAsset rewardFont;
+    [Tooltip("A 2D source on this object. It plays the feedback sounds below.")]
+    [SerializeField] private AudioSource feedbackAudio;
+    [Tooltip("The Chief's reward and every coin pickup.")]
+    [SerializeField] private AudioClip coinClip;
+    [Tooltip("Every other item or journal page picked up from the ground.")]
+    [SerializeField] private AudioClip pickupClip;
+    // How many times each sound has played in this run, for checking that one event plays one sound.
+    internal int CoinSoundPlays { get; private set; }
+    internal int PickupSoundPlays { get; private set; }
+
     private readonly HashSet<string> introducedItems = new HashSet<string>();
     internal bool MarkItemIntroduced(string key) => introducedItems.Add(key);
 
@@ -290,11 +305,14 @@ public class UIController : MonoBehaviour
     {
         var quests = Level1Quests;
         if (!FareGranted && quests != null && quests.GetQuestStatus(ChiefQuestId) == QuestStatus.Completed)
-            TrySettleTrainingReport(quests.GetQuestData(ChiefQuestId), out _);
+            TrySettleTrainingReport(quests.GetQuestData(ChiefQuestId), out _, out _);
     }
 
-    internal bool TrySettleTrainingReport(QuestData report, out string reason)
+    // Returns true for the first report and for every later visit. Only the call that puts
+    // the fare in the wallet sets credited.
+    internal bool TrySettleTrainingReport(QuestData report, out string reason, out bool credited)
     {
+        credited = false;
         reason = "Your training report is unavailable. Return to the Chief in the village.";
         var quests = Level1Quests;
         if (quests == null || report == null || quests.GetQuestData(ChiefQuestId) != report) return false;
@@ -318,10 +336,37 @@ public class UIController : MonoBehaviour
             // Those observers must see the new balance and the matching receipt together.
             coins += PassageFare;
             passage = PassageState.Reserved;
+            credited = true;
         }
         if (status == QuestStatus.InProgress) quests.CompleteQuest(ChiefQuestId);
         RefreshCoinLabels();
         reason = null;
+        return true;
+    }
+
+    // The Chief's fare has just reached the wallet: the pickup notice shows the gift and the coins clink once.
+    internal void ShowChiefReward()
+    {
+        if (instance != this) return;
+        UIManager.instance?.ShowReward($"村长赠予 · 金币 +{PassageFare}", coinIcon, rewardFont);
+        PlayCoinSound();
+    }
+
+    internal void PlayCoinSound()
+    {
+        if (PlayFeedback(coinClip)) CoinSoundPlays++;
+    }
+
+    internal void PlayPickupSound()
+    {
+        if (PlayFeedback(pickupClip)) PickupSoundPlays++;
+    }
+
+    // The source lives on this run object, so a pickup that is destroyed at once does not cut its sound short.
+    private bool PlayFeedback(AudioClip clip)
+    {
+        if (instance != this || clip == null || feedbackAudio == null) return false;
+        feedbackAudio.PlayOneShot(clip);
         return true;
     }
 

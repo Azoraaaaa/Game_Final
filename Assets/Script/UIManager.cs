@@ -19,9 +19,14 @@ public class UIManager : MonoBehaviour
     private Coroutine notificationCoroutine;
     private PickupNotice amountNotice;
     private PickupNotice introductionNotice;
+    private PickupNotice rewardNotice;
     private readonly Queue<(string text, Sprite icon)> introductions = new Queue<(string, Sprite)>();
     private float amountUntil;
     private float introductionUntil;
+    private float rewardUntil;
+    // Rewards come with a conversation, so they sit above the dialogue box and the item introductions.
+    private const float RewardHeight = 0.45f;
+    private const float RewardSeconds = 3f;
 
     private void Awake()
     {
@@ -146,12 +151,22 @@ public class UIManager : MonoBehaviour
             introductions.Enqueue(($"<b>{name}</b>\n{purpose}", icon));
     }
 
+    // A gift in the pickup notice's look, shown at once with any icon and text. A font is needed for Chinese text.
+    internal void ShowReward(string text, Sprite icon, TMP_FontAsset font)
+    {
+        if (notificationText == null || string.IsNullOrEmpty(text)) return;
+        rewardNotice ??= new PickupNotice(notificationText, "Reward", RewardHeight, font);
+        rewardNotice.Show(text, icon);
+        rewardUntil = Time.time + RewardSeconds;
+    }
+
     private void LateUpdate()
     {
         bool menuOpen = UIController.BlocksGameplayInput;
         if (notificationText != null) notificationText.enabled = !menuOpen;
         bool exploring = PlayerController.instance != null && Time.timeScale > 0f && !menuOpen;
         amountNotice?.SetVisible(exploring && Time.time < amountUntil);
+        rewardNotice?.SetVisible(exploring && Time.time < rewardUntil);
         if (exploring && introductions.Count > 0 && Time.time >= introductionUntil)
         {
             var next = introductions.Dequeue();
@@ -168,7 +183,7 @@ public class UIManager : MonoBehaviour
         private readonly TextMeshProUGUI label;
         private UnityEngine.UI.Image icon;
 
-        public PickupNotice(TextMeshProUGUI source, string name, float height)
+        public PickupNotice(TextMeshProUGUI source, string name, float height, TMP_FontAsset font = null)
         {
             var background = new GameObject(name + " panel", typeof(RectTransform), typeof(UnityEngine.UI.Image))
                 .GetComponent<UnityEngine.UI.Image>();
@@ -183,6 +198,7 @@ public class UIManager : MonoBehaviour
             label.gameObject.SetActive(true);
             label.raycastTarget = false;
             label.color = Color.white;
+            if (font != null) label.font = font;
             label.fontSize = source.fontSize * 0.68f;
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;

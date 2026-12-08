@@ -10,6 +10,7 @@ public abstract class StoryPagePickup : WorldPickup
     {
         var story = StoryManager.instance;
         if (story == null || !story.CollectPage(Page)) return;
+        UIController.instance?.PlayPickupSound();
         var ui = UIManager.instance;
         ui?.ShowFirstPickup("Journal page", story.PageIcon(Page), PickupName, "Open your journal with U to read this page.");
         ui?.ShowPickupResult($"Journal updated: page {Page}.");

@@ -249,9 +249,13 @@ public class TimelineCondition : MonoBehaviour
         if (this == null || gameObject.scene != UnityEngine.SceneManagement.SceneManager.GetActiveScene()) return;
         var wallet = UIController.instance;
         string reason = "Your wallet is unavailable. Please return to the Chief in a moment.";
-        if (wallet != null && wallet.TrySettleTrainingReport(offeredQuest, out reason))
+        if (wallet != null && wallet.TrySettleTrainingReport(offeredQuest, out reason, out bool credited))
+        {
             DialogueManager.Instance.StartQuestReminder(completedDialogue,
                 wallet.FarePaid ? "Marro has received your fare. Your boat is ready to board." : null);
+            // Later visits settle too, but only the visit that pays out shows the gift.
+            if (credited) wallet.ShowChiefReward();
+        }
         else
             DialogueManager.Instance.StartQuestReminder(inProgressDialogue, reason);
     }
