@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -320,33 +321,16 @@ public class PlayerController : MonoBehaviour
             //UIController.instance.AmmoText.text = "Ammo: " + activeGun.currentAmmo;
         }
     }
+    // Top-row keys 1-5 pick the fist, sword, bow, bomb and magic; the same key again puts the weapon away.
     public void DoAttack()
     {
-        if (Input.GetKeyDown(KeyCode.Keypad1))
-        {
-            Debug.Log("Key1");
-            SwitchWeaponTo(0);
-        }
-        else if (Input.GetKeyDown(KeyCode.Keypad2))
-        {
-            Debug.Log("Key2");
-            SwitchWeaponTo(1);
-        }
-        else if (Input.GetKeyDown(KeyCode.Keypad3))
-        {
-            Debug.Log("Key3");
-            SwitchWeaponTo(2);
-        }
-        else if (Input.GetKeyDown(KeyCode.Keypad4))
-        {
-            Debug.Log("Key4");
-            SwitchWeaponTo(3);
-        }
-        else if (Input.GetKeyDown(KeyCode.Keypad5))
-        {
-            Debug.Log("Key5");
-            SwitchWeaponTo(4);
-        }
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (keyboard.digit1Key.wasPressedThisFrame) SwitchWeaponTo(0);
+        else if (keyboard.digit2Key.wasPressedThisFrame) SwitchWeaponTo(1);
+        else if (keyboard.digit3Key.wasPressedThisFrame) SwitchWeaponTo(2);
+        else if (keyboard.digit4Key.wasPressedThisFrame) SwitchWeaponTo(3);
+        else if (keyboard.digit5Key.wasPressedThisFrame) SwitchWeaponTo(4);
     }
     public interface IWeaponHandler
     {

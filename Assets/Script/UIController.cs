@@ -230,10 +230,15 @@ public class UIController : MonoBehaviour
             StoryManager.instance.ToggleStoryScreen();
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-            GameManager.Instance.LoadDebugScene(2);
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-            GameManager.Instance.LoadDebugScene(3);
+        // Dev keys: F7 loads Level2, F8 readies Level2's fist and sword for testing, F9 loads Level3.
+        // The top-row 1-5 keys belong to weapon switching.
+        var game = GameManager.Instance;
+        if (game != null && !PlayerController.ControlLocked)
+        {
+            if (keyboard.f7Key.wasPressedThisFrame) game.LoadDebugScene(2);
+            else if (keyboard.f9Key.wasPressedThisFrame) game.LoadDebugScene(3);
+            else if (keyboard.f8Key.wasPressedThisFrame) game.ReadyLevel2MeleeForTest();
+        }
 #endif
     }
 

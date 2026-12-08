@@ -309,6 +309,21 @@ public class GameManager : MonoBehaviour
             buildIndex >= 0 && buildIndex < SceneManager.sceneCountInBuildSettings)
             LoadGameplayScene(buildIndex);
     }
+
+    // Dev key F8 in Level2. Only the two learned flags, the two melee weapons' unlock state and their HUD
+    // slots change; the bag, quests and coins are left alone, so pressing it again gives the same result.
+    internal bool ReadyLevel2MeleeForTest()
+    {
+        var current = PlayerController.instance;
+        if (!CanRequestLoad || parkedGameplayScene.IsValid() || current == null ||
+            current.gameObject.scene.path != "Assets/Scenes/Level2.unity" ||
+            !CanGrantTraining(TrainingSkill.Fist) || !CanGrantTraining(TrainingSkill.Sword)) return false;
+        GrantTraining(TrainingSkill.Fist);
+        GrantTraining(TrainingSkill.Sword);
+        WeaponManager.instance.changeWeaponUI(current.currentWeapon);
+        if (UIManager.instance != null) UIManager.instance.ShowNotification("[Dev] Fist and sword ready", 2f);
+        return true;
+    }
 #endif
 
     public void RestartGame()
