@@ -96,7 +96,7 @@ public class PlayerController : MonoBehaviour
         canMove = true; // 默认允许移动
     }
 
-    // Menus, lessons, the departure and any open conversation (also while it waits behind the shop) hold the
+    // Menus, lessons, cinematics and any open conversation (also while it waits behind the shop) hold the
     // player in place: no walking, jumping, dashing, weapon switching or attacking. The camera stays free.
     internal static bool ControlLocked =>
         UIController.BlocksGameplayInput ||
@@ -216,6 +216,19 @@ public class PlayerController : MonoBehaviour
     public void SetControl(bool hasControl)
     {
         CC.enabled = hasControl;
+    }
+
+    // The departure takes the body: any jump, dash or roll in flight stops, and the player stands still.
+    internal void HaltMoves()
+    {
+        StopAllCoroutines();
+        isJumping = isDashing = isRolling = false;
+        fallingSpeed = 0f;
+        if (anim == null) return;
+        anim.SetBool("isJumping", false);
+        anim.SetBool("isDashing", false);
+        anim.SetBool("isRolling", false);
+        anim.SetFloat("Speed", 0f);
     }
 
     internal static bool WeaponAttackPressed() => !ControlLocked && Input.GetMouseButtonDown(0);

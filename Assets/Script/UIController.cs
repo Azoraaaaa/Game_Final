@@ -56,7 +56,7 @@ public class UIController : MonoBehaviour
     private GameObject previousSelection;
     private int panelChangeFrame = -1;
     public static bool BlocksGameplayInput =>
-        (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingDeparture) ||
+        (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingCinematic) ||
         (instance != null && (instance.openPanels.Count != 0 || instance.panelChangeFrame == Time.frameCount));
     internal static bool MenuOpen => instance != null && instance.openPanels.Count != 0;
     internal bool IsTopPanel(GameObject panel) => openPanels.Count != 0 && openPanels[openPanels.Count - 1] == panel;
@@ -174,6 +174,8 @@ public class UIController : MonoBehaviour
     private void ClearPanels()
     {
         foreach (var panel in openPanels) SetPanelVisible(panel, true);
+        // Menus dropped without closing (a new level, an unloaded scene) must not leave the game frozen.
+        if (openPanels.Count != 0) Time.timeScale = previousTimeScale;
         openPanels.Clear();
         previousSelection = null;
         panelChangeFrame = -1;
@@ -197,19 +199,23 @@ public class UIController : MonoBehaviour
         else if (pause != null) pause.SetGameMode();
     }
 
+    // A cinematic starts: one Esc per open menu closes them all, top first.
+    internal void CloseAllPanels()
+    {
+        for (int left = openPanels.Count; left > 0 && openPanels.Count > 0; left--) HandleEscape();
+    }
+
     private void Update()
     {
         if (instance != this || SceneManager.GetActiveScene() != boundScene) return;
 
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
-        if (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingDeparture)
+        var timelines = TimelineManager.Instance;
+        if (timelines != null && timelines.IsPlayingCinematic)
         {
-            if (keyboard.escapeKey.wasPressedThisFrame)
-            {
-                panelChangeFrame = Time.frameCount;
-                TimelineManager.Instance.InterruptDeparture();
-            }
+            // In a cinematic only Esc works, pausing and resuming it. Once the departure has finished, Esc waits too.
+            if (keyboard.escapeKey.wasPressedThisFrame && !timelines.IsLeavingLevel) HandleEscape();
             return;
         }
         if (keyboard.escapeKey.wasPressedThisFrame)

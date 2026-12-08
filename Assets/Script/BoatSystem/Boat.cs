@@ -211,6 +211,9 @@ public class Boat : MonoBehaviour
     {
         return playerController;
     }
+
+    // The departure Timeline carries the player on this point of the deck.
+    internal Transform StandPoint => playerStandPoint;
     
     private void CheckForDocking()
     {

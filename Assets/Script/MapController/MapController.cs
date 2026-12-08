@@ -20,7 +20,7 @@ public class MapController : MonoBehaviour
     void Update()
     {
         // 按下M键打开/关闭大地图
-        if (Input.GetKeyDown(KeyCode.M))
+        if (Input.GetKeyDown(KeyCode.M) && CanToggleMap)
         {
             isMapOpen = !isMapOpen;
             mapUI.SetActive(isMapOpen);
@@ -30,6 +30,16 @@ public class MapController : MonoBehaviour
                 UpdateMapLocations();
             }
         }
+    }
+
+    // Cinematics, menus and the pause leave the big map as it is.
+    internal static bool CanToggleMap => !UIController.BlocksGameplayInput && Time.timeScale > 0f;
+
+    // Closes the big map and keeps the M key's state in step.
+    public void CloseMap()
+    {
+        isMapOpen = false;
+        if (mapUI != null) mapUI.SetActive(false);
     }
 
     public void UpdateMapLocations()

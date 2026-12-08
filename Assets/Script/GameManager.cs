@@ -22,6 +22,10 @@ public class GameManager : MonoBehaviour
     private AsyncOperation sceneLoad;
     private Scene parkedGameplayScene;
     private bool CanRequestLoad => this == Instance && sceneLoad == null;
+    // A load or unload this manager started is still under way.
+    internal bool IsLoadingScene => sceneLoad != null;
+    // Return to Home keeps this level dormant until PLAY unloads it.
+    internal bool IsParked(Scene scene) => parkedGameplayScene.IsValid() && scene == parkedGameplayScene;
 
     // 单例模式
     public static GameManager Instance { get; private set; }

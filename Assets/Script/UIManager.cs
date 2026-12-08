@@ -31,6 +31,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         if (!TryGetComponent<WorldInteraction>(out _)) gameObject.AddComponent<WorldInteraction>();
+        if (!TryGetComponent<CinematicOverlay>(out _)) gameObject.AddComponent<CinematicOverlay>();
         if (notificationText != null)
         {
             notificationText.gameObject.SetActive(false);
