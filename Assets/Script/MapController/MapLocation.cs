@@ -66,6 +66,9 @@ public class MapLocation : MonoBehaviour
             Debug.Log("Teleporting player to " + locationID);
 
             player.Relocate(teleportDestination.position, player.transform.rotation);
+            // Teleporting away on foot must not strand the boat: an empty boat goes to a remembered berth
+            // near the destination, or near home when none is (Boat.ReturnToBerthNear).
+            Boat.RecallEmptyBoats(player);
         }
         else
         {

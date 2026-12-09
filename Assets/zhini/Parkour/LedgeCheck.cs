@@ -28,8 +28,8 @@ public class LedgeCheck : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Menus, conversations, lessons and cinematics hold the player, parkour included.
-        if (PlayerController.ControlLocked) return;
+        // Menus, conversations, lessons, cinematics and riding the boat hold the player, parkour included.
+        if (PlayerController.ActionsLocked) return;
         PerformRayCast();
     }
 

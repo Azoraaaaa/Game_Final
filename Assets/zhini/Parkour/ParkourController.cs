@@ -13,8 +13,8 @@ public class ParkourController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Menus, conversations, lessons and cinematics hold the player, parkour included.
-        if (PlayerController.ControlLocked) return;
+        // Menus, conversations, lessons, cinematics and riding the boat hold the player, parkour included.
+        if (PlayerController.ActionsLocked) return;
         if (Input.GetButton("Jump") && !playerInAction)
         {
             var hitData = barrierChecker.CheckBarrier();

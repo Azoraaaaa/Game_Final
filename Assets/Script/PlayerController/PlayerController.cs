@@ -90,6 +90,9 @@ public class PlayerController : MonoBehaviour
         Relocate(spawnPosition, spawnRotation);
     }
 
+    // Where the player started this scene (RespawnAtStart puts the player back here).
+    internal Vector3 SpawnPosition => spawnPosition;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -104,10 +107,16 @@ public class PlayerController : MonoBehaviour
         (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingLesson) ||
         (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen);
 
+    // Set by Boat while the player rides it: the body stays on the deck and the keys steer the boat.
+    internal bool IsAboard { get; set; }
+
+    // Everything the body does (walking, jumping, dashing, rolling, weapons, parkour) also stops aboard.
+    internal static bool ActionsLocked => ControlLocked || (instance != null && instance.IsAboard);
+
     // Update is called once per frame
     void Update()
     {
-        if (ControlLocked)
+        if (ControlLocked || IsAboard)
         {
             anim.SetFloat("Speed", 0);
             return;
@@ -232,7 +241,7 @@ public class PlayerController : MonoBehaviour
         anim.SetFloat("Speed", 0f);
     }
 
-    internal static bool WeaponAttackPressed() => !ControlLocked && Input.GetMouseButtonDown(0);
+    internal static bool WeaponAttackPressed() => !ActionsLocked && Input.GetMouseButtonDown(0);
 
     private Weapon TrainingWeapon(TrainingSkill skill)
     {

@@ -26,9 +26,27 @@ public class DockingPoint : MonoBehaviour, IWorldInteraction
     private Collider zone;
     private Collider boatCollider;
 
+    // The exit point (or the dock itself) put down on the ground below it, so the player does not drop
+    // from a point that floats above the floor (as the cave dock's point does).
     public Vector3 GetExitPosition()
     {
-        return exitPoint != null ? exitPoint.position : transform.position;
+        Vector3 point = exitPoint != null ? exitPoint.position : transform.position;
+        RaycastHit[] hits = Physics.RaycastAll(point + Vector3.up, Vector3.down, 6f,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = float.MaxValue;
+        Vector3 ground = point;
+        foreach (RaycastHit hit in hits)
+        {
+            // Neither the boat nor the player (riding on it) counts as ground.
+            if (hit.collider.GetComponentInParent<Boat>() != null ||
+                hit.collider.GetComponentInParent<PlayerController>() != null) continue;
+            if (hit.distance < nearest)
+            {
+                nearest = hit.distance;
+                ground = hit.point + Vector3.up * 0.05f;
+            }
+        }
+        return ground;
     }
     
     private void OnEnable() => WorldInteraction.Register(this);
@@ -160,13 +178,19 @@ public class DockingPoint : MonoBehaviour, IWorldInteraction
 
     public void Interact(PlayerController player)
     {
+        // Getting off is never held back by the dock's quest, so the player can't be stranded on the water.
+        if (nearbyBoat.IsOccupied())
+        {
+            nearbyBoat.ExitBoat(this);
+            return;
+        }
         if (!CanUseBoat())
         {
             UIManager.instance?.ShowNotification("Complete the dock's quest before boarding.", 3f);
             return;
         }
-        if (nearbyBoat.IsOccupied()) nearbyBoat.ExitBoat(this);
-        else nearbyBoat.BoardBoat(player);
+        nearbyBoat.RememberBerth(this);
+        nearbyBoat.BoardBoat(player);
     }
 
     private bool CanUseBoat()

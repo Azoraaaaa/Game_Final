@@ -94,10 +94,12 @@ public class PlayerHealthSystem : MonoBehaviour
             if (cp.gameObject.scene == scene && !string.IsNullOrEmpty(cpName) && cp.cpName == cpName)
             {
                 player.Relocate(cp.transform.position, cp.transform.rotation);
+                Boat.RecallEmptyBoats(player);
                 return;
             }
         }
         player.RespawnAtStart();
+        Boat.RecallEmptyBoats(player);
     }
 
 
