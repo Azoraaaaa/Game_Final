@@ -6906,52 +6906,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 280705317}
   m_Mesh: {fileID: 2897785591754834998, guid: b241ea4e181a1934c9d58673cc0e02b8, type: 3}
---- !u!1 &284084536 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 491346037312331906, guid: f311b7d93ce87434082545de6facecbe, type: 3}
-  m_PrefabInstance: {fileID: 6322882951645184600}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &284084537 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2513678748106394990, guid: f311b7d93ce87434082545de6facecbe, type: 3}
-  m_PrefabInstance: {fileID: 6322882951645184600}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 284084536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7cd30f50a2cecd41ba41b1480a8d8fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &284084539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 284084536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Events:
-    m_Signals:
-    - {fileID: 11400000, guid: 2d71098e29d0c3b47a77a6eba02f25d7, type: 2}
-    m_Events:
-    - m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 284084537}
-          m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-          m_MethodName: LoadNextScene
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!1 &285316809
 GameObject:
   m_ObjectHideFlags: 0
@@ -16065,6 +16019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineCondition: {fileID: 0}
+  speakerName: Islander
   isChase: 0
 --- !u!65 &439937137
 BoxCollider:
@@ -20020,6 +19975,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineCondition: {fileID: 571381451}
+  speakerName: Lira
   isChase: 0
 --- !u!65 &571381453
 BoxCollider:
@@ -29835,6 +29791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineCondition: {fileID: 943720336}
+  speakerName: Witch
   isChase: 0
 --- !u!65 &943720338
 BoxCollider:
@@ -46983,6 +46940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineCondition: {fileID: 1571961520}
+  speakerName: Chief
   isChase: 0
 --- !u!65 &1571961522
 BoxCollider:
@@ -56916,7 +56874,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4567495a572357d468c1cb116d677ed5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  locationID: spot 2
+  locationID: Spot 2
 --- !u!65 &1877933976
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -56950,7 +56908,8 @@ Transform:
   m_LocalPosition: {x: 266.15, y: 50.4, z: 18.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1877933981}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1877933978
@@ -56966,12 +56925,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineStates:
-  - timeline: {fileID: 0}
-    canRepeat: 0
+  - timeline: {fileID: 2025452903}
+    isLevel1Departure: 0
+    isLevelExit: 1
+    canRepeat: 1
     hasPlayed: 0
-    requiredItemId: 
-    requiredQuestId: 
-    isQuestComplete: 0
+    requiredItemId: Key
+    requiredQuestId: M02
+    isQuestComplete: 1
+    lockedQuestText: The seal will not open yet. Help the village chief first.
+    lockedItemText: The seal has a keyhole. Find its key.
+    exitStandPoint: {fileID: 1877933981}
 --- !u!114 &1877933979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56985,7 +56949,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timelineCondition: {fileID: 1877933978}
+  speakerName: Altar
+  promptText: E  Open the seal
   isChase: 0
+--- !u!1 &1877933980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1877933981}
+  m_Layer: 0
+  m_Name: EndingStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1877933981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877933980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.4, y: -2.3294, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1877933977}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &1883710797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57972,7 +57969,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 374289202576707483, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133430876219670553, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3705028537381535112, guid: 78df1db2fbc8ec64f949fac0c05bf693, type: 3}
       propertyPath: m_LocalPosition.x
@@ -60299,8 +60300,6 @@ PlayableDirector:
     value: {fileID: 238668698}
   - key: {fileID: 2295574956610538621, guid: 30f7eb9a10b2b5646af176010b7c416c, type: 2}
     value: {fileID: 1546972453}
-  - key: {fileID: -106666196268063850, guid: 30f7eb9a10b2b5646af176010b7c416c, type: 2}
-    value: {fileID: 284084539}
   m_ExposedReferences:
     m_References:
     - ce95ca44145584742b8b069b07c9daa3: {fileID: 1483946865}
@@ -60580,7 +60579,7 @@ PrefabInstance:
       objectReference: {fileID: 3692388478185105057}
     - target: {fileID: 3086457298378376448, guid: c335d244abaae454e8cfa4152a9b0c38, type: 3}
       propertyPath: allQuests.Array.size
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3086457298378376448, guid: c335d244abaae454e8cfa4152a9b0c38, type: 3}
       propertyPath: 'allQuests.Array.data[0]'
@@ -60602,10 +60601,6 @@ PrefabInstance:
       propertyPath: 'allQuests.Array.data[4]'
       value: 
       objectReference: {fileID: 11400000, guid: 8f9dc2da8ef1654428a6a97669694a8a, type: 2}
-    - target: {fileID: 3086457298378376448, guid: c335d244abaae454e8cfa4152a9b0c38, type: 3}
-      propertyPath: 'allQuests.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 60eca5adebff2cd4dbf6e5cafa562ba0, type: 2}
     - target: {fileID: 6129512680231374663, guid: c335d244abaae454e8cfa4152a9b0c38, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -72247,6 +72242,7 @@ MonoBehaviour:
   mainQuestContainer: {fileID: 1883795277145932948}
   sideQuestContainer: {fileID: 5370121304087575864}
   questItemPrefab: {fileID: 7781879028282347767, guid: eacaecfedaa52af408e57711a543ff4c, type: 3}
+  showObjectives: 1
 --- !u!114 &3705155451876471137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85209,10 +85205,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 491346037312331906, guid: f311b7d93ce87434082545de6facecbe, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 284084539}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f311b7d93ce87434082545de6facecbe, type: 3}
 --- !u!1001 &6353826131737295168
 PrefabInstance:

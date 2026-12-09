@@ -19,7 +19,12 @@ MonoBehaviour:
   questType: 1
   prerequisiteQuests: []
   requiredLevel: 0
-  objectives: []
+  objectives:
+  - objectiveID: Wine
+    description: Wine
+    requiredAmount: 3
+    currentAmount: 0
+    isCompleted: 0
   experienceReward: 0
   goldReward: 0
   itemRewards: []

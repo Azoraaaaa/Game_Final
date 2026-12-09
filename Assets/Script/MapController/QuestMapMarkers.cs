@@ -14,17 +14,27 @@ public sealed class QuestMapMarkers : MonoBehaviour
     [Serializable]
     internal sealed class Row
     {
-        [Tooltip("The quest this row follows. Its giver is the NPC whose Timeline Condition offers it (Offered Quest).")]
+        [Tooltip("The quest this row follows. Its giver is the NPC named in Giver, or else the NPC whose Timeline Condition offers it (Offered Quest).")]
         public QuestData quest;
+        [Tooltip("Optional speaker name of the giver, as on the NPC's Timeline Trigger, such as Chief. " +
+            "Leave empty to find the giver by Offered Quest.")]
+        public string giver;
         [Tooltip("Optional. While this quest is in progress, the giver is marked before the row's quest is taken. " +
             "Once this quest is complete, the row marks nothing until its own quest is complete.")]
         public QuestData offeredDuring;
-        [Tooltip("Optional. The giver is marked once all of these quests are complete, whether or not the row's quest has been taken, and not before.")]
+        [Tooltip("Optional. Once this quest has been taken, in progress or complete, the giver is marked before the row's quest is taken.")]
+        public QuestData offeredAfter;
+        [Tooltip("Optional. The giver is marked once all of these quests are complete, whether or not the row's quest has been taken, and not before. " +
+            "Once the row's quest is taken, its items in Fetch Item and Also Fetch come first.")]
         public QuestData[] waitFor;
         [Tooltip("Optional bag key, such as Sword. While the quest is in progress and the bag holds fewer than the quest asks for " +
             "(the Required Amounts of its objectives with this ID added up, or one if none has it), " +
             "the nearest one lying in the level is marked instead of the giver.")]
         public string fetchItem;
+        [Tooltip("Optional. More bag keys the same quest asks for, each counted like Fetch Item. The nearest one still lacking is marked.")]
+        public string[] alsoFetch;
+        [Tooltip("Optional speaker name, such as Altar. Once the bag holds everything the quest asks for, this speaker is marked instead of the giver.")]
+        public string deliverTo;
         [Tooltip("Optional speaker name, as on the NPC's Timeline Trigger, such as Marro. Marked once the quest is complete.")]
         public string thenGoTo;
         [Tooltip("Icon for the giver, and for the speaker in Then Go To.")]
@@ -54,7 +64,8 @@ public sealed class QuestMapMarkers : MonoBehaviour
     [SerializeField, Min(1f)] private float size = 150f;
     [Tooltip("Icon size as a share of the marker. Keeps the icon inside the ring.")]
     [SerializeField, Range(0.1f, 1f)] private float iconScale = 0.6f;
-    [Tooltip("Writes the NPC's speaker name, or the item's bag name, under its marker.")]
+    [Tooltip("Writes the NPC's speaker name under its marker; for an item, its bag name, or the quest objective's description " +
+        "when the bag has no name of its own for it (Herb1 shows as Moonshade Bloom).")]
     [SerializeField] private bool showNames = true;
     [SerializeField] private TMP_FontAsset nameFont;
     [SerializeField, Min(1f)] private float nameSize = 60f;
@@ -143,26 +154,82 @@ public sealed class QuestMapMarkers : MonoBehaviour
         // An errand for a quest that is already over leads nowhere.
         if (HasId(row.offeredDuring) && quests.GetQuestStatus(row.offeredDuring.questID) == QuestStatus.Completed)
             return false;
+        // A taken quest with things to fetch leads to them first, then to whoever they are for.
+        if (status == QuestStatus.InProgress && HasErrand(row))
+            return TryErrand(row, from, ref icon, out target, out name);
         if (row.waitFor != null && row.waitFor.Length > 0)
-            return AllComplete(row.waitFor) && FindGiver(row.quest, out target, out name);
+            return AllComplete(row.waitFor) && FindRowGiver(row, out target, out name);
         if (status == QuestStatus.InProgress)
-        {
-            // The giver counts what the bag holds, so the item is marked only until the bag holds as many as the quest asks for.
-            if (!string.IsNullOrEmpty(row.fetchItem) && bag != null && bag.GetItemCount(row.fetchItem) < Needed(row.quest, row.fetchItem) &&
-                FindItem(row.fetchItem, from, out target))
-            {
-                if (row.itemIcon != null) icon = row.itemIcon;
-                name = InventoryController.GetDisplayName(row.fetchItem);
-                return true;
-            }
-            return FindGiver(row.quest, out target, out name);
-        }
-        // Not taken yet: lead the player to the giver while the quest that sends them there is under way.
+            return FindRowGiver(row, out target, out name);
+        // Not taken yet: lead the player to the giver once the quest that opens this one has been taken,
+        if (HasId(row.offeredAfter) && IsTaken(row.offeredAfter))
+            return FindRowGiver(row, out target, out name);
+        // or while the quest that sends them there is under way.
         return HasId(row.offeredDuring) && quests.GetQuestStatus(row.offeredDuring.questID) == QuestStatus.InProgress &&
-            FindGiver(row.quest, out target, out name);
+            FindRowGiver(row, out target, out name);
     }
 
     private static bool HasId(QuestData quest) => quest != null && !string.IsNullOrEmpty(quest.questID);
+
+    private bool IsTaken(QuestData quest)
+    {
+        var status = quests.GetQuestStatus(quest.questID);
+        return status == QuestStatus.InProgress || status == QuestStatus.Completed;
+    }
+
+    private static bool HasErrand(Row row)
+    {
+        foreach (string key in Errand(row)) return true;
+        return false;
+    }
+
+    // The bag keys in Fetch Item and Also Fetch.
+    private static IEnumerable<string> Errand(Row row)
+    {
+        if (!string.IsNullOrEmpty(row.fetchItem)) yield return row.fetchItem;
+        if (row.alsoFetch == null) yield break;
+        foreach (string key in row.alsoFetch)
+            if (!string.IsNullOrEmpty(key)) yield return key;
+    }
+
+    // The giver counts what the bag holds, so an item is marked only until the bag holds as many as the quest asks for.
+    // Of the items still lacking, the nearest one lying in the level is marked. With nothing lacking, Deliver To is marked,
+    // or else the giver. Without a bag, or with nothing lacking that lies in the level, the giver is marked too.
+    private bool TryErrand(Row row, Vector3 from, ref Sprite icon, out Transform target, out string name)
+    {
+        if (bag != null)
+        {
+            bool lacking = false;
+            string nearestKey = null;
+            Transform nearest = null;
+            float best = float.PositiveInfinity;
+            foreach (string key in Errand(row))
+            {
+                if (bag.GetItemCount(key) >= Needed(row.quest, key)) continue;
+                lacking = true;
+                if (!FindItem(key, from, out var item)) continue;
+                float distance = (item.position - from).sqrMagnitude;
+                if (distance >= best) continue;
+                best = distance;
+                nearest = item;
+                nearestKey = key;
+            }
+            if (nearest != null)
+            {
+                target = nearest;
+                if (row.itemIcon != null) icon = row.itemIcon;
+                name = ItemName(row.quest, nearestKey);
+                return true;
+            }
+            if (!lacking && !string.IsNullOrEmpty(row.deliverTo) && FindSpeaker(row.deliverTo, out target, out name))
+                return true;
+        }
+        return FindRowGiver(row, out target, out name);
+    }
+
+    // The row's giver: the speaker named in Giver, or else the NPC whose conversation offers the quest.
+    private bool FindRowGiver(Row row, out Transform target, out string name) =>
+        !string.IsNullOrEmpty(row.giver) ? FindSpeaker(row.giver, out target, out name) : FindGiver(row.quest, out target, out name);
 
     // How many of the item the quest asks for: the Required Amounts of its objectives with that ID added up.
     // With no such objective, one in the bag is enough.
@@ -174,6 +241,18 @@ public sealed class QuestMapMarkers : MonoBehaviour
                 if (objective != null && objective.objectiveID == item && objective.requiredAmount > 0)
                     needed += objective.requiredAmount;
         return needed > 0 ? needed : 1;
+    }
+
+    // The item's bag name. Where the bag has no name of its own for it (GetDisplayName hands the key back),
+    // the name the quest gives it: the description of its first objective with that ID, such as Moonshade Bloom for Herb1.
+    private static string ItemName(QuestData quest, string key)
+    {
+        string name = InventoryController.GetDisplayName(key);
+        if (name != key || quest == null || quest.objectives == null) return name;
+        foreach (var objective in quest.objectives)
+            if (objective != null && objective.objectiveID == key)
+                return string.IsNullOrWhiteSpace(objective.description) ? name : objective.description;
+        return name;
     }
 
     private bool AllComplete(QuestData[] list)

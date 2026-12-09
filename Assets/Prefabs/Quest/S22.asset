@@ -19,7 +19,22 @@ MonoBehaviour:
   questType: 1
   prerequisiteQuests: []
   requiredLevel: 0
-  objectives: []
+  objectives:
+  - objectiveID: Herb1
+    description: Moonshade Bloom
+    requiredAmount: 1
+    currentAmount: 0
+    isCompleted: 0
+  - objectiveID: Herb2
+    description: Whisperleaf
+    requiredAmount: 1
+    currentAmount: 0
+    isCompleted: 0
+  - objectiveID: Herb3
+    description: Ashen Root
+    requiredAmount: 1
+    currentAmount: 0
+    isCompleted: 0
   experienceReward: 0
   goldReward: 0
   itemRewards: []

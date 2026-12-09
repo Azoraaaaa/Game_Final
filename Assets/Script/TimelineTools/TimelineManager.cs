@@ -15,6 +15,7 @@ public class TimelineManager : MonoBehaviour
     private PlayableDirector currentTimeline;
     private PlayableDirector directorToFinishOnDialogueExit;
     private PlayableDirector controlledDirector;
+    // The Level1 departure, or a level exit that plays the same way without the boat.
     private bool isDeparture;
     private DialogueManager lessonDialogue;
     public bool IsPlayingLesson => controlledDirector != null && !isDeparture;
@@ -31,13 +32,15 @@ public class TimelineManager : MonoBehaviour
     private DirectorWrapMode departureWrap;
     // The departure has finished and asked for the next level. Until that level replaces this one, nothing else runs.
     private bool leavingLevel;
+    // What the player is told when the next level does not load. The departure and a level exit each set their own.
+    private string stalledText = "The voyage could not continue. Try the boat again.";
     private PlayableDirector opening;
     private Object prologue;
     // The departure sails the boat along its local -Z, so the player faces that way, towards the bow.
     private static readonly Quaternion FacingBow = Quaternion.Euler(0f, 180f, 0f);
     private const double EndTolerance = 0.01;
 
-    // A cinematic is the prologue card, a level opening, or the departure until the next level replaces this one.
+    // A cinematic is the prologue card, a level opening, or the departure or a level exit until the next level replaces this one.
     // It holds the player, closes the menus and the map, and leaves only the Esc hint on screen.
     public bool IsPlayingCinematic => IsPlayingDeparture || leavingLevel || opening != null || prologue != null;
     internal bool IsLeavingLevel => leavingLevel;
@@ -83,12 +86,13 @@ public class TimelineManager : MonoBehaviour
 
     public bool CanPlayLesson(PlayableDirector director, out string reason)
     {
-        return CanPlayCinematic(director, false, out reason);
+        return CanPlayCinematic(director, "lesson", out reason);
     }
 
-    private bool CanPlayCinematic(PlayableDirector director, bool departure, out string reason)
+    // Sequence names the cinematic in what the player is told: departure, lesson or ending. Only a lesson needs a conversation.
+    private bool CanPlayCinematic(PlayableDirector director, string sequence, out string reason)
     {
-        string sequence = departure ? "departure" : "lesson";
+        bool lesson = sequence == "lesson";
         reason = $"The {sequence} timeline is unavailable.";
         if (!isActiveAndEnabled || director == null || !director.isActiveAndEnabled ||
             director.gameObject.scene != UnityEngine.SceneManagement.SceneManager.GetActiveScene() ||
@@ -147,9 +151,9 @@ public class TimelineManager : MonoBehaviour
                 }
             }
         }
-        if (!hasCamera || (!departure && !hasDialogue))
+        if (!hasCamera || (lesson && !hasDialogue))
         {
-            reason = departure ? "The departure camera shot is unavailable." : "The lesson needs a camera and a dialogue track.";
+            reason = lesson ? "The lesson needs a camera and a dialogue track." : $"The {sequence} camera shot is unavailable.";
             return false;
         }
         reason = null;
@@ -167,7 +171,7 @@ public class TimelineManager : MonoBehaviour
         reason = "Your current voyage is unavailable. Try the boat again.";
         var run = UIController.instance;
         if (run == null || !run.CanDepartLevel1(out reason)) return false;
-        if (!CanPlayCinematic(director, true, out reason)) return false;
+        if (!CanPlayCinematic(director, "departure", out reason)) return false;
         var player = PlayerController.instance;
         var standPoint = FindDeck(director);
         if (player == null || player.gameObject.scene != director.gameObject.scene || standPoint == null)
@@ -180,9 +184,48 @@ public class TimelineManager : MonoBehaviour
         // The departure holds its last frame, with the player aboard, until the next level replaces this one.
         departureWrap = director.extrapolationMode;
         director.extrapolationMode = DirectorWrapMode.Hold;
+        stalledText = "The voyage could not continue. Try the boat again.";
         if (BeginControlledPlayback(director, true)) return true;
         reason = "The departure could not start. Your fare is paid. Try the boat again.";
         return false;
+    }
+
+    // A level exit, such as the altar at the end of Level2. It plays like the departure, holding the player and the HUD,
+    // but nobody boards. With a stand point the player is first put there, out of the shot's way; without one they stay
+    // where they stand. Either way they wait there until the next level, loaded once at the last frame, replaces this one.
+    internal bool TryPlayLevelExit(PlayableDirector director, Transform standPoint, out string reason)
+    {
+        reason = "The way on is not ready. Try again.";
+        var game = GameManager.Instance;
+        if (director == null || game == null || game.IsLoadingScene || game.IsParked(director.gameObject.scene)) return false;
+        if (!CanPlayCinematic(director, "ending", out reason)) return false;
+        if (standPoint != null && !PlaceForExit(director, standPoint))
+        {
+            reason = "The way on is not ready. Try again.";
+            return false;
+        }
+        ClearScreen();
+        departureWrap = director.extrapolationMode;
+        director.extrapolationMode = DirectorWrapMode.Hold;
+        stalledText = "The way on could not open. Try the seal again.";
+        if (BeginControlledPlayback(director, true)) return true;
+        reason = "The ending could not start. Try again.";
+        return false;
+    }
+
+    // Puts the player on the exit's stand point, facing its heading, with any jump, dash or roll stopped. Nothing needs
+    // undoing: if the ending then fails to start or to load the next level, the player gets control back right there.
+    // Refused aboard a boat, which carries the player, and while the CharacterController is off, as it is all through a
+    // climb, whose own moves would undo this one.
+    private static bool PlaceForExit(PlayableDirector director, Transform standPoint)
+    {
+        var player = PlayerController.instance;
+        if (player == null || player.gameObject.scene != director.gameObject.scene || player.IsAboard ||
+            player.GetComponentInParent<Boat>(true) != null ||
+            !player.TryGetComponent<CharacterController>(out var controller) || !controller.enabled) return false;
+        player.HaltMoves();
+        player.Relocate(standPoint.position, Quaternion.Euler(0f, standPoint.eulerAngles.y, 0f));
+        return true;
     }
 
     // The boat is what the departure's Animation track moves. Its stand point is the player's place on deck.
@@ -242,7 +285,7 @@ public class TimelineManager : MonoBehaviour
         if (game != null && game.IsParked(player.gameObject.scene)) player.gameObject.SetActive(false);
     }
 
-    // At its last frame the departure asks once for the next level, which unloads this one and its player.
+    // At its last frame the departure, or a level exit, asks once for the next level, which unloads this one and its player.
     private void UpdateDeparture()
     {
         if (passenger != null && deck != null) PinPassenger();
@@ -253,10 +296,10 @@ public class TimelineManager : MonoBehaviour
         var game = GameManager.Instance;
         if (game != null) game.LoadNextScene();
         if (game != null && game.IsLoadingScene) return;
-        // Nothing is loading. Rather than leave the player on the boat, give them back at the dock.
+        // Nothing is loading. Rather than leave the player held, give control back, and the departure's passenger at the dock.
         leavingLevel = false;
         StopControlledPlayback();
-        if (UIManager.instance != null) UIManager.instance.ShowNotification("The voyage could not continue. Try the boat again.", 4f);
+        if (UIManager.instance != null) UIManager.instance.ShowNotification(stalledText, 4f);
     }
 
     // A level opening plays by itself (Play On Awake). It holds the player and the HUD until it ends.

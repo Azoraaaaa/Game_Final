@@ -8,6 +8,9 @@ public class TimelineTrigger : MonoBehaviour, IWorldInteraction
     [SerializeField] private Transform talkAnchor;
     [SerializeField] private Texture talkBubble;
     [SerializeField] private string speakerName;
+    [Tooltip("Optional. Replaces the prompt, such as E  Open the seal. Left empty, the prompt is E  Talk to and the Speaker Name, " +
+        "or E  Interact without one.")]
+    [SerializeField] private string promptText;
     private Transform head;
     private Renderer body;
     private RawImage marker;
@@ -34,7 +37,8 @@ public class TimelineTrigger : MonoBehaviour, IWorldInteraction
         zone = GetComponent<Collider>();
         zone.isTrigger = true;
         if (timelineCondition == null) timelineCondition = GetComponent<TimelineCondition>();
-        prompt = string.IsNullOrEmpty(speakerName) ? "E  Interact" : "E  Talk to " + speakerName;
+        prompt = !string.IsNullOrEmpty(promptText) ? promptText
+            : string.IsNullOrEmpty(speakerName) ? "E  Interact" : "E  Talk to " + speakerName;
         if (talkAnchor == null) return;
         var actor = talkAnchor.GetComponentInChildren<Animator>();
         if (actor != null && actor.isHuman) head = actor.GetBoneTransform(HumanBodyBones.Head);

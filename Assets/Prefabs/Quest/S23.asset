@@ -18,7 +18,12 @@ MonoBehaviour:
   questType: 1
   prerequisiteQuests: []
   requiredLevel: 0
-  objectives: []
+  objectives:
+  - objectiveID: Key
+    description: Key
+    requiredAmount: 1
+    currentAmount: 0
+    isCompleted: 0
   experienceReward: 0
   goldReward: 0
   itemRewards: []

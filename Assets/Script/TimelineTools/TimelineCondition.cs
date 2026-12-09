@@ -7,11 +7,22 @@ public class TimelineState
 {
     public PlayableDirector timeline;
     public bool isLevel1Departure;
+    [Tooltip("This Timeline ends the level and then loads the next one. Its prompt shows even while the conditions below are unmet; " +
+        "E then says what is missing. The Required Item only has to be in the bag and is not used up.")]
+    public bool isLevelExit;
     public bool canRepeat = false;
     public bool hasPlayed = false;
     public string requiredItemId = "";
     public string requiredQuestId = "";
     public bool isQuestComplete = false;
+    [Tooltip("Level exit only. Shown on E while the Required Quest is not yet as Is Quest Complete asks. Checked before the item.")]
+    public string lockedQuestText;
+    [Tooltip("Level exit only. Shown on E while the bag holds no Required Item.")]
+    public string lockedItemText;
+    [Tooltip("Level exit only. Where the player is put when the ending starts, turned to its heading on the ground plane. " +
+        "Place it at the height the player stands at there (in Play Mode, read the player's Y): the player does not fall " +
+        "while the ending plays. Left empty, the player stays where they stand.")]
+    public Transform exitStandPoint;
 }
 
 public class TimelineCondition : MonoBehaviour
@@ -63,8 +74,8 @@ public class TimelineCondition : MonoBehaviour
             var state = timelineStates[i];
             if (state == null || state.timeline == null || !state.timeline.isActiveAndEnabled ||
                 state.timeline.playableAsset == null || state.timeline.state == PlayState.Playing) continue;
-            // The boat also handles ineligible players by giving the next step.
-            if (state.isLevel1Departure || CanPlayState(state)) return true;
+            // The boat and a level exit also answer players who are not ready yet, with the next step or what is missing.
+            if (state.isLevel1Departure || state.isLevelExit || CanPlayState(state)) return true;
         }
         return false;
     }
@@ -101,6 +112,18 @@ public class TimelineCondition : MonoBehaviour
         {
             string reason = "The departure timeline is unavailable. Try the boat again.";
             if (manager != null && manager.TryPlayDeparture(state.timeline, out reason)) return true;
+            if (UIManager.instance != null) UIManager.instance.ShowNotification(reason, 4f);
+            return false;
+        }
+        // A level exit stays where it is: it neither marks itself played nor moves on to the next state.
+        if (state.isLevelExit)
+        {
+            string reason = LockedReason(state);
+            if (reason == null)
+            {
+                reason = "The way on is not ready. Try again.";
+                if (manager != null && manager.TryPlayLevelExit(state.timeline, state.exitStandPoint, out reason)) return true;
+            }
             if (UIManager.instance != null) UIManager.instance.ShowNotification(reason, 4f);
             return false;
         }
@@ -352,12 +375,21 @@ public class TimelineCondition : MonoBehaviour
         return true;
     }
 
-    // 这个方法需要根据你的物品系统来实现
+    // The item only has to be in the bag. Nothing here uses it up.
     private bool HasRequiredItem(string itemId)
     {
-        // TODO: 实现物品检查逻辑
-        // 例如：return InventoryManager.Instance.HasItem(itemId);
-        return false;
+        var bag = InventoryController.instance;
+        return bag != null && bag.GetItemCount(itemId) > 0;
+    }
+
+    // What still keeps a level exit shut, the quest before the item. Null once nothing does.
+    private string LockedReason(TimelineState state)
+    {
+        if (!string.IsNullOrEmpty(state.requiredQuestId) && IsQuestCompleted(state.requiredQuestId) != state.isQuestComplete)
+            return string.IsNullOrEmpty(state.lockedQuestText) ? "The way on is still closed." : state.lockedQuestText;
+        if (!string.IsNullOrEmpty(state.requiredItemId) && !HasRequiredItem(state.requiredItemId))
+            return string.IsNullOrEmpty(state.lockedItemText) ? "Something is still missing." : state.lockedItemText;
+        return null;
     }
 
     private bool IsQuestCompleted(string questId)
