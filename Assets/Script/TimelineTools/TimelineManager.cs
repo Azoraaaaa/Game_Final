@@ -44,6 +44,9 @@ public class TimelineManager : MonoBehaviour
     // It holds the player, closes the menus and the map, and leaves only the Esc hint on screen.
     public bool IsPlayingCinematic => IsPlayingDeparture || leavingLevel || opening != null || prologue != null;
     internal bool IsLeavingLevel => leavingLevel;
+    // The Timeline this manager started last is playing, a conversation's included, also before its dialogue box
+    // opens. The big map waits for it.
+    internal bool IsPlayingTimeline => currentTimeline != null && currentTimeline.state == PlayState.Playing;
 
     private void Awake()
     {

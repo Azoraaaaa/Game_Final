@@ -60,6 +60,8 @@ public class UIController : MonoBehaviour
         (instance != null && (instance.openPanels.Count != 0 || instance.panelChangeFrame == Time.frameCount));
     internal static bool MenuOpen => instance != null && instance.openPanels.Count != 0;
     internal bool IsTopPanel(GameObject panel) => openPanels.Count != 0 && openPanels[openPanels.Count - 1] == panel;
+    // The run's UI is bound to this scene, so the scene's panels can join the list.
+    internal bool IsBoundTo(Scene scene) => scene.IsValid() && boundScene == scene;
 
     // Menus and conversations need the pointer for their buttons; exploring keeps it locked for the camera.
     internal static void RefreshCursor()
@@ -196,7 +198,8 @@ public class UIController : MonoBehaviour
         if (top == BagScreen) Inventory.SetBagOpen(false);
         else if (top == StoryScreen) StoryManager.instance.ToggleStoryScreen();
         else if (top == ShopScreen) CloseShop();
-        else if (pause != null) pause.SetGameMode();
+        // A big map on top closes and the pause menu stays shut. Otherwise the top panel is the pause menu.
+        else if (!MapController.TryCloseFrom(top) && pause != null) pause.SetGameMode();
     }
 
     // A cinematic starts: one Esc per open menu closes them all, top first.
