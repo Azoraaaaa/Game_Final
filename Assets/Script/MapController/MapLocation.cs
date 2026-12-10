@@ -82,7 +82,7 @@ public class MapLocation : MonoBehaviour
             // (Invoke, WaitForSeconds) would wait until the map closes.
             // A jump, dash or roll in flight would carry on along its old heading once time runs again.
             player.HaltMoves();
-            player.Relocate(teleportDestination.position, player.transform.rotation);
+            player.Relocate(GroundBelow(teleportDestination.position, player), player.transform.rotation);
             // Teleporting away on foot must not strand the boat: an empty boat goes to a remembered berth
             // near the destination, or near home when none is (Boat.ReturnToBerthNear).
             Boat.RecallEmptyBoats(player);
@@ -96,5 +96,16 @@ public class MapLocation : MonoBehaviour
             // 如果玩家不在传送点附近，则显示提示信息
             UIManager.instance.ShowNotification("需要先靠近一个传送点才能传送", 2f);
         }
+    }
+
+    // A destination sits inside its teleporter, about 2.5 m above the ground. The player's ground check counts that
+    // trigger as ground, so a player put there would hang in the air until leaving it. Land on the real ground below
+    // instead (the destination itself when nothing solid lies within 10 m).
+    private static Vector3 GroundBelow(Vector3 point, PlayerController player)
+    {
+        int ground = player.surfaceLayer | LayerMask.GetMask("Dock");
+        return Physics.Raycast(point + Vector3.up * 0.5f, Vector3.down, out var hit, 10f, ground, QueryTriggerInteraction.Ignore)
+            ? hit.point + Vector3.up * 0.1f
+            : point;
     }
 } 

@@ -84,7 +84,28 @@ public class MapController : MonoBehaviour
         isMapOpen = true;
         mapUI.SetActive(true);
         UIController.instance.PanelChanged(mapUI, true);
+        RefreshNearTeleporter();
         UpdateMapLocations();
+    }
+
+    // The near-teleporter flag is cleared only by walking out of a teleporter, so a teleport, a respawn or boarding
+    // can leave it set. Where the player stands when the map opens decides it instead; the open map pauses the game,
+    // so it cannot change until the map closes. A disabled LocationTrigger still counts, as its trigger messages do.
+    // Aboard the CharacterController is off, so the player is never inside one.
+    private void RefreshNearTeleporter()
+    {
+        var game = GameManager.Instance;
+        var player = PlayerController.instance;
+        if (game == null || player == null) return;
+        bool near = false;
+        foreach (var trigger in FindObjectsByType<LocationTrigger>(FindObjectsInactive.Exclude))
+        {
+            if (trigger.gameObject.scene != player.gameObject.scene ||
+                !trigger.TryGetComponent<Collider>(out var zone) || !WorldInteraction.StillInside(zone, player)) continue;
+            near = true;
+            break;
+        }
+        game.isNearTeleporter = near;
     }
 
     // Whether a big map of the scene is on screen, however it was opened or closed: M, CloseMap, a cinematic or SetActive.
