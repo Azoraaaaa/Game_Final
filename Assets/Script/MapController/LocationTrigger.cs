@@ -4,6 +4,9 @@ public class LocationTrigger : MonoBehaviour, IWorldInteraction
 {
     public static LocationTrigger instance;
     public string locationID;
+    [SerializeField, Tooltip("Activate as soon as the player enters the area, with no E prompt. For a teleporter that " +
+        "shares its object with another E interaction, such as the altar.")]
+    private bool activateOnEnter;
     private bool playerIsInZone;
     private Collider zone;
     private string prompt;
@@ -27,6 +30,8 @@ public class LocationTrigger : MonoBehaviour, IWorldInteraction
         if (!other.CompareTag("Player") || GameManager.Instance == null) return;
         playerIsInZone = true;
         GameManager.Instance.isNearTeleporter = true;
+        // Trigger messages reach a disabled component too, so only an enabled one activates.
+        if (activateOnEnter && isActiveAndEnabled) Interact(other.GetComponent<PlayerController>());
     }
 
     protected void OnTriggerExit(Collider other)
@@ -40,7 +45,7 @@ public class LocationTrigger : MonoBehaviour, IWorldInteraction
     {
         point = transform.position;
         text = prompt;
-        return playerIsInZone && WorldInteraction.StillInside(zone, player) &&
+        return !activateOnEnter && playerIsInZone && WorldInteraction.StillInside(zone, player) &&
             GameManager.Instance != null && !GameManager.Instance.discoveredLocations.Contains(locationID);
     }
 
