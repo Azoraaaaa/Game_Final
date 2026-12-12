@@ -74,7 +74,7 @@ Shader "GapperGames/Volumetric_Water"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderGraphFunctions.hlsl"
         //#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DBuffer.hlsl"
-        //#include "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/ShaderPass.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/ShaderPass.hlsl"
 
     struct Attributes
     {
@@ -94,7 +94,7 @@ Shader "GapperGames/Volumetric_Water"
         float4 tangentWS;
         float3 viewDirectionWS;
         #if defined(LIGHTMAP_ON)
-        float2 lightmapUV;
+        float2 staticLightmapUV;
         #endif
         #if !defined(LIGHTMAP_ON)
         float3 sh;
@@ -166,7 +166,7 @@ Shader "GapperGames/Volumetric_Water"
         output.interp2.xyzw = input.tangentWS;
         output.interp3.xyz = input.viewDirectionWS;
         #if defined(LIGHTMAP_ON)
-        output.interp4.xy = input.lightmapUV;
+        output.interp4.xy = input.staticLightmapUV;
         #endif
         #if !defined(LIGHTMAP_ON)
         output.interp5.xyz = input.sh;
@@ -196,7 +196,7 @@ Shader "GapperGames/Volumetric_Water"
         output.tangentWS = input.interp2.xyzw;
         output.viewDirectionWS = input.interp3.xyz;
         #if defined(LIGHTMAP_ON)
-        output.lightmapUV = input.interp4.xy;
+        output.staticLightmapUV = input.interp4.xy;
         #endif
         #if !defined(LIGHTMAP_ON)
         output.sh = input.interp5.xyz;
