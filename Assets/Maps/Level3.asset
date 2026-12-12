@@ -348,13 +348,16 @@ MonoBehaviour:
     returnOnlyTail: 0
     paintRoad: 0
     narrowApproach: 0
-    approachHint: Follow the east side of the ring. Jump to the blue altar.
+    approachHint: Jump the east bridge gap, then jump up to the blue altar.
     points:
     - {x: 37.36, y: 32.8, z: 15.57}
     - {x: 34.5, y: 32.8, z: 14.8}
-    - {x: 34, y: 32.8, z: 9}
-    - {x: 27, y: 31.5, z: 1}
-    - {x: 28, y: 31.6, z: -5}
+    - {x: 30, y: 33, z: 11}
+    - {x: 27, y: 31.4, z: 8}
+    - {x: 26.3, y: 31.44, z: 4.8}
+    - {x: 27.2, y: 31.44, z: 2.3}
+    - {x: 27.55, y: 31.57, z: -2.4}
+    - {x: 27.65, y: 31.57, z: -5}
     - {x: 28, y: 31.6, z: -12}
     - {x: 28, y: 31.6, z: -20}
     - {x: 28, y: 31.6, z: -26}
@@ -364,7 +367,9 @@ MonoBehaviour:
     - {x: 50.3, y: 34.6, z: -37.8}
     - {x: 51.3, y: 34.6, z: -36.9}
     jumps:
-    - waypoint: 10
+    - waypoint: 6
+      radius: 2.6
+    - waypoint: 13
       radius: 3.3
   lower: {fileID: 2800000, guid: 43e7bb599f4d12c42b4222321cb48f3b, type: 3}
   upper: {fileID: 2800000, guid: 90012102b41c37f49bbdc0891c0a6ea5, type: 3}

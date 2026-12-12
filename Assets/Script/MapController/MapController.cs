@@ -21,7 +21,11 @@ public class MapController : MonoBehaviour
     // Enabled maps, so other scripts can ask about a level's big map without searching the scene every frame.
     private static readonly List<MapController> enabledMaps = new List<MapController>();
 
-    void OnEnable() => enabledMaps.Add(this);
+    void OnEnable()
+    {
+        enabledMaps.Add(this);
+        navigation?.ObserveDefeats();
+    }
 
     void OnDisable()
     {
@@ -30,10 +34,10 @@ public class MapController : MonoBehaviour
         if (isMapOpen)
         {
             isMapOpen = false;
-            if (gameObject.scene.isLoaded && mapUI != null && mapUI.activeInHierarchy) mapUI.SetActive(false);
+            if (gameObject.scene.isLoaded && mapUI != null && mapUI.activeSelf) mapUI.SetActive(false);
             UIController.instance?.PanelChanged(mapUI, false);
         }
-        if (gameObject.scene.isLoaded && miniMap != null && miniMap.isActiveAndEnabled) miniMap.Show(false);
+        if (gameObject.scene.isLoaded && miniMap != null) miniMap.Show(false);
         navigation?.Dispose();
         enabledMaps.Remove(this);
     }
@@ -51,6 +55,9 @@ public class MapController : MonoBehaviour
         }
         navigation = new MapNavigation(atlas, source, locationsContainer);
         miniMap = Instantiate(miniMapPrefab, miniMapHost, false);
+        // Instantiation can precede the first LateUpdate by an input tick.
+        // Keep the compass and jump cue hidden until the first real sample.
+        miniMap.gameObject.SetActive(false);
         miniMap.Initialize(navigation);
         world = new WorldMapView(this, navigation, (RectTransform)mapUI.transform);
     }
@@ -66,6 +73,7 @@ public class MapController : MonoBehaviour
         {
             // A boss kill can finish the quest and hide the entire HUD in one frame.
             if (navigation.Pending) navigation.Refresh(player.transform.position);
+            else if (!isMapOpen && !mapUI.activeSelf) world.Prepare(player);
             return;
         }
 

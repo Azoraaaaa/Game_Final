@@ -64,7 +64,9 @@ internal sealed class MapNavigation : IDisposable
     public TrailSpan Trail { get; private set; }
     public int TrailMetres { get; private set; }
     public bool JumpAhead { get; private set; }
-    public bool Pending => dirty;
+    // A collected page may be destroyed without a quest or bag event. Never
+    // keep the old route alive while waiting for the next proximity query.
+    public bool Pending => dirty || (Tracked.Key != null && !Tracked.Valid);
     public MapGoal Pin { get; private set; }
     public int Revision { get; private set; }
     public Level3QuestGuide Guide => source.Guide;
@@ -91,6 +93,7 @@ internal sealed class MapNavigation : IDisposable
     private float nextSample;
     private Vector3 routeSample;
     private bool dirty = true;
+    private int defeatFrame = -1;
 
     public MapNavigation(MapAtlas atlas, QuestMapMarkers source, Transform locations)
     {
@@ -100,6 +103,7 @@ internal sealed class MapNavigation : IDisposable
         Stations = locations.GetComponentsInChildren<MapLocation>(true);
         Triggers = SceneObjects<LocationTrigger>();
         Enemies = SceneObjects<EnemyHealthController>();
+        ObserveDefeats();
         Boats = SceneObjects<Boat>();
         var pickups = Guide == null ? SceneObjects<StoryPagePickup>() : Array.Empty<StoryPagePickup>();
         Array.Sort(pickups, (a, b) => a.PageNumber.CompareTo(b.PageNumber));
@@ -121,7 +125,25 @@ internal sealed class MapNavigation : IDisposable
     private T[] SceneObjects<T>() where T : Component =>
         Array.FindAll(UnityEngine.Object.FindObjectsByType<T>(FindObjectsInactive.Include), c => c.gameObject.scene == scene);
 
-    public void Dispose() => Follow(null, null);
+    public void ObserveDefeats()
+    {
+        foreach (var enemy in Enemies)
+            if (enemy != null) enemy.Died += OnEnemyDied;
+        dirty = true;
+    }
+
+    public void Dispose()
+    {
+        foreach (var enemy in Enemies)
+            if (enemy != null) enemy.Died -= OnEnemyDied;
+        Follow(null, null);
+    }
+
+    private void OnEnemyDied()
+    {
+        dirty = true;
+        defeatFrame = Time.frameCount;
+    }
 
     private void Follow(QuestManager manager, InventoryController inventory)
     {
@@ -187,12 +209,13 @@ internal sealed class MapNavigation : IDisposable
     }
 
     // A dropped object registers after the inventory event. Sample in LateUpdate, never
-    // from the event itself. Moving guards and nearby pages are sampled at most 4 Hz.
+    // from the event itself. Use the gameplay clock for the periodic proximity
+    // query. While paused, user actions and change events still invalidate it.
     public void Refresh(Vector3 from, bool force = false)
     {
         var manager = QuestManager.Instance;
         Follow(manager != null && manager.gameObject.scene == scene ? manager : null, InventoryController.instance);
-        if (!force && !dirty && Time.unscaledTime < nextSample)
+        if (!force && !Pending && Time.time < nextSample)
         {
             // A step can pass the entrance to a turn between two goal queries.
             // Reproject only the chosen route, without polling gameplay again.
@@ -201,7 +224,7 @@ internal sealed class MapNavigation : IDisposable
             return;
         }
         using var sample = RefreshGoals.Auto();
-        nextSample = Time.unscaledTime + .25f;
+        nextSample = Time.time + .25f;
         next.Clear();
         source.Resolve(next, quests, bag, from);
         int remaining = 0;
@@ -236,7 +259,9 @@ internal sealed class MapNavigation : IDisposable
         Tracked = Choose(from);
         UpdateRoute(from);
         if (changed || previous != Tracked.Key) Revision++;
-        dirty = false;
+        // A death can follow this frame's cached Level3QuestGuide.Refresh.
+        // Resolve once more next frame, after the guard's drop has registered.
+        dirty = Guide != null && defeatFrame == Time.frameCount;
     }
 
     private void UpdateRoute(Vector3 from)

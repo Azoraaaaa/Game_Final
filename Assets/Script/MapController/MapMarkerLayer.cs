@@ -214,6 +214,8 @@ internal sealed class MapMarkerLayer
     private void TryLabel(Marker marker, Color textColor)
     {
         if (string.IsNullOrEmpty(marker.Caption)) return;
+        // An inactive marker may be measured before TMP's first Awake.
+        if (marker.Text.font == null) marker.Text.font = TMP_Settings.defaultFontAsset;
         if (marker.Text.text != marker.Caption) marker.Text.text = marker.Caption;
         Vector2 size = new(Mathf.Min(185, marker.Text.preferredWidth + 16), 24);
         if (!layout.TryCaption(marker.Center, marker.Radius + 3, size + new Vector2(3, 2), out var point)) return;

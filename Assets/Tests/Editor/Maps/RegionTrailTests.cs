@@ -185,6 +185,8 @@ public sealed class RegionTrailTests
     [TestCase("Level2", "S23", 105.64f, 47.05f, 187.69f, 99.72f, 48.8f, 44.96f)]
     [TestCase("Level2", "M02", 79.38f, 97.36f, 226.73f, 242, 121, 241)]
     [TestCase("Level3", "Yellow Gem", 23.84f, 4.76f, 102.28f, -24, 2, 33)]
+    [TestCase("Level3", "Blue Gem", 27.15f, 31.44f, 2.92f, 51.3f, 34.6f, -36.9f)]
+    [TestCase("Level3", "Blue Gem", 27.98f, 31.53f, 1.66f, 51.3f, 34.6f, -36.9f)]
     [TestCase("Level3", "Blue Gem", 38.65f, 33.26f, -30.77f, 51.3f, 34.6f, -36.9f)]
     public void TakeoffCueFollowsTheCurrentObjectiveAtSurveyedObstacles(
         string region, string goal, float x, float y, float z, float tx, float ty, float tz)
@@ -194,6 +196,19 @@ public sealed class RegionTrailTests
         Assert.That(jump);
         TrailSpan.Find(trails, goal, new Vector3(x, y - 12, z), new Vector3(tx, ty, tz), out jump);
         Assert.That(!jump);
+    }
+
+    [Test]
+    public void EastBridgeCueClearsAfterLandingBeforeTheBlueAltarJump()
+    {
+        var trails = LoadTrails("Level3");
+        var player = new Vector3(27.48f, 31.57f, -4.54f);
+        var altar = new Vector3(51.3f, 34.6f, -36.9f);
+        var bridge = TrailSpan.Find(trails, "Blue Gem", player, altar, out bool cue);
+        Assert.That(bridge.Active);
+        Assert.That(cue, Is.False);
+        Assert.That(bridge.GuidancePoint(MapViewport.Ground(player), bridge.Estimate(player, altar)).y,
+            Is.LessThan(player.z));
     }
 
     // Locations reached by interacting with the page or NPC. The next marker

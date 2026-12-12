@@ -25,6 +25,7 @@ internal sealed class WorldMapView
     private bool dirty, high;
     private int revision = -1;
     private const float Footer = 55;
+    private const float Inset = 36;
 
     internal WorldMapView(MapController owner, MapNavigation navigation, RectTransform root)
     {
@@ -138,6 +139,32 @@ internal sealed class WorldMapView
         dirty = true;
     }
 
+    // Spend at most two idle ticks behind a cinematic. Never enable a panel,
+    // change the cursor, or carry preview geometry into the interactive view.
+    private enum Warmup { Objectives, Markers, Complete }
+    private Warmup warmup;
+
+    internal void Prepare(PlayerController player)
+    {
+        if (warmup == Warmup.Complete || revision >= 0) return;
+        if (warmup == Warmup.Objectives)
+        {
+            sidebar.Draw(player.transform.position, null);
+            warmup = Warmup.Markers;
+            return;
+        }
+
+        warmup = Warmup.Complete;
+        // Before its first activation the Canvas may still have a zero rect.
+        var scaler = viewport.GetComponentInParent<CanvasScaler>(true);
+        if (scaler == null) return;
+        var size = scaler.referenceResolution - new Vector2(MapSidebar.Width, Footer);
+        if (size.x <= 0 || size.y <= 0) return;
+        var preview = new MapViewport();
+        preview.Fit(navigation.Atlas.bounds, size, Inset);
+        markers.Draw(preview, navigation.Atlas.Upstairs(player.transform.position.y), player.transform, null);
+    }
+
     internal void Render(PlayerController player)
     {
         var size = viewport.rect.size;
@@ -145,7 +172,7 @@ internal sealed class WorldMapView
         if (size != previousSize)
         {
             previousSize = size;
-            view.Fit(navigation.Atlas.bounds, size, 36);
+            view.Fit(navigation.Atlas.bounds, size, Inset);
             dirty = true;
         }
 
