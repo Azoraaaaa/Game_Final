@@ -283,7 +283,13 @@ public class TimelineManager : MonoBehaviour
         var player = passenger;
         passenger = null;
         deck = null;
-        if (player == null) return;
+        // A director can stop during scene destruction. Detaching then can leave the old
+        // player in an unloaded scene, still applying fall damage to the new player.
+        if (leavingLevel || player == null)
+        {
+            passengerParent = null;
+            return;
+        }
         var body = player.transform;
         var controller = player.GetComponent<CharacterController>();
         if (controller != null) controller.enabled = false;

@@ -76,20 +76,24 @@ public class Projectile : MonoBehaviour
         
         if (other.CompareTag("Player"))
         {
-            PlayerHealthSystem.instance.TakeDamage(currentDamage);
+            // TakeDamage can synchronously move the player to the checkpoint.
+            hasHit = true;
+            Vector3 impact = other.transform.position;
+            var health = PlayerHealthSystem.instance;
+            float before = health.CurrentHealth;
+            float dealt = health.TakeDamage(currentDamage);
             
             // 根据弹体类型产生不同效果
             switch (projectileType)
             {
                 case ProjectileType.Water:
-                    HandleWaterOrbHit(other.transform.position);
+                    HandleWaterOrbHit(impact);
                     break;
                 case ProjectileType.Ice:
-                    HandleIceOrbHit(other.transform.position);
+                    HandleIceOrbHit(impact, applySlow: dealt > 0f && dealt < before);
                     break;
             }
-            
-            hasHit = true;
+
             Destroy(gameObject);
         }
         else if (other.CompareTag("Environment"))
@@ -128,7 +132,7 @@ public class Projectile : MonoBehaviour
         // Instantiate(waterSplashParticles, hitPosition, Quaternion.identity);
     }
     
-    private void HandleIceOrbHit(Vector3 hitPosition)
+    private void HandleIceOrbHit(Vector3 hitPosition, bool applySlow = true)
     {
         // 生成冰爆炸特效
         if (iceExplosionPrefab != null)
@@ -146,38 +150,26 @@ public class Projectile : MonoBehaviour
         // Instantiate(iceExplosionParticles, hitPosition, Quaternion.identity);
         
         // 范围减速效果
-        ApplySlowEffect(hitPosition);
+        if (applySlow) ApplySlowEffect(hitPosition);
     }
     
     private void ApplySlowEffect(Vector3 center)
     {
-        // 检测范围内的玩家
-        Collider[] hitColliders = Physics.OverlapSphere(center, explosionRadius);
-        
-        foreach (Collider hitCollider in hitColliders)
+        foreach (var hit in Physics.OverlapSphere(center, explosionRadius))
         {
-            if (hitCollider.CompareTag("Player"))
+            if (!hit.CompareTag("Player")) continue;
+            var player = hit.GetComponentInParent<PlayerController>();
+            if (player == null) continue;
+
+            player.ApplySlowEffect(slowAmount, slowDuration);
+            if (slowEffectPrefab != null)
             {
-                // 应用减速效果
-                PlayerMovement playerMovement = hitCollider.GetComponent<PlayerMovement>();
-                if (playerMovement != null)
-                {
-                    playerMovement.ApplySlowEffect(slowAmount, slowDuration);
-                }
-                
-                // 生成减速特效
-                if (slowEffectPrefab != null)
-                {
-                    GameObject slowEffect = Instantiate(slowEffectPrefab, hitCollider.transform.position, Quaternion.identity);
-                    slowEffect.transform.SetParent(hitCollider.transform);
-                    
-                    // 延迟销毁特效
-                    Destroy(slowEffect, slowDuration);
-                }
-                
-                // TODO: 播放减速音效
-                // AudioManager.Instance.PlaySound("slow_effect", hitCollider.transform.position);
+                // Keep the ice on the ground if a later hit causes a respawn.
+                var ice = Instantiate(slowEffectPrefab, player.transform.position, Quaternion.identity);
+                Destroy(ice, slowDuration);
             }
+            // The same player can have more than one collider in the burst.
+            break;
         }
     }
     
@@ -190,4 +182,4 @@ public class Projectile : MonoBehaviour
             Gizmos.DrawWireSphere(transform.position, explosionRadius);
         }
     }
-} 
+}

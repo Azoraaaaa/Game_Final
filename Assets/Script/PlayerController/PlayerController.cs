@@ -53,6 +53,9 @@ public class PlayerController : MonoBehaviour
     private bool isDashing = false;
     private bool isRolling = false;
     private Vector3 actionVelocity;
+    private float slowUntil;
+    private float slowMultiplier = 1f;
+    private float WalkMultiplier => Time.time < slowUntil ? slowMultiplier : 1f;
     private Vector3 standingCenter;
     private float standingHeight;
     private readonly Collider[] headroom = new Collider[12];
@@ -93,8 +96,16 @@ public class PlayerController : MonoBehaviour
         if (instance == this) instance = null;
     }
 
+    // Weapons also change movementSpeed. Refresh the ice timer without overwriting their speed.
+    internal void ApplySlowEffect(float multiplier, float duration)
+    {
+        slowMultiplier = Mathf.Clamp01(multiplier);
+        slowUntil = Time.time + Mathf.Max(0f, duration);
+    }
+
     public void Relocate(Vector3 position, Quaternion rotation)
     {
+        slowUntil = 0f;
         HaltMoves();
         onSurface = false;
         var parent = transform.parent;
@@ -138,7 +149,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (IsClimbing) return;
+        // Only the current scene's player can act on the shared health pool.
+        if (instance != this || IsClimbing) return;
         if (ControlLocked || IsAboard)
         {
             jumpExpiresAt = -1f;
@@ -238,26 +250,15 @@ public class PlayerController : MonoBehaviour
         Vector3 MovementDirection = camForward * input.y + camRight * input.x;
         float movementAmount = Mathf.Clamp01(MovementDirection.magnitude);
 
-        // Gravity Handling
-        if (onSurface && fallingSpeed <= 0f)
-        {
-            fallingSpeed = -2f;
-        }
-        else
-        {
-            fallingSpeed += (Physics.gravity.y * Time.deltaTime) * 2;
-        }
-
         // Rolling and dashing keep gravity on slopes and over ledges.
-        Vector3 finalMove = isRolling || isDashing ? actionVelocity : MovementDirection.normalized * movementSpeed;
-        finalMove.y = fallingSpeed;
+        bool inAction = isRolling || isDashing;
+        float scale = inAction ? 1f : WalkMultiplier;
+        Vector3 finalMove = inAction ? actionVelocity : MovementDirection.normalized * (movementSpeed * scale);
 
         bool blocked = false;
         if (CC.enabled)
         {
-            var flags = MoveBody(finalMove * Time.deltaTime);
-            if ((flags & CollisionFlags.Above) != 0 && fallingSpeed > 0f) fallingSpeed = 0f;
-            if ((flags & CollisionFlags.Below) != 0 && fallingSpeed < 0f) fallingSpeed = -2f;
+            var flags = MoveWithGravity(finalMove, Time.deltaTime);
             // Facing a wall must still turn the player, but a full running stride puts a foot through it.
             if ((flags & CollisionFlags.Sides) != 0 && !isJumping && !isDashing && !isRolling)
             {
@@ -274,7 +275,27 @@ public class PlayerController : MonoBehaviour
         }
 
         if (blocked) anim.SetFloat("Speed", 0f);
-        else anim.SetFloat("Speed", movementAmount, 0.2f, Time.deltaTime);
+        else anim.SetFloat("Speed", movementAmount * scale, 0.2f, Time.deltaTime);
+    }
+
+    private CollisionFlags MoveWithGravity(Vector3 velocity, float elapsed)
+    {
+        // A hitch can consume the entire upward impulse before the first Move. Integrate
+        // airborne motion in short intervals so the controller follows the arc of the jump.
+        bool grounded = onSurface && fallingSpeed <= 0f;
+        int steps = grounded ? 1 : Mathf.Clamp(Mathf.RoundToInt(elapsed * 60f), 1, 32);
+        float dt = elapsed / steps;
+        CollisionFlags flags = CollisionFlags.None;
+        for (int i = 0; i < steps && CC.enabled; ++i)
+        {
+            fallingSpeed = grounded ? -2f : fallingSpeed + Physics.gravity.y * 2f * dt;
+            velocity.y = fallingSpeed;
+            flags = (flags & ~CollisionFlags.Below) | MoveBody(velocity * dt);
+            if ((flags & CollisionFlags.Above) != 0 && fallingSpeed > 0f) fallingSpeed = 0f;
+            grounded = (flags & CollisionFlags.Below) != 0 && fallingSpeed <= 0f;
+            if (grounded) fallingSpeed = -2f;
+        }
+        return flags;
     }
 
     private CollisionFlags MoveBody(Vector3 displacement)
@@ -352,17 +373,63 @@ public class PlayerController : MonoBehaviour
         // During a landing blend the IK goal can be over the low side of a ledge
         // while the animated ankle is still above the high side. Sample at the ankle.
         var ankle = bone.position;
+        var root = transform.position;
+        var scene = Physics.defaultPhysicsScene;
+        var target = ankle;
+        bool raised = ankle.y > root.y + CC.radius;
+        if ((raised && onSurface && !isJumping) || (CC.collisionFlags & CollisionFlags.Sides) != 0)
+            target = LimitFootReach(scene, root, ankle, CC.radius, surfaceLayer);
+        if (target == ankle)
+            target = GroundFoot(scene, CC, root, ankle, soleHeight, surfaceLayer);
+
+        if (target == ankle) return;
+        anim.SetIKPosition(foot, target);
+        anim.SetIKPositionWeight(foot, 1f);
+    }
+
+    private static Vector3 GroundFoot(PhysicsScene scene, CharacterController body, Vector3 root,
+        Vector3 ankle, float soleHeight, int mask)
+    {
         // The trailing foot can be a step uphill when a run blends into a landing.
         // Start the ray above the correction range to keep its origin outside the slope.
         const float maxLift = 0.42f;
-        float castHeight = maxLift + CC.skinWidth;
-        if (!Physics.Raycast(ankle + Vector3.up * castHeight, Vector3.down, out var ground, castHeight + soleHeight,
-                surfaceLayer, QueryTriggerInteraction.Ignore) || ground.normal.y < 0.35f) return;
+        float castHeight = maxLift + body.skinWidth;
+        if (!scene.Raycast(ankle + Vector3.up * castHeight, Vector3.down, out var ground,
+                castHeight + soleHeight, mask, QueryTriggerInteraction.Ignore) || ground.normal.y < .35f)
+            return ankle;
 
         float lift = ground.point.y + soleHeight - ankle.y;
-        if (lift <= 0f || lift > maxLift + soleHeight) return;
-        anim.SetIKPosition(foot, ankle + Vector3.up * Mathf.Min(lift, maxLift));
-        anim.SetIKPositionWeight(foot, 1f);
+        if (lift <= 0f || lift > maxLift + soleHeight) return ankle;
+
+        // A raised foot can still need support on a slope. Reject overhead planks
+        // that are too high to reach from the body on a walkable grade plus one step.
+        if (ankle.y > root.y + body.radius)
+        {
+            var rise = ground.point - root;
+            rise.y -= body.stepOffset;
+            if (rise.y > rise.magnitude * Mathf.Sin(body.slopeLimit * Mathf.Deg2Rad)) return ankle;
+        }
+        return ankle + Vector3.up * Mathf.Min(lift, maxLift);
+    }
+
+    // Sweep at ankle height. A low foot needs a smaller sphere to clear the floor.
+    private static Vector3 LimitFootReach(PhysicsScene scene, Vector3 root, Vector3 ankle, float radius, int mask)
+    {
+        bool raised = ankle.y > root.y + radius;
+        root.y = ankle.y;
+        var offset = ankle - root;
+        float minReach = raised ? radius : radius * .7f;
+        if (offset.sqrMagnitude <= minReach * minReach) return ankle;
+
+        // Allow for the shoe and the gap between the wreck's visible and collision meshes.
+        float footRadius = raised ? .22f : .08f;
+        float reach = offset.magnitude;
+        var direction = offset / reach;
+        if (!scene.SphereCast(root, footRadius, direction, out var hit, reach, mask, QueryTriggerInteraction.Ignore) ||
+            hit.normal.y >= .35f || hit.rigidbody != null || hit.collider is CharacterController ||
+            (hit.collider is CapsuleCollider && hit.collider.GetComponentInParent<IDamageable>() != null)) return ankle;
+
+        return root + direction * Mathf.Max(0f, hit.distance - .05f);
     }
 
     // The departure takes the body: any jump, dash or roll in flight stops, and the player stands still.
@@ -536,7 +603,7 @@ public class PlayerController : MonoBehaviour
         {
             var input = ReadMovement();
             actionVelocity = Quaternion.Euler(0f, cam.transform.eulerAngles.y, 0f) *
-                new Vector3(input.x, 0f, input.y) * movementSpeed;
+                new Vector3(input.x, 0f, input.y) * (movementSpeed * WalkMultiplier);
             yield return null;
         }
         RestoreHeight();
