@@ -36,7 +36,7 @@
 
 ## 实现入口
 
-- [Level3QuestGuide](../Assets/Script/QuestSystem/Level3QuestGuide.cs) 为 [QuestUI](../Assets/Script/QuestSystem/QuestUI.cs) 和 [QuestMapMarkers](../Assets/Script/MapController/QuestMapMarkers.cs) 提供统一目标。第三关大地图用六处地标投影世界坐标，玩家箭头和目标共用投影。地图为手绘示意图，标记不提供绕障寻路。
+- [Level3QuestGuide](../Assets/Script/QuestSystem/Level3QuestGuide.cs) 为 [QuestUI](../Assets/Script/QuestSystem/QuestUI.cs) 和 [QuestMapMarkers](../Assets/Script/MapController/QuestMapMarkers.cs) 提供统一目标。[新版地图](大地图与小地图.md)按地形 XZ 范围投影玩家和目标，Y ≥ 22 时切到上层遗迹。六个传送点使用场景触发区作为位置。洞穴和最终战入口等实测通道显示路线箭头，离开通道后显示目标方位。
 
 - [InteractionZone](../Assets/Script/Interaction/InteractionZone.cs) 检查并扣除宝石。[AreaManager](../Assets/Script/QuestSystem/PanDing/AreaManager.cs) 汇总四个碰撞区，只启动一次登场 Timeline。
 - [AttackHits](../Assets/Script/WeaponSystem/IDamageable.cs) 将一次攻击接触到的多个碰撞体归到同一个受击对象。[BossController](../Assets/Script/Boss/BossController.cs) 处理扣血、阶段和死亡，血条订阅血量变化。
