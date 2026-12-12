@@ -21,6 +21,7 @@ internal sealed class MapMarkerLayer
         public readonly MapBadge Badge;
         public readonly RawImage Level, Highlight;
         public float Radius;
+        public bool ShowCaption;
         public Vector2 Center => Root.anchoredPosition;
 
         public Marker(MapUI ui, Transform parent)
@@ -116,6 +117,9 @@ internal sealed class MapMarkerLayer
             if (boat != null && boat.isActiveAndEnabled && !boat.IsOccupied() && !upper)
                 Add(boat.transform.position, MapSymbol.Boat, 27, "Boat");
 
+        // Prewarm only the icon slots. Let all new labels receive TMP's first Awake
+        // when the map opens, before measuring text or hiding unused captions.
+        if (!root.gameObject.activeInHierarchy) return;
         if (hovered != null && slots.IndexOf(hovered) < used) TryLabel(hovered, Gold);
         for (int i = 0; i < used; i++)
         {
@@ -124,6 +128,12 @@ internal sealed class MapMarkerLayer
             if (m.Goal.Valid) TryLabel(m, m.Highlight.enabled ? Gold : Paper);
             else if (m.Place != null && (m.Highlight.enabled || m.Place.Discovered || view.Zoom >= 1.65f))
                 TryLabel(m, m.Place.Discovered ? Mint : Muted);
+        }
+        for (int i = 0; i < used; ++i)
+        {
+            var m = slots[i];
+            if (m.Label.gameObject.activeSelf != m.ShowCaption)
+                m.Label.gameObject.SetActive(m.ShowCaption);
         }
         for (int i = used; i < previous; i++)
         {
@@ -199,7 +209,7 @@ internal sealed class MapMarkerLayer
         m.Badge.Rect.localRotation = Quaternion.identity;
         m.Level.enabled = higher != upper;
         if (m.Level.enabled) SetSymbol(m.Level, higher ? MapSymbol.Higher : MapSymbol.Lower);
-        m.Label.gameObject.SetActive(false);
+        m.ShowCaption = false;
         Vector2 delta = edge.HasValue ? Vector2.zero : anchor - at;
         m.Line.gameObject.SetActive(delta.sqrMagnitude > 1);
         if (delta.sqrMagnitude > 1)
@@ -214,14 +224,12 @@ internal sealed class MapMarkerLayer
     private void TryLabel(Marker marker, Color textColor)
     {
         if (string.IsNullOrEmpty(marker.Caption)) return;
-        // An inactive marker may be measured before TMP's first Awake.
-        if (marker.Text.font == null) marker.Text.font = TMP_Settings.defaultFontAsset;
         if (marker.Text.text != marker.Caption) marker.Text.text = marker.Caption;
         Vector2 size = new(Mathf.Min(185, marker.Text.preferredWidth + 16), 24);
         if (!layout.TryCaption(marker.Center, marker.Radius + 3, size + new Vector2(3, 2), out var point)) return;
         marker.Label.anchoredPosition = point - marker.Center;
         marker.Label.sizeDelta = size;
         marker.Text.color = textColor;
-        marker.Label.gameObject.SetActive(true);
+        marker.ShowCaption = true;
     }
 }
