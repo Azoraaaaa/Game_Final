@@ -32,7 +32,7 @@ public class QuestManager : MonoBehaviour
     private Dictionary<string, QuestStatus> questStatuses = new Dictionary<string, QuestStatus>();
     private Dictionary<string, QuestData> questDataMap = new Dictionary<string, QuestData>();
     
-    // Raised after a quest is taken or completed, once the quest bar and the map system have been told.
+    // Raised after a quest is taken or completed, once the quest bar has been updated.
     // Each level has its own QuestManager, so listeners subscribe to the current instance.
     public event System.Action<string, QuestStatus> StatusChanged;
 
@@ -135,12 +135,6 @@ public class QuestManager : MonoBehaviour
             questUI.UpdateQuestList();
         }
         
-        // 通知地图系统
-        if (quest.showOnMap)
-        {
-            MapSystem.Instance?.AddQuestMarker(quest);
-        }
-        
         StatusChanged?.Invoke(questID, QuestStatus.InProgress);
         Debug.Log($"Quest {questID} started!");
         return true;
@@ -185,12 +179,6 @@ public class QuestManager : MonoBehaviour
         
         // 给予奖励
         GiveQuestRewards(quest);
-        
-        // 更新地图标记
-        if (quest.showOnMap)
-        {
-            MapSystem.Instance?.UpdateQuestMarker(quest, QuestStatus.Completed);
-        }
         
         // 更新UI
         questUI?.UpdateQuestList();

@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8b1abd890a25644a12781a956911fb, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: Assembly-CSharp::MapAtlas
+  chapter: I
+  region: Home Island
+  bounds:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 300
+    height: 300
+  places:
+  - id: Home
+    caption: Home
+  - id: Chief
+    caption: Village
+  - id: Master1
+    caption: Kaelen's mill
+  - id: Master2
+    caption: Great ash
+  - id: Sword
+    caption: Sword hill
+  - id: Spot1
+    caption: North dock
+  labels:
+  - caption: Birch woods
+    position: {x: 154, y: 263}
+  - caption: East ridge
+    position: {x: 239, y: 72}
+  - caption: North cove
+    position: {x: 54, y: 227}
+  - caption: Mill village
+    position: {x: 50, y: 28}
+  trails:
+  - goal: M01
+    joinRadius: 11
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 1
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 168, y: 14, z: 100}
+    - {x: 166, y: 14, z: 98.9}
+    - {x: 165.12, y: 14.1, z: 98.08}
+    - {x: 165.1, y: 14.2, z: 97.32}
+    - {x: 164.52, y: 14.1, z: 96.38}
+    - {x: 163, y: 14, z: 95.15}
+    - {x: 160, y: 13.9, z: 95}
+    - {x: 157, y: 14, z: 100}
+    - {x: 136, y: 14.4, z: 101.2}
+    - {x: 115, y: 14, z: 101.4}
+    - {x: 111, y: 14, z: 100.9}
+    - {x: 103, y: 14, z: 98.45}
+    - {x: 100, y: 14, z: 98.65}
+    - {x: 94, y: 13, z: 103}
+    - {x: 86, y: 14.2, z: 101.5}
+    - {x: 72, y: 15, z: 101.7}
+    - {x: 66.5, y: 14.2, z: 104.3}
+    - {x: 56, y: 13, z: 110.6}
+    - {x: 45, y: 10, z: 112.9}
+    - {x: 37, y: 9, z: 113}
+    jumps: []
+  - goal: M01
+    joinRadius: 11
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 1
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 37, y: 9, z: 113}
+    - {x: 37, y: 9.1, z: 119.5}
+    - {x: 36.11, y: 9.1, z: 122.3}
+    - {x: 36.11, y: 9.1, z: 124.5}
+    - {x: 37.7, y: 9, z: 127}
+    - {x: 37.7, y: 9, z: 131.9}
+    - {x: 35.8, y: 9, z: 136}
+    - {x: 32.5, y: 9, z: 136}
+    - {x: 31.3, y: 9, z: 139}
+    - {x: 32.05, y: 12, z: 146}
+    - {x: 30.3, y: 11, z: 152}
+    - {x: 31.9, y: 10.4, z: 161}
+    - {x: 29.5, y: 10.1, z: 176}
+    - {x: 23.45, y: 10, z: 192.55}
+    - {x: 18.35, y: 10.3, z: 198.5}
+    - {x: 16.8, y: 11, z: 201}
+    - {x: 16.15, y: 12, z: 217}
+    - {x: 18.6, y: 11.3, z: 233.5}
+    - {x: 17.3, y: 11.6, z: 237}
+    - {x: 19.7, y: 12.3, z: 242.5}
+    - {x: 20.9, y: 11.9, z: 251}
+    - {x: 23, y: 11.8, z: 253}
+    - {x: 23, y: 9.3, z: 260.5}
+    - {x: 23, y: 8.1, z: 270.5}
+    - {x: 26.3, y: 7.7, z: 276.2}
+    jumps: []
+  - goal: S12
+    joinRadius: 10
+    targetRadius: 9
+    reversible: 1
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 37, y: 12, z: 65}
+    - {x: 34, y: 11, z: 75}
+    - {x: 38, y: 11, z: 82}
+    - {x: 38, y: 10, z: 103}
+    - {x: 42.8, y: 9, z: 111.85}
+    - {x: 56, y: 13, z: 112.05}
+    - {x: 74, y: 15, z: 106.6}
+    - {x: 87, y: 14, z: 111}
+    - {x: 93.8, y: 14, z: 117}
+    - {x: 93.6, y: 13, z: 123}
+    - {x: 92.5, y: 13, z: 127.5}
+    - {x: 96.5, y: 14, z: 131.2}
+    - {x: 99, y: 14.5, z: 135.9}
+    - {x: 100, y: 14.5, z: 138.9}
+    - {x: 105.5, y: 15, z: 140.6}
+    - {x: 108, y: 15, z: 146}
+    - {x: 120, y: 15, z: 157.75}
+    - {x: 124.3, y: 15, z: 163.35}
+    - {x: 125.9, y: 15, z: 164.75}
+    - {x: 126.5, y: 16, z: 168.1}
+    - {x: 132.9, y: 16, z: 168.55}
+    - {x: 133.35, y: 17, z: 176.3}
+    - {x: 136, y: 22, z: 182}
+    - {x: 146, y: 26, z: 193}
+    - {x: 161, y: 34, z: 209}
+    - {x: 167, y: 35, z: 214}
+    - {x: 168.14, y: 35.75, z: 213.45}
+    jumps:
+    - waypoint: 26
+      radius: 3.5
+  - goal: Story1
+    joinRadius: 10
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 1
+    approachHint: Pass the house on the east. Press U to read the page.
+    points:
+    - {x: 37.5, y: 9, z: 113}
+    - {x: 37, y: 9.1, z: 119.5}
+    - {x: 36.11, y: 9.1, z: 122.3}
+    - {x: 36.11, y: 9.1, z: 124.5}
+    - {x: 37.7, y: 9.1, z: 127}
+    - {x: 37.7, y: 9.1, z: 131.9}
+    - {x: 35, y: 9, z: 131.5}
+    jumps: []
+  - goal: Story2
+    joinRadius: 12
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 168, y: 35.6, z: 213.5}
+    - {x: 171, y: 35, z: 215.5}
+    - {x: 179.5, y: 33, z: 214.5}
+    - {x: 181, y: 32, z: 205}
+    - {x: 189.5, y: 24, z: 192}
+    - {x: 193.5, y: 12.5, z: 163.5}
+    - {x: 193.5, y: 9, z: 147.5}
+    - {x: 190.5, y: 9, z: 144.5}
+    - {x: 191.7, y: 9, z: 141.3}
+    jumps: []
+  - goal: S12
+    joinRadius: 6
+    targetRadius: 5
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Head south through the village to Kaelen."
+    points:
+    - {x: 37.7, y: 9.1, z: 131.9}
+    - {x: 37.7, y: 9.1, z: 127}
+    - {x: 36.11, y: 9.1, z: 124.5}
+    - {x: 36.11, y: 9.1, z: 122.3}
+    - {x: 37, y: 9.1, z: 119.5}
+    - {x: 37.5, y: 9, z: 113}
+    - {x: 38, y: 10, z: 103}
+    - {x: 38, y: 11, z: 82}
+    - {x: 34, y: 11, z: 75}
+    - {x: 37, y: 12, z: 65}
+    jumps: []
+  - goal: M01
+    joinRadius: 6
+    targetRadius: 5
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Return to Chief in the village."
+    points:
+    - {x: 37, y: 12, z: 65}
+    - {x: 34, y: 11, z: 75}
+    - {x: 38, y: 11, z: 82}
+    - {x: 38, y: 10, z: 103}
+    - {x: 37.5, y: 9.1, z: 113}
+    - {x: 35.6, y: 9.18, z: 113.15}
+    jumps: []
+  - goal: S11
+    joinRadius: 7
+    targetRadius: 1.1
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Follow the northern lane to Herran."
+    points:
+    - {x: 37.7, y: 9.1, z: 132}
+    - {x: 47.5, y: 11, z: 129.4}
+    - {x: 55.5, y: 12.5, z: 130.8}
+    - {x: 62.4, y: 13, z: 129.25}
+    - {x: 66, y: 13, z: 129.9}
+    - {x: 74, y: 12.7, z: 132}
+    - {x: 79, y: 13.2, z: 135.5}
+    - {x: 99.4, y: 14.5, z: 135.95}
+    - {x: 100.81, y: 14.6, z: 136.65}
+    jumps: []
+  - goal: S12
+    joinRadius: 9
+    targetRadius: 5
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Follow the road west to Kaelen."
+    points:
+    - {x: 191.7, y: 9, z: 141.3}
+    - {x: 188.1, y: 9, z: 141.5}
+    - {x: 178.5, y: 10, z: 130.5}
+    - {x: 173.5, y: 11, z: 129.4}
+    - {x: 159, y: 13, z: 114.85}
+    - {x: 149, y: 13, z: 116.3}
+    - {x: 137, y: 13.5, z: 113.7}
+    - {x: 131.8, y: 13.5, z: 109.1}
+    - {x: 125.5, y: 14, z: 108.5}
+    - {x: 115.7, y: 14, z: 97.5}
+    - {x: 101, y: 14, z: 97.4}
+    - {x: 98.5, y: 14, z: 100.5}
+    - {x: 94, y: 13, z: 102.5}
+    - {x: 83.5, y: 14.5, z: 105.45}
+    - {x: 74, y: 15, z: 106.6}
+    - {x: 56, y: 13, z: 112.05}
+    - {x: 42.8, y: 9, z: 111.85}
+    - {x: 38, y: 10, z: 103}
+    - {x: 38, y: 11, z: 82}
+    - {x: 34, y: 11, z: 75}
+    - {x: 37, y: 12, z: 65}
+    jumps: []
+  lower: {fileID: 2800000, guid: 5e6fe2ffc8c7ef04ab4fd06433e54487, type: 3}
+  upper: {fileID: 0}
+  splitHeight: 0
+  lowerName: Island
+  upperName:
+  symbols: {fileID: 2800000, guid: acb3d7130e249f44a8de5844a5fad88f, type: 3}
+  heading: {fileID: 12800000, guid: 4488be6468ef6934a979ed2c4022efc1, type: 3}
+  terrainSource: {fileID: 15600000, guid: 5bccf9fed589d6940b2b2cb2e2c7fdfc, type: 2}
+  terrainBaseY: 0
+  survey: 1

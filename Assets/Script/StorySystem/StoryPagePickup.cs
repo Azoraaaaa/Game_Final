@@ -3,6 +3,8 @@ using UnityEngine;
 public abstract class StoryPagePickup : WorldPickup
 {
     protected abstract int Page { get; }
+    internal int PageNumber => Page;
+    internal bool CanCollect => isActiveAndEnabled && Available;
     protected override string PickupName => $"Story page {Page}";
     protected override bool Available => StoryManager.instance != null && !StoryManager.instance.IsCollected(Page);
 
