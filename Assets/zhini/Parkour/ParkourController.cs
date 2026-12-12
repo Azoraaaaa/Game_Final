@@ -1,84 +1,101 @@
-using NUnit.Framework;
 using System.Collections;
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(-10)]
 public class ParkourController : MonoBehaviour
 {
     public BarrierChecker barrierChecker;
-    bool playerInAction;
     public Animator anim;
     public List<NewParkourSystem> newParkourActions;
+    private PlayerController player;
+    private CharacterController body;
+    private bool performing;
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        // Menus, conversations, lessons, cinematics and riding the boat hold the player, parkour included.
-        if (PlayerController.ActionsLocked) return;
-        if (Input.GetButton("Jump") && !playerInAction)
+        player = GetComponent<PlayerController>();
+        body = GetComponent<CharacterController>();
+    }
+
+    private void Update()
+    {
+        if (performing || player == null || !player.CanStartParkour || body == null || !body.enabled ||
+            (!body.isGrounded && !player.onSurface) || Keyboard.current?.spaceKey.wasPressedThisFrame != true ||
+            anim == null || !anim.isActiveAndEnabled || barrierChecker == null || newParkourActions == null) return;
+
+        var barrier = barrierChecker.CheckBarrier(body);
+        if (!barrier.HeightHitFound) return;
+        foreach (var action in newParkourActions)
         {
-            var hitData = barrierChecker.CheckBarrier();
-
-            if (hitData.hitFound)
-            {
-                anim.SetFloat("Speed", 0.8f);
-                Debug.Log("Object Founded" + hitData.hitInfo.transform.name);
-
-                foreach (var action in newParkourActions)
-                {
-                    if (action.CheckBarrierHeight(hitData, transform))
-                    //if the barrier height within the threshold, it becomes true
-                    {
-                        StartCoroutine(PerformParkourAction(action));
-                        break;
-                    }
-                }
-            }
+            if (action == null || !action.CheckBarrierHeight(barrier, transform)) continue;
+            int state = Animator.StringToHash(anim.GetLayerName(0) + "." + action.animationName);
+            if (!anim.HasState(0, state)) continue;
+            StartCoroutine(PerformParkourAction(action, state, barrier.hitInfo.normal));
+            break;
         }
     }
 
-    IEnumerator PerformParkourAction(NewParkourSystem action)
+    private IEnumerator PerformParkourAction(NewParkourSystem action, int state, Vector3 wallNormal)
     {
-        playerInAction = true;
-        PlayerController.instance.SetControl(false);
+        performing = true;
+        var target = action.comparePosition;
+        var rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(-wallNormal, Vector3.up));
+        player.SetControl(false);
+        anim.SetFloat("Speed", 0.8f);
+        anim.CrossFadeInFixedTime(state, 0.08f, 0, 0f);
+        float elapsed = 0f;
+        bool entered = false;
+        bool matched = false;
 
-        anim.CrossFade(action.animationName, 0.2f);
-        yield return null; //wait for a frame
-
-        //yield return new WaitForSeconds(anim.GetCurrentAnimatorStateInfo(0).length);
-
-        float timeCounter = 0f;
-
-        while (timeCounter <= anim.GetCurrentAnimatorStateInfo(0).length)
+        while (CanContinue())
         {
-            timeCounter += Time.deltaTime;
+            var current = anim.GetCurrentAnimatorStateInfo(0);
+            if (current.fullPathHash == state)
+            {
+                entered = true;
+                if (current.normalizedTime >= 1f || (anim.IsInTransition(0) && anim.GetNextAnimatorStateInfo(0).fullPathHash != state))
+                    break;
+                if (action.allowTargetMatching && !matched && !anim.IsInTransition(0) && !anim.isMatchingTarget &&
+                    current.normalizedTime < action.compareEndTime)
+                {
+                    anim.MatchTarget(target, transform.rotation, action.compareBodyPart,
+                        new MatchTargetWeightMask(Vector3.one, 0f), action.compareStartTime, action.compareEndTime);
+                    matched = true;
+                }
+            }
+            else if (entered || elapsed > 0.5f) break;
 
-            //Make player to look toward the barrier/obstacle
             if (action.lookAtBarrier)
-            {
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, action.RequiredRotation, PlayerController.instance.rotSpeed * Time.deltaTime);
-            }
-            if (action.allowTargetMatching && !anim.IsInTransition(0))
-            {
-                CompareTarget(action);
-            }
-            if(anim.IsInTransition(0) && timeCounter > 0.5f)
-            {
-                break;
-            }
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, rotation, player.rotSpeed * Time.deltaTime);
+            elapsed += Time.deltaTime;
             yield return null;
         }
 
-        yield return new WaitForSeconds(action.parkourActionDelay);
-
-        PlayerController.instance.SetControl(true);
-        playerInAction = false;
+        float remaining = entered ? action.parkourActionDelay : 0f;
+        while (remaining > 0f && CanContinue())
+        {
+            remaining -= Time.deltaTime;
+            yield return null;
+        }
+        FinishAction();
     }
 
-    void CompareTarget(NewParkourSystem action)
+    private bool CanContinue() => player != null && player.isActiveAndEnabled && player.IsClimbing &&
+        !PlayerController.ControlLocked && !player.IsAboard && body != null && body.enabled &&
+        anim != null && anim.isActiveAndEnabled;
+
+    private void OnDisable()
     {
-        anim.MatchTarget(action.comparePosition, transform.rotation, action.compareBodyPart, new MatchTargetWeightMask(new Vector3(0, 1, 1), 0), action.compareStartTime, action.compareEndTime);
-        //comparing position of body part in Y and Z axis withing certain startTime and endTIme of animation (based on the body part)
+        StopAllCoroutines();
+        FinishAction();
     }
 
+    private void FinishAction()
+    {
+        if (!performing) return;
+        performing = false;
+        if (player != null && player.IsClimbing) player.SetControl(true);
+    }
 }

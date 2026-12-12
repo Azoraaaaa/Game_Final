@@ -11,18 +11,25 @@ public class SwordDamage : MonoBehaviour
     }
 
     public float damage;
+    private readonly AttackHits hits = new();
+    private bool swinging;
 
-    private void OnTriggerEnter(Collider other)
+    internal void BeginSwing()
     {
-        if (other.CompareTag("Enemy"))
-        {
-            if (owner != null && !owner.IsTrainingWeaponEquipped(TrainingSkill.Sword)) return;
-            EnemyHealthController enemy = other.GetComponent<EnemyHealthController>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(damage);
-                Debug.Log("Hit enemy with fist!");
-            }
-        }
+        hits.Clear();
+        swinging = true;
+    }
+
+    internal void EndSwing() => swinging = false;
+
+    private void OnDisable() => EndSwing();
+    private void OnTriggerEnter(Collider other) => Hit(other);
+    private void OnTriggerStay(Collider other) => Hit(other);
+
+    private void Hit(Collider other)
+    {
+        if (swinging && !PlayerController.ActionsLocked && owner != null &&
+            owner.IsTrainingWeaponEquipped(TrainingSkill.Sword))
+            hits.Hit(other, damage);
     }
 }

@@ -4,16 +4,17 @@ public class EnemyTrigger : MonoBehaviour
 {
     public bool isPlayerNear = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        
+        // The combat guards share the chase prefab. Their gems come from their normal death.
+        if (TryGetComponent<EnemyHealthController>(out var enemy) && enemy.dropItemPrefabs?.Count > 0)
+            enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isPlayerNear && Input.GetMouseButtonDown(0))
+        if (isPlayerNear && Time.timeScale > 0f && PlayerController.WeaponAttackPressed())
         {
             Destroy(gameObject);
         }
@@ -25,5 +26,10 @@ public class EnemyTrigger : MonoBehaviour
         {
             isPlayerNear = true;
         }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player")) isPlayerNear = false;
     }
 }

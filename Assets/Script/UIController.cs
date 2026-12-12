@@ -52,10 +52,12 @@ public class UIController : MonoBehaviour
 
     private Scene boundScene;
     private readonly List<GameObject> openPanels = new List<GameObject>(4);
+    private GameObject endingScreen;
     private float previousTimeScale;
     private GameObject previousSelection;
     private int panelChangeFrame = -1;
     public static bool BlocksGameplayInput =>
+        (GameManager.Instance != null && GameManager.Instance.IsVictory()) ||
         (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingCinematic) ||
         (instance != null && (instance.openPanels.Count != 0 || instance.panelChangeFrame == Time.frameCount));
     internal static bool MenuOpen => instance != null && instance.openPanels.Count != 0;
@@ -166,6 +168,51 @@ public class UIController : MonoBehaviour
         RefreshCursor();
     }
 
+    internal bool ShowEnding(GameObject prefab)
+    {
+        if (endingScreen != null) return true;
+        if (prefab == null || !IsBoundTo(SceneManager.GetActiveScene())) return false;
+        CloseAllPanels();
+        endingScreen = Instantiate(prefab);
+        endingScreen.GetComponent<Canvas>().sortingOrder = short.MaxValue;
+        endingScreen.GetComponent<CanvasScaler>().screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        // Cover the whole screen, including the margins outside the original parchment.
+        endingScreen.AddComponent<Image>().color = new Color32(26, 23, 23, 255);
+        var menu = AddEndingMenuButton(endingScreen.transform);
+        endingScreen.SetActive(true);
+        PanelChanged(endingScreen, true);
+        menu.Select();
+        return true;
+    }
+
+    private static Button AddEndingMenuButton(Transform parent)
+    {
+        var root = new GameObject("Return to main menu", typeof(RectTransform), typeof(Image), typeof(Button));
+        var image = root.GetComponent<Image>();
+        var rect = image.rectTransform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+        rect.anchoredPosition = new Vector2(-64f, 48f);
+        rect.sizeDelta = new Vector2(650f, 120f);
+        image.color = new Color32(89, 66, 47, 255);
+
+        var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        label.transform.SetParent(rect, false);
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.sizeDelta = Vector2.zero;
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = 52f;
+        label.raycastTarget = false;
+        label.text = "Main Menu  [Enter]";
+
+        var button = root.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.onClick.AddListener(GameManager.Instance.ReturnToHome);
+        return button;
+    }
+
     private static void SetPanelVisible(GameObject panel, bool visible)
     {
         if (panel == null) return;
@@ -179,6 +226,8 @@ public class UIController : MonoBehaviour
         // Menus dropped without closing (a new level, an unloaded scene) must not leave the game frozen.
         if (openPanels.Count != 0) Time.timeScale = previousTimeScale;
         openPanels.Clear();
+        if (endingScreen != null) Destroy(endingScreen);
+        endingScreen = null;
         previousSelection = null;
         panelChangeFrame = -1;
     }
@@ -214,6 +263,14 @@ public class UIController : MonoBehaviour
 
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
+        if (endingScreen != null)
+        {
+            if (panelChangeFrame != Time.frameCount && (keyboard.enterKey.wasPressedThisFrame ||
+                keyboard.numpadEnterKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame))
+                GameManager.Instance.ReturnToHome();
+            return;
+        }
+        if (GameManager.Instance != null && GameManager.Instance.IsVictory()) return;
         var timelines = TimelineManager.Instance;
         if (timelines != null && timelines.IsPlayingCinematic)
         {
@@ -232,7 +289,7 @@ public class UIController : MonoBehaviour
         else if (keyboard.uKey.wasPressedThisFrame && StoryScreen != null && StoryManager.instance != null)
             StoryManager.instance.ToggleStoryScreen();
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         // Dev keys: F7 loads Level2, F8 readies Level2's fist and sword for testing, F9 loads Level3.
         // The top-row 1-5 keys belong to weapon switching.
         var game = GameManager.Instance;

@@ -1,6 +1,7 @@
 
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MapLocation : MonoBehaviour
@@ -13,6 +14,15 @@ public class MapLocation : MonoBehaviour
 
     private bool isDiscovered = false;
 
+    // Different levels have a Cave, Ruin and Spot1 of their own.
+    internal static string DiscoveryKey(Scene scene, string id) => scene.path + ":" + id;
+
+    internal void RefreshDiscovery()
+    {
+        var game = GameManager.Instance;
+        SetDiscovered(game != null && game.discoveredLocations.Contains(DiscoveryKey(gameObject.scene, locationID)));
+    }
+
     void Start()
     {
         if (string.IsNullOrEmpty(locationID))
@@ -23,7 +33,7 @@ public class MapLocation : MonoBehaviour
         // 初始化时，根据GameManager的数据设置状态
         if (GameManager.Instance != null)
         {
-            SetDiscovered(GameManager.Instance.discoveredLocations.Contains(locationID));
+            RefreshDiscovery();
         }
 
         if (teleportButton != null)
@@ -108,4 +118,4 @@ public class MapLocation : MonoBehaviour
             ? hit.point + Vector3.up * 0.1f
             : point;
     }
-} 
+}

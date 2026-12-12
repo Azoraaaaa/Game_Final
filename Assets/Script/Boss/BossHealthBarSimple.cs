@@ -23,45 +23,28 @@ public class BossHealthBarSimple : MonoBehaviour
     [SerializeField] private Color phase2Color = Color.yellow;
     [SerializeField] private Color phase3Color = Color.red;
     
-    // 私有变量
-    private int lastPhase = 1;
-    
-    void Start()
+    private void OnEnable()
     {
-        InitializeHealthBar();
+        SetBossController(bossController != null ? bossController : FindFirstObjectByType<BossController>());
     }
-    
-    void Update()
+
+    private void OnDisable()
     {
-        if (bossController == null) return;
-        
-        UpdateHealthBar();
+        if (bossController != null) bossController.HealthChanged -= UpdateHealthBar;
     }
-    
-    private void InitializeHealthBar()
+
+    public void SetBossController(BossController boss)
     {
-        // 自动查找Boss控制器
-        if (bossController == null)
-        {
-            bossController = FindFirstObjectByType<BossController>();
-        }
-        
-        // 初始化血条
+        if (bossController != null) bossController.HealthChanged -= UpdateHealthBar;
+        bossController = boss;
+        if (!isActiveAndEnabled || bossController == null) return;
+        bossController.HealthChanged += UpdateHealthBar;
         if (healthSlider != null)
         {
             healthSlider.minValue = 0f;
             healthSlider.maxValue = 1f;
-            healthSlider.value = 1f;
         }
-        
-        // 更新阶段文本
-        UpdatePhaseText(1);
-        
-        // 如果找不到BossController，显示警告但不隐藏血条
-        if (bossController == null)
-        {
-            Debug.LogWarning("BossHealthBarSimple: 未找到BossController，血条将不会更新。请确保场景中有BossController组件。");
-        }
+        UpdateHealthBar();
     }
     
     private void UpdateHealthBar()
@@ -86,14 +69,8 @@ public class BossHealthBarSimple : MonoBehaviour
         // 更新血条颜色
         UpdateHealthBarColor(healthPercentage);
         
-        // 检查阶段变化
-        CheckPhaseChange();
-        
-        // 检查Boss是否死亡 - 只有当Boss确实死亡时才隐藏血条
-        if (bossController.IsDead)
-        {
-            OnBossDeath();
-        }
+        UpdatePhaseText(bossController.CurrentPhase);
+        if (bossController.IsDead) gameObject.SetActive(false);
     }
     
     private void UpdateHealthBarColor(float healthPercentage)
@@ -103,34 +80,6 @@ public class BossHealthBarSimple : MonoBehaviour
         // 根据血量百分比插值颜色
         Color targetColor = Color.Lerp(lowHealthColor, fullHealthColor, healthPercentage);
         fillImage.color = targetColor;
-    }
-    
-    private void CheckPhaseChange()
-    {
-        if (bossController == null) return;
-        
-        float healthPercentage = (bossController.CurrentHP / bossController.MaxHP) * 100f;
-        int currentPhase = 1;
-        
-        if (healthPercentage > 75f)
-        {
-            currentPhase = 1;
-        }
-        else if (healthPercentage > 30f)
-        {
-            currentPhase = 2;
-        }
-        else
-        {
-            currentPhase = 3;
-        }
-        
-        // 如果阶段发生变化
-        if (currentPhase != lastPhase)
-        {
-            UpdatePhaseText(currentPhase);
-            lastPhase = currentPhase;
-        }
     }
     
     private void UpdatePhaseText(int phase)
@@ -153,28 +102,4 @@ public class BossHealthBarSimple : MonoBehaviour
                 break;
         }
     }
-    
-    private void OnBossDeath()
-    {
-        // Boss死亡时的处理
-        if (phaseText != null)
-        {
-            phaseText.color = Color.gray;
-        }
-        
-        // 可选：延迟隐藏血条UI，让玩家看到击败信息
-        StartCoroutine(HideHealthBarAfterDelay(3f));
-    }
-    
-    private System.Collections.IEnumerator HideHealthBarAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        gameObject.SetActive(false);
-    }
-    
-    // 公共方法，供外部调用
-    public void SetBossController(BossController boss)
-    {
-        bossController = boss;
-    }
-} 
+}

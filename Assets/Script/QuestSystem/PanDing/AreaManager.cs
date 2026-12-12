@@ -3,27 +3,38 @@ using UnityEngine.Playables;
 
 public class AreaManager : MonoBehaviour
 {
-    public AreaZone[] zones; // 手动拖入四个区域
+    public AreaZone[] zones;
     public PlayableDirector bossUnlockTimeline;
     public GameObject bossCanvas;
+    private bool unlocked;
+    internal bool IsUnlocked => unlocked;
 
-    void Start()
+    private void Awake()
     {
-        //bossCanvas.SetActive(false);
+        if (bossCanvas != null) bossCanvas.SetActive(false);
     }
+
     public void CheckAllZones()
     {
+        if (unlocked || bossUnlockTimeline == null || !bossUnlockTimeline.isActiveAndEnabled ||
+            bossUnlockTimeline.playableAsset == null || zones == null || zones.Length == 0) return;
         foreach (var zone in zones)
-        {
-            if (!zone.isCorrect)
-                return; // 有一个没完成就不触发
-        }
+            if (zone == null || !zone.HasGem) return;
 
-        // 所有区域都正确，播放Timeline
-        if (bossUnlockTimeline != null && bossUnlockTimeline.state != PlayState.Playing)
-        {
-            bossCanvas.SetActive(true); 
-            bossUnlockTimeline.Play();
-        }
+        unlocked = true;
+        bossUnlockTimeline.stopped += OnIntroStopped;
+        if (TimelineManager.Instance != null) TimelineManager.Instance.PlayBossIntro(bossUnlockTimeline);
+        else bossUnlockTimeline.Play();
+    }
+
+    private void OnIntroStopped(PlayableDirector director)
+    {
+        director.stopped -= OnIntroStopped;
+        if (isActiveAndEnabled && bossCanvas != null) bossCanvas.SetActive(true);
+    }
+
+    private void OnDisable()
+    {
+        if (bossUnlockTimeline != null) bossUnlockTimeline.stopped -= OnIntroStopped;
     }
 }

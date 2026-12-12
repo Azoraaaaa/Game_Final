@@ -80,7 +80,10 @@ public class TimelineTrigger : MonoBehaviour, IWorldInteraction
 
     private void Update()
     {
-        if (isChase && playerInRange && WorldInteraction.StillInside(zone, PlayerController.instance)) TryPlayTimeline();
+        if (isChase && playerInRange && !PlayerController.ControlLocked &&
+            WorldInteraction.StillInside(zone, PlayerController.instance) &&
+            timelineCondition != null && timelineCondition.IsInteractionAvailable())
+            timelineCondition.TryPlayTimeline(true);
     }
 
     public bool TryGetInteraction(PlayerController player, out Vector3 point, out string text)

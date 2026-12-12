@@ -18,13 +18,10 @@ public class Anim4 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(isPlayerNear)
+        if (isPlayerNear && PlayerController.WeaponAttackPressed())
         {
-            if (Input.GetMouseButtonDown(0))
-            {
-                PlayPlants();
-                StartCoroutine(DelayedSFX());
-            }
+            PlayPlants();
+            StartCoroutine(DelayedSFX());
         }
     }
     private void OnTriggerEnter(Collider other)
@@ -40,6 +37,7 @@ public class Anim4 : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             UIhint.SetActive(false);
+            isPlayerNear = false;
         }
     }
     public void PlayPlants()

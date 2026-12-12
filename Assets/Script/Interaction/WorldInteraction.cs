@@ -15,6 +15,7 @@ public interface IWorldInteraction
 public sealed class WorldInteraction : MonoBehaviour
 {
     private static readonly HashSet<IWorldInteraction> candidates = new();
+    internal static IEnumerable<IWorldInteraction> RegisteredTargets => candidates;
     public IWorldInteraction CurrentTarget { get; private set; }
     public string CurrentPrompt { get; private set; }
     private RectTransform overlay;
@@ -66,13 +67,10 @@ public sealed class WorldInteraction : MonoBehaviour
     {
         var player = PlayerController.instance;
         var camera = Camera.main;
-        var dialogue = DialogueManager.Instance;
-        var timeline = TimelineManager.Instance;
         // Nothing is offered under an open big map: no prompt, no talk bubbles, and E does nothing until it closes.
         bool browsing = player != null && player.gameObject.scene == gameObject.scene &&
-            SceneManager.GetActiveScene() == gameObject.scene && Time.timeScale > 0 && !UIController.BlocksGameplayInput &&
-            (dialogue == null || !dialogue.dialogueBox.activeInHierarchy) &&
-            (timeline == null || !timeline.IsPlayingLesson) && !MapController.IsOpenIn(gameObject.scene);
+            SceneManager.GetActiveScene() == gameObject.scene && Time.timeScale > 0 && !PlayerController.ControlLocked &&
+            !MapController.IsOpenIn(gameObject.scene);
         IWorldInteraction best = null;
         string text = null;
         float bestScore = float.PositiveInfinity;

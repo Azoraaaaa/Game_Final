@@ -1,50 +1,56 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AreaZone : MonoBehaviour
 {
-    [Header("ºÏ≤‚…Ë÷√")]
     public string requiredTag = "PuzzleItem";
     public AreaManager areaManager;
-
-    [Header("µ∆π‚…Ë÷√")]
     public Light spotLight;
-    private Color originalColor;
     public Color activeColor = Color.red;
+    [HideInInspector] public bool isCorrect;
 
-    [HideInInspector] public bool isCorrect = false;
+    private readonly List<Collider> gems = new();
+    private Color originalColor;
+    private bool lightWasEnabled;
 
-    void Start()
+    // Picking a dropped gem back up destroys its collider without sending OnTriggerExit.
+    internal bool HasGem => gems.Exists(gem => gem != null && gem.enabled && gem.gameObject.activeInHierarchy);
+
+    private void Awake()
     {
-        if (spotLight != null)
-        {
-            originalColor = spotLight.color;
-        }
+        if (spotLight == null) return;
+        originalColor = spotLight.color;
+        lightWasEnabled = spotLight.enabled;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(requiredTag))
-        {
-            isCorrect = true;
-            if (spotLight != null)
-            {
-                spotLight.color = activeColor;
-                spotLight.enabled = true;
-            }
-            areaManager.CheckAllZones();
-        }
+        if (!isActiveAndEnabled || !other.CompareTag(requiredTag) || gems.Contains(other)) return;
+        gems.Add(other);
+        Refresh();
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag(requiredTag))
+        if (gems.Remove(other)) Refresh();
+    }
+
+    private void FixedUpdate()
+    {
+        if (gems.Count > 0 && gems.RemoveAll(gem => gem == null || !gem.enabled || !gem.gameObject.activeInHierarchy) > 0)
+            Refresh();
+    }
+
+    private void Refresh()
+    {
+        bool occupied = HasGem;
+        if (isCorrect == occupied) return;
+        isCorrect = occupied;
+        if (spotLight != null)
         {
-            isCorrect = false;
-            if (spotLight != null)
-            {
-                spotLight.color = originalColor;
-            }
-            areaManager.CheckAllZones();
+            spotLight.color = occupied ? activeColor : originalColor;
+            spotLight.enabled = occupied || lightWasEnabled;
         }
+        if (occupied && areaManager != null) areaManager.CheckAllZones();
     }
 }

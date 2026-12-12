@@ -23,6 +23,7 @@ public class MagicAttack : MonoBehaviour
     {
         GameObject magic = Instantiate(magicPrefab, magicArea.transform.position, magicArea.transform.rotation);
         Rigidbody rb = magic.GetComponent<Rigidbody>();
+        rb.isKinematic = false;
         rb.AddForce(magicArea.transform.forward * throwForce, ForceMode.VelocityChange);
     }
     IEnumerator MagicAnimation()

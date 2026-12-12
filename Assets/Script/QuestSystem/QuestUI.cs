@@ -17,6 +17,9 @@ public class QuestUI : MonoBehaviour
     
     // The run's bag, followed while this panel is enabled. It outlives the level, so the panel lets go on unload.
     private InventoryController bag;
+    private Level3QuestGuide altar;
+    private QuestItemUI altarRow;
+    private float nextAltarRefresh;
 
     private void OnEnable() => FollowBag();
     private void OnDisable() => SetBag(null);
@@ -24,6 +27,10 @@ public class QuestUI : MonoBehaviour
     private void LateUpdate()
     {
         if (bag != InventoryController.instance) FollowBag();
+        if (altarRow == null) return;
+        bool visible = !UIController.BlocksGameplayInput;
+        if (altarRow.gameObject.activeSelf != visible) altarRow.gameObject.SetActive(visible);
+        if (visible && Time.unscaledTime >= nextAltarRefresh) RefreshAltar();
     }
 
     private void FollowBag()
@@ -43,9 +50,17 @@ public class QuestUI : MonoBehaviour
     // Held amounts follow the bag as items are picked up, dropped, used, sold or delivered.
     private void RefreshObjectives()
     {
+        if (altarRow != null) RefreshAltar();
         if (!showObjectives) return;
         foreach (var item in activeQuestItems)
-            if (item != null && item.TryGetComponent<QuestItemUI>(out var view)) view.ShowObjective();
+            if (item != null && item.TryGetComponent<QuestItemUI>(out var view) && view != altarRow) view.ShowObjective();
+    }
+
+    private void RefreshAltar()
+    {
+        altar.Refresh();
+        altarRow.ShowAltarProgress(altar);
+        nextAltarRefresh = Time.unscaledTime + 0.4f;
     }
 
     void Start()
@@ -63,14 +78,28 @@ public class QuestUI : MonoBehaviour
     public void UpdateQuestList()
     {
         ClearQuestItems();
+        altarRow = null;
         
         if (QuestManager.Instance == null) return;
+
+        // The mermaid is the first objective, before M03 is accepted. Keep its one HUD row through the fight.
+        altar = Level3QuestGuide.ForScene(gameObject.scene);
+        var altarQuest = altar != null ? QuestManager.Instance.GetQuestData("M03") : null;
+        if (altarQuest != null)
+        {
+            altarRow = CreateQuestItem(altarQuest, mainQuestContainer);
+            if (altarRow != null)
+            {
+                altarRow.FitAltarProgress();
+                RefreshAltar();
+            }
+        }
         
         // 显示主线任务
         var mainQuests = QuestManager.Instance.GetActiveQuests().FindAll(q => q.questType == QuestType.Main);
         foreach (var quest in mainQuests)
         {
-            CreateQuestItem(quest, mainQuestContainer);
+            if (quest != altarQuest || altarRow == null) CreateQuestItem(quest, mainQuestContainer);
         }
         
         // 显示支线任务
@@ -82,7 +111,7 @@ public class QuestUI : MonoBehaviour
     }
     
     // 创建任务项
-    private void CreateQuestItem(QuestData quest, Transform container)
+    private QuestItemUI CreateQuestItem(QuestData quest, Transform container)
     {
         GameObject questItem = Instantiate(questItemPrefab, container);
         activeQuestItems.Add(questItem);
@@ -94,12 +123,15 @@ public class QuestUI : MonoBehaviour
             questItemUI.SetupQuest(quest);
             if (showObjectives) questItemUI.ShowObjective();
         }
+        return questItemUI;
     }
     
     // (因为我们不再显示详细进度，这个方法可以暂时留空或移除)
     public void UpdateQuestProgress(string questID)
     {
-        // No visual progress update needed for the simplified version.
+        foreach (var item in activeQuestItems)
+            if (item != null && item.TryGetComponent<QuestItemUI>(out var row) && row.QuestID == questID)
+                row.ShowObjective();
     }
     
     // 清除任务项

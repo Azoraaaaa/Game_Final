@@ -38,17 +38,9 @@ public class Bomb : MonoBehaviour
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius);
 
 
+        var hits = new AttackHits();
         foreach (Collider nearbyObject in colliders)
-        {
-            if (nearbyObject.CompareTag("Enemy"))
-            {
-                EnemyHealthController enemy = nearbyObject.GetComponent<EnemyHealthController>();
-                if (enemy != null)
-                {
-                    enemy.TakeDamage(giveDamage);
-                }
-            }
-        }
+            hits.Hit(nearbyObject, giveDamage);
 
         Debug.Log("Explore!");
 

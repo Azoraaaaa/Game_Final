@@ -15,6 +15,10 @@ public class TimelineState
     public string requiredItemId = "";
     public string requiredQuestId = "";
     public bool isQuestComplete = false;
+    [Tooltip("Only offer the chief's final report when every guard in the hill camp has been defeated.")]
+    public bool requiresClearedCamp;
+    [Tooltip("Optional quest to finish after the exit sequence successfully starts.")]
+    public string completeQuestOnExit;
     [Tooltip("Level exit only. Shown on E while the Required Quest is not yet as Is Quest Complete asks. Checked before the item.")]
     public string lockedQuestText;
     [Tooltip("Level exit only. Shown on E while the bag holds no Required Item.")]
@@ -55,7 +59,7 @@ public class TimelineCondition : MonoBehaviour
     {
         var manager = TimelineManager.Instance;
         var dialogue = DialogueManager.Instance;
-        if (manager == null || manager.IsPlayingLesson || manager.IsPlayingDeparture ||
+        if (manager == null || manager.IsPlayingLesson || manager.IsPlayingCinematic ||
             (dialogue != null && dialogue.dialogueBox.activeInHierarchy)) return false;
         if (offeredQuest != null)
         {
@@ -80,10 +84,12 @@ public class TimelineCondition : MonoBehaviour
         return false;
     }
 
-    public bool TryPlayTimeline()
+    public bool TryPlayTimeline() => TryPlayTimeline(false);
+
+    internal bool TryPlayTimeline(bool chase)
     {
         var manager = TimelineManager.Instance;
-        if (manager != null && (manager.IsPlayingLesson || manager.IsPlayingDeparture))
+        if (manager == null || manager.IsPlayingLesson || manager.IsPlayingCinematic)
             return false;
         if (offeredQuest != null)
             return TryQuestConversation();
@@ -122,7 +128,14 @@ public class TimelineCondition : MonoBehaviour
             if (reason == null)
             {
                 reason = "The way on is not ready. Try again.";
-                if (manager != null && manager.TryPlayLevelExit(state.timeline, state.exitStandPoint, out reason)) return true;
+                if (manager != null && manager.TryPlayLevelExit(state.timeline, state.exitStandPoint, out reason))
+                {
+                    var quests = QuestManager.Instance;
+                    if (quests != null && !string.IsNullOrEmpty(state.completeQuestOnExit) &&
+                        quests.GetQuestStatus(state.completeQuestOnExit) == QuestStatus.InProgress)
+                        quests.CompleteQuest(state.completeQuestOnExit);
+                    return true;
+                }
             }
             if (UIManager.instance != null) UIManager.instance.ShowNotification(reason, 4f);
             return false;
@@ -131,14 +144,13 @@ public class TimelineCondition : MonoBehaviour
         // 尝试播放当前状态
         if (CanPlayCurrentTimeline())
         {
-            PlayCurrentTimeline();
-            return true;
+            return PlayCurrentTimeline(chase);
         }
         else
         {
             // 如果当前状态无法播放，尝试自动推进到下一个可用状态
             Debug.Log($"Current state {currentStateIndex} cannot play, trying to advance...");
-            return TryAdvanceToNextPlayableState();
+            return TryAdvanceToNextPlayableState(chase);
         }
     }
 
@@ -286,7 +298,7 @@ public class TimelineCondition : MonoBehaviour
             DialogueManager.Instance.StartQuestReminder(inProgressDialogue, reason);
     }
 
-    private bool TryAdvanceToNextPlayableState()
+    private bool TryAdvanceToNextPlayableState(bool chase)
     {
         int originalIndex = currentStateIndex;
         
@@ -298,8 +310,8 @@ public class TimelineCondition : MonoBehaviour
             
             if (CanPlayCurrentTimeline())
             {
-                PlayCurrentTimeline();
-                return true;
+                if (PlayCurrentTimeline(chase)) return true;
+                break;
             }
         }
         
@@ -319,12 +331,12 @@ public class TimelineCondition : MonoBehaviour
         return true;
     }
 
-    private void PlayCurrentTimeline()
+    private bool PlayCurrentTimeline(bool chase)
     {
         TimelineState currentState = timelineStates[currentStateIndex];
         
         // 播放timeline
-        TimelineManager.Instance.Play(currentState.timeline);
+        if (!TimelineManager.Instance.TryPlay(currentState.timeline, chase)) return false;
         introduced = true;
         Debug.Log($"Playing timeline at index: {currentStateIndex}");
 
@@ -334,6 +346,7 @@ public class TimelineCondition : MonoBehaviour
             currentState.hasPlayed = true;
             currentStateIndex++;
         }
+        return true;
     }
 
     private bool CanPlayCurrentTimeline()
@@ -347,6 +360,10 @@ public class TimelineCondition : MonoBehaviour
     private bool CanPlayState(TimelineState currentState)
     {
         if (currentState == null || currentState.timeline == null) return false;
+        if (currentState.requiresClearedCamp &&
+            (QuestManager.Instance == null || !QuestManager.Instance.CampCleared ||
+             QuestManager.Instance.GetQuestStatus(currentState.requiredQuestId) != QuestStatus.InProgress))
+            return false;
 
         // 如果已经播放过且不能重复，返回false
         if (currentState.hasPlayed && !currentState.canRepeat)

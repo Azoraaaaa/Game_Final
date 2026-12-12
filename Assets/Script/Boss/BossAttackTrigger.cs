@@ -39,7 +39,7 @@ public class BossAttackTrigger : MonoBehaviour
     
     void OnTriggerEnter(Collider other)
     {   
-        if (other.CompareTag("Player"))
+        if (canDealDamage && !bossController.IsDead && other.CompareTag("Player"))
         {
             DealDamage(other);
             Debug.Log($"Boss {bossController.name} 对玩家造成 {damage} 点伤害！");
@@ -48,7 +48,7 @@ public class BossAttackTrigger : MonoBehaviour
     
     void OnTriggerStay(Collider other)
     {
-        if (!canDealDamage || Time.time - lastDamageTime < damageCooldown) return;
+        if (!canDealDamage || bossController.IsDead || Time.time - lastDamageTime < damageCooldown) return;
         
         if (other.CompareTag("Player"))
         {
@@ -146,4 +146,4 @@ public class BossAttackTrigger : MonoBehaviour
             }
         }
     }
-} 
+}

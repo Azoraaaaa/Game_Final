@@ -21,18 +21,14 @@ public class CheckPoint : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
-        {
-            PlayerPrefs.SetString(SceneManager.GetActiveScene().name + "_cp", cpName);
-            Debug.Log("Player hit " + cpName);
-        }
+        if (!other.CompareTag("Player")) return;
+        string key = gameObject.scene.name + "_cp";
+        if (PlayerPrefs.GetString(key) == cpName) return;
+        PlayerPrefs.SetString(key, cpName);
+        if (Level3QuestGuide.ForScene(gameObject.scene) != null && UIManager.instance != null)
+            UIManager.instance.ShowNotification("Checkpoint reached", 1.6f);
+        Debug.Log("Player hit " + cpName);
     }
 }

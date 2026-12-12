@@ -12,18 +12,18 @@ public class SimpleQuestTester : MonoBehaviour
     [Header("任务状态")]
     [SerializeField] private bool isCompleted = false;
     
-    private void Start()
+    // OnValidate also runs for inactive test objects when a level unloads.
+    // Only an active tester may interact with the current scene's quest manager.
+    private bool pending = true;
+
+    private void OnValidate() => pending = true;
+
+    private void Update()
     {
+        if (!pending || QuestManager.Instance == null ||
+            QuestManager.Instance.gameObject.scene != gameObject.scene) return;
+        pending = false;
         UpdateQuestStatus();
-    }
-    
-    private void OnValidate()
-    {
-        // 当在Inspector中修改isCompleted时，自动更新任务状态
-        if (Application.isPlaying && QuestManager.Instance != null)
-        {
-            UpdateQuestStatus();
-        }
     }
     
     private void UpdateQuestStatus()
@@ -80,4 +80,4 @@ public class SimpleQuestTester : MonoBehaviour
             Debug.Log($"任务 {questId} 当前状态: {status}");
         }
     }
-} 
+}

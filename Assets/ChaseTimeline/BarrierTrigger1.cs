@@ -1,27 +1,19 @@
-using Unity.Cinemachine;
 using UnityEngine;
 
+// The approach volume only supplies the hint. The rock and its collider remain together.
 public class BarrierTrigger1 : MonoBehaviour
 {
-    public bool isPlayerNear = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.LeftControl) && isPlayerNear)
-        {
-            Barrier1.instance.set();
-        }
-    }
+    public bool PlayerInside { get; private set; }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerNear = true;
-        }
+        if (other.CompareTag("Player")) PlayerInside = true;
     }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player")) PlayerInside = false;
+    }
+
+    private void OnDisable() => PlayerInside = false;
 }

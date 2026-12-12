@@ -8,6 +8,23 @@ public class QuestManager : MonoBehaviour
     
     [Header("Quest Data")]
     public List<QuestData> allQuests;
+
+    [Tooltip("Guards at the Level2 hill camp. Only these enemies count towards the chief's request.")]
+    [SerializeField] private EnemyHealthController[] campGuards;
+    internal const string CampQuest = "M02";
+    internal int GuardCount => campGuards?.Length ?? 0;
+    internal int GuardsDefeated { get; private set; }
+    internal bool CampCleared => GuardCount > 0 && GuardsDefeated == GuardCount;
+    internal EnemyHealthController RemainingGuard
+    {
+        get
+        {
+            if (campGuards != null)
+                foreach (var guard in campGuards)
+                    if (guard != null && !guard.IsDead) return guard;
+            return null;
+        }
+    }
     
     [Header("UI References")]
     public QuestUI questUI;
@@ -29,7 +46,26 @@ public class QuestManager : MonoBehaviour
         {
             Instance = this;
             InitializeQuestSystem();
+            // The hill is accessible before speaking to the chief. Count defeats from scene start.
+            if (campGuards != null)
+                foreach (var guard in campGuards)
+                    if (guard != null) guard.Died += OnGuardDefeated;
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (campGuards != null)
+            foreach (var guard in campGuards)
+                if (guard != null) guard.Died -= OnGuardDefeated;
+        if (Instance == this) Instance = null;
+    }
+
+    private void OnGuardDefeated()
+    {
+        GuardsDefeated++;
+        if (GetQuestStatus(CampQuest) == QuestStatus.InProgress)
+            questUI?.UpdateQuestProgress(CampQuest);
     }
     
     void InitializeQuestSystem()

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
@@ -10,11 +9,8 @@ public class GameManager : MonoBehaviour
     [Header("UI引用")]
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject victoryPanel;
-    [SerializeField] private Text bossHealthText;
-    [SerializeField] private Slider bossHealthBar;
 
     [Header("游戏设置")]
-    [SerializeField] private BossController bossController;
     [SerializeField] private PlayerHealthSystem playerHealth;
 
     private const string HomePath = "Assets/Scenes/Home.unity";
@@ -33,7 +29,7 @@ public class GameManager : MonoBehaviour
     // 公共属性
     public GameObject player;
     public bool isNearTeleporter = false;
-    public HashSet<string> discoveredLocations = new HashSet<string>();
+    public readonly HashSet<string> discoveredLocations = new HashSet<string>();
 
     // 私有变量
     private bool isGameOver = false;
@@ -126,11 +122,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (parkedGameplayScene.IsValid())
-            return;
-
-        UpdateBossHealthUI();
-        CheckGameState();
+        if (!isVictory && !parkedGameplayScene.IsValid() && playerHealth != null && playerHealth.IsDead)
+            GameOver();
     }
 
     private void InitializeGame()
@@ -140,38 +133,6 @@ public class GameManager : MonoBehaviour
 
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (victoryPanel != null) victoryPanel.SetActive(false);
-
-        if (bossController == null)
-            bossController = FindFirstObjectByType<BossController>();
-
-        UpdateBossHealthUI();
-    }
-
-    private void UpdateBossHealthUI()
-    {
-        if (bossController != null && bossHealthBar != null)
-        {
-            float currentHP = bossController.CurrentHP;
-            float maxHP = bossController.MaxHP;
-
-            bossHealthBar.value = currentHP / maxHP;
-
-            if (bossHealthText != null)
-                bossHealthText.text = $"Boss HP: {currentHP:F0}/{maxHP:F0}";
-        }
-    }
-
-    private void CheckGameState()
-    {
-        if (playerHealth != null && playerHealth.IsDead && !isGameOver)
-        {
-            GameOver();
-        }
-
-        if (bossController != null && !isVictory && bossController.IsDead)
-        {
-            Victory();
-        }
     }
 
     public void GameOver()
@@ -189,19 +150,23 @@ public class GameManager : MonoBehaviour
 
     public void Victory()
     {
-        if (isVictory) return;
-
+        if (isVictory || !CanRequestLoad || parkedGameplayScene.IsValid()) return;
         isVictory = true;
+        // The altars can be solved before meeting the mermaid. Victory still completes the main quest.
+        if (QuestManager.Instance != null) QuestManager.Instance.CompleteQuest("M03");
+        StartCoroutine(FinishStory(SceneManager.GetActiveScene()));
+    }
 
-        if (victoryPanel != null)
-            victoryPanel.SetActive(true);
-
-        Time.timeScale = 0f;
-
-        // AudioManager.Instance.PlaySound("victory");
-
-        // 延迟3秒加载下一关
-        Invoke("LoadNextScene", 3f);
+    private System.Collections.IEnumerator FinishStory(Scene scene)
+    {
+        // Let the 2.2 s death animation play before the ending panel pauses time.
+        yield return new WaitForSeconds(2.2f);
+        if (!isVictory || !CanRequestLoad || scene != SceneManager.GetActiveScene() || IsParked(scene)) yield break;
+        if (StoryManager.instance == null || !StoryManager.instance.TryShowEnding())
+        {
+            Debug.LogError("Missing ending screen or scene UI. Returning to Home.");
+            ReturnToHome();
+        }
     }
 
     public void LoadNextScene()
@@ -227,7 +192,6 @@ public class GameManager : MonoBehaviour
         if (sceneLoad == null)
             return;
 
-        CancelInvoke(nameof(LoadNextScene));
         parkedGameplayScene = gameplay;
         // Home keeps this run dormant until PLAY. Its scene then unloads all run owners together.
         DontDestroy.MoveRunObjectsToScene(gameplay);
@@ -280,7 +244,6 @@ public class GameManager : MonoBehaviour
     private void LoadFreshLevel(int firstLevel)
     {
         parkedGameplayScene = default;
-        CancelInvoke(nameof(LoadNextScene));
         isGameOver = false;
         isVictory = false;
         isNearTeleporter = false;
@@ -302,7 +265,7 @@ public class GameManager : MonoBehaviour
             sceneLoad.completed += _ => sceneLoad = null;
     }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
     internal void LoadDebugScene(int buildIndex)
     {
         if (CanRequestLoad && !parkedGameplayScene.IsValid() &&

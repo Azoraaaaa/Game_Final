@@ -151,17 +151,10 @@ public class StoryManager : MonoBehaviour
     public void ClosePaper4() => ClosePapers();
     public void ClosePaper5() => ClosePapers();
 
-    public void CheckEnd()
+    internal bool TryShowEnding()
     {
-        if(isCollected1 && isCollected2 && isCollected3 && isCollected4 && isCollected5)
-        { 
-            goodEnding.SetActive(true);
-            Time.timeScale = 0f;
-        }
-        else
-        {
-            badEnding.SetActive(true);
-            Time.timeScale = 0f;
-        }
+        if (this != instance || UIController.instance == null) return false;
+        bool collectedAllPages = isCollected1 && isCollected2 && isCollected3 && isCollected4 && isCollected5;
+        return UIController.instance.ShowEnding(collectedAllPages ? goodEnding : badEnding);
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 {
@@ -34,7 +35,7 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
             StartAiming();
         }
 
-        if (Input.GetMouseButtonUp(0) && isAiming)
+        if (isAiming && Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
         {
             ReleaseArrow();
         }
@@ -47,6 +48,7 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
         aimingPlayer.movementSpeed = originalSpeed * 0.3f;
 
         currentArrow = Instantiate(arrowPrefab, firePoint.position, firePoint.rotation);
+        if (currentArrow.TryGetComponent<Collider>(out var arrowCollider)) arrowCollider.enabled = false;
         currentArrow.transform.SetParent(firePoint);
         Rigidbody rb = currentArrow.GetComponent<Rigidbody>();
         if (rb != null)
@@ -69,6 +71,7 @@ public class BowManager : MonoBehaviour, PlayerController.IWeaponHandler
 
             // �����
             currentArrow.transform.SetParent(null);
+            if (currentArrow.TryGetComponent<Collider>(out var arrowCollider)) arrowCollider.enabled = true;
             Rigidbody rb = currentArrow.GetComponent<Rigidbody>();
             if (rb != null)
             {

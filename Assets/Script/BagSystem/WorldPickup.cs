@@ -34,6 +34,10 @@ public abstract class WorldPickup : MonoBehaviour, IWorldInteraction
         if (bounds.SqrDistance(origin) > Reach * Reach) return false;
         // Keep the item's actual direction for aiming, even when the player is inside its trigger.
         point = bounds.center;
+        // Small pickups can rest on uneven ground. Aim just above them, but never reach through a wall.
+        var aim = point + Vector3.up * Mathf.Min(bounds.extents.y, 0.2f);
+        if (Physics.Linecast(origin, aim, out var hit, player.surfaceLayer, QueryTriggerInteraction.Ignore) &&
+            !hit.transform.IsChildOf(transform)) return false;
         prompt = "E  Pick up " + PickupName;
         return true;
     }

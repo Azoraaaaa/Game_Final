@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4406659486011357672}
   - component: {fileID: 6235754151375200362}
   - component: {fileID: 6870660456823501232}
+  - component: {fileID: 1831254003361077997}
   m_Layer: 0
   m_Name: TribalBanner
   m_TagString: Untagged
@@ -81,3 +82,25 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+--- !u!136 &1831254003361077997
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871488370008004991}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  m_Radius: 0.16
+  m_Height: 5.74
+  m_Direction: 1
+  m_Center: {x: 0, y: 2.43, z: 0}

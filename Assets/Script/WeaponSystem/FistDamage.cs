@@ -4,6 +4,7 @@ public class FistDamage : MonoBehaviour
 {
     public float damage;
     private PlayerController owner;
+    private readonly AttackHits projectileHits = new();
 
     private void Awake()
     {
@@ -11,17 +12,23 @@ public class FistDamage : MonoBehaviour
         owner = GetComponentInParent<PlayerController>();
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) => Hit(other);
+
+    // A hand can already overlap the body when the next punch starts.
+    private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        if (owner != null) Hit(other);
+    }
+
+    private void Hit(Collider other)
+    {
+        if (owner == null)
         {
-            if (owner != null && !owner.IsTrainingWeaponEquipped(TrainingSkill.Fist)) return;
-            EnemyHealthController enemy = other.GetComponent<EnemyHealthController>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(damage);
-                Debug.Log("Hit enemy with fist!");
-            }
+            projectileHits.Hit(other, damage);
+            return;
         }
+        if (owner.IsTrainingWeaponEquipped(TrainingSkill.Fist) &&
+            owner.activeWeapon.TryGetComponent<FistFight>(out var fist))
+            fist.Hit(other, damage);
     }
 }

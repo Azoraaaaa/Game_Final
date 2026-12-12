@@ -40,7 +40,7 @@ public class TimelineManager : MonoBehaviour
     private static readonly Quaternion FacingBow = Quaternion.Euler(0f, 180f, 0f);
     private const double EndTolerance = 0.01;
 
-    // A cinematic is the prologue card, a level opening, or the departure or a level exit until the next level replaces this one.
+    // A cinematic is the prologue card, a level opening, a chase, the boss intro, or the departure or a level exit until the next level replaces this one.
     // It holds the player, closes the menus and the map, and leaves only the Esc hint on screen.
     public bool IsPlayingCinematic => IsPlayingDeparture || leavingLevel || opening != null || prologue != null;
     internal bool IsLeavingLevel => leavingLevel;
@@ -72,19 +72,27 @@ public class TimelineManager : MonoBehaviour
         if (Instance == this) TakeOverOpening(SceneManager.GetActiveScene());
     }
 
-    public void Play(PlayableDirector timeline)
+    public void Play(PlayableDirector timeline) => TryPlay(timeline, false);
+
+    internal bool TryPlay(PlayableDirector timeline, bool chase)
     {
-        if (timeline != null)
-        {
-            if (IsPlayingCinematic) return;
-            if (IsPlayingLesson) StopControlledPlayback();
-            currentTimeline = timeline;
-            timeline.Play();
-        }
-        else
+        if (timeline == null)
         {
             Debug.LogWarning("Attempted to play a null timeline!");
+            return false;
         }
+        if (IsPlayingCinematic || !timeline.isActiveAndEnabled || timeline.playableAsset == null) return false;
+        if (chase && (IsPlayingLesson || isInDialogue || IsPlayingTimeline)) return false;
+        if (IsPlayingLesson) StopControlledPlayback();
+        if (chase)
+        {
+            if (!PlaySceneCinematic(timeline)) return false;
+            currentTimeline = timeline;
+            return true;
+        }
+        currentTimeline = timeline;
+        timeline.Play();
+        return timeline.playableGraph.IsValid() && (timeline.state == PlayState.Playing || isInDialogue);
     }
 
     public bool CanPlayLesson(PlayableDirector director, out string reason)
@@ -317,6 +325,20 @@ public class TimelineManager : MonoBehaviour
             ClearScreen();
             return;
         }
+    }
+
+    internal void PlayBossIntro(PlayableDirector director) => PlaySceneCinematic(director);
+
+    // Chases and the altar intro hold the same input and HUD lock as a level opening.
+    private bool PlaySceneCinematic(PlayableDirector director)
+    {
+        opening = director;
+        if (PlayerController.instance != null) PlayerController.instance.HaltMoves();
+        ClearScreen();
+        director.Play();
+        if (director.playableGraph.IsValid() && director.state == PlayState.Playing) return true;
+        if (opening == director) opening = null;
+        return false;
     }
 
     // The prologue card opens Level1. It holds the player and the HUD until it is destroyed.

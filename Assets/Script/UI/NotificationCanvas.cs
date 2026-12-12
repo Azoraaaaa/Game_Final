@@ -22,7 +22,8 @@ public class NotificationCanvas : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject); // 确保不被销毁
+            // Nested HUDs follow their owning canvas across scene changes.
+            if (transform.parent == null) DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -30,6 +31,11 @@ public class NotificationCanvas : MonoBehaviour
         }
     }
     
+    private void OnDestroy()
+    {
+        if (instance == this) instance = null;
+    }
+
     public void ShowInteractPrompt(string message)
     {
         Debug.Log($"ShowInteractPrompt 被调用，消息: {message}");

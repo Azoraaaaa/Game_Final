@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5780545108056687457}
   - component: {fileID: 5974827740992207746}
   - component: {fileID: 8289128237580086741}
+  - component: {fileID: 7368720775829899557}
   m_Layer: 0
   m_Name: Ash 1
   m_TagString: Untagged
@@ -4924,3 +4925,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c338cb40b6eb7b24f86345a8f41bd971, type: 3}
   m_PrefabInstance: {fileID: 5006321330269365538}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &7368720775829899557
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8185793832496569501}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 705763224920595724, guid: c338cb40b6eb7b24f86345a8f41bd971, type: 3}

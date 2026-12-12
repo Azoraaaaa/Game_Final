@@ -172,6 +172,10 @@ public class DockingPoint : MonoBehaviour, IWorldInteraction
         }
         if (!playerInRange || nearbyPlayer != player || !WorldInteraction.StillInside(zone, player) ||
             !nearbyBoat.CanPlayerBoard()) return false;
+        // The large mooring volume must reach a boat below the pier. On foot, use the boarding spot.
+        var offset = player.transform.position - point;
+        offset.y = 0f;
+        if (offset.sqrMagnitude > interactRange * interactRange) return false;
         if (!CanUseBoat()) prompt = "E  Check boarding requirements";
         return true;
     }

@@ -10,14 +10,19 @@ public class EnemyController : MonoBehaviour
     public float distanceToChase = 10f, distanceToLose = 15f, distanceToStop = 2f;
     private Vector3 targetPoint, startPoint;
     private NavMeshAgent agent;
+    private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
 
     public float keepChasingTime = 5f;
     private float chaseCounter;
 
     public Animator anim;
+    // The cave pursuer only runs and stops. Its Animator has no combat states.
+    [SerializeField] private bool chaseOnly;
+    [SerializeField] private bool requireClearSight;
 
     private bool isDead = false;
     public bool isAttacking = false;
+    private bool hitPlayer;
 
     [Header("Optional Patrol Settings")]
     public bool enablePatrol = false;
@@ -41,7 +46,7 @@ public class EnemyController : MonoBehaviour
     void Start()
     {
         //startPoint = transform.position; //store enemy initial position as the game started
-        if (enablePatrol && patrolPointA != null && patrolPointB != null)
+        if (CanNavigate && enablePatrol && patrolPointA != null && patrolPointB != null)
         {
             currentPatrolTarget = patrolPointA;
             GoToPatrolPoint(currentPatrolTarget);
@@ -51,16 +56,42 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isDead) return;
+        if (isDead || PlayerController.instance == null || Time.timeScale <= 0f) return;
 
         targetPoint = PlayerController.instance.transform.position;
+        // The shipwreck guard stands outside the baked NavMesh.
+        if (!CanNavigate)
+        {
+            if (Vector3.Distance(transform.position, targetPoint) <= distanceToStop)
+            {
+                targetPoint.y = transform.position.y;
+                if (targetPoint != transform.position) transform.LookAt(targetPoint);
+                TryAttack();
+            }
+            return;
+        }
+        // The camp is above the sea cave. Its baked paths also predate the wooden palisade.
+        bool visible = true;
+        if (requireClearSight)
+        {
+            float range = chasing ? distanceToLose : distanceToChase;
+            visible = (targetPoint - transform.position).sqrMagnitude <= range * range &&
+                !Physics.Linecast(transform.position, targetPoint + Vector3.up * 0.9f,
+                    PlayerController.instance.surfaceLayer, QueryTriggerInteraction.Ignore);
+            if (chasing && !visible)
+            {
+                chasing = false;
+                agent.ResetPath();
+                chaseCounter = keepChasingTime;
+            }
+        }
         targetPoint.y = transform.position.y;
 
         if (!chasing) //he is not chasing player
         {
             //anim.SetBool("isRunning", false);
 
-            if (Vector3.Distance(transform.position, targetPoint) < distanceToChase)
+            if (visible && Vector3.Distance(transform.position, targetPoint) < distanceToChase)
             {
                 chasing = true;
                 anim.SetBool("isRunning", true);
@@ -117,12 +148,7 @@ public class EnemyController : MonoBehaviour
                 agent.destination = transform.position;
                 anim.SetBool("isRunning", false);
 
-                if (!isAttacking)
-                {
-                    isAttacking = true;
-                    anim.SetTrigger("Attack");
-                    StartCoroutine(AttackCooldown());
-                }
+                TryAttack();
             }
 
 
@@ -146,6 +172,24 @@ public class EnemyController : MonoBehaviour
         agent.SetDestination(point.position);
     }
 
+    private void TryAttack()
+    {
+        if (chaseOnly || isAttacking) return;
+        hitPlayer = false;
+        isAttacking = true;
+        anim.SetTrigger("Attack");
+        StartCoroutine(AttackCooldown());
+    }
+
+    // Left and right hand triggers belong to the same attack.
+    internal void HitPlayer(float damage)
+    {
+        var health = PlayerHealthSystem.instance;
+        if (isDead || !isAttacking || hitPlayer || health == null) return;
+        hitPlayer = true;
+        health.TakeDamage(damage);
+    }
+
     IEnumerator AttackCooldown()
     {
         yield return new WaitForSeconds(1.5f); 
@@ -155,15 +199,24 @@ public class EnemyController : MonoBehaviour
     public void Die()
     {
         if (isDead) return;
+        if (TryGetComponent<EnemyHealthController>(out var health))
+        {
+            health.TakeDamage(health.maxHealth);
+            return;
+        }
+        StopCombat();
+        if (!chaseOnly) anim.SetBool("isDead", true);
+        Destroy(gameObject, 5f);
+    }
 
+    internal void StopCombat()
+    {
         isDead = true;
         chasing = false;
-
-        agent.isStopped = true;
+        isAttacking = false;
+        if (CanNavigate) agent.isStopped = true;
+        if (TryGetComponent<CapsuleCollider>(out var body)) body.enabled = false;
         anim.SetBool("isRunning", false);
-        anim.SetBool("isAttacking", false);
-        anim.SetBool("isDead", true);
-
-        Destroy(gameObject, 5f);
+        if (!chaseOnly) anim.ResetTrigger("Attack");
     }
 }

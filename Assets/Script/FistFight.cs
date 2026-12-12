@@ -1,115 +1,67 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using static PlayerController;
 
-public class FistFight : MonoBehaviour, IWeaponHandler
+public class FistFight : MonoBehaviour, PlayerController.IWeaponHandler
 {
     public float timer = 0f;
     public int FistFightVal;
     public Animator anim;
+
+    private static readonly string[] attacks = { "SingleFist", "DoubleFist", "FirstFistKick", "KickCombo", "LeftKick" };
+    private readonly AttackHits hits = new();
+    private string currentAttack;
+
     private void OnEnable()
     {
+        timer = 0f;
         anim.SetBool("FistFightActive", true);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if(!Input.GetMouseButtonDown(0))
+        if (currentAttack == null && PlayerController.WeaponAttackPressed())
         {
-            timer += Time.deltaTime;
+            timer = 0f;
+            anim.SetBool("FistFightActive", true);
+            FistFightVal = Random.Range(1, attacks.Length + 1);
+            StartCoroutine(Attack(attacks[FistFightVal - 1]));
         }
         else
         {
-            timer = 0f;
-            //Debug.Log("FistFight Mode On");
-        }
-
-        if(timer > 5f)
-        {
-            //Debug.Log("FistFight Mode Off");
-            anim.SetBool("FistFightActive", false);
-        }
-
-        FistFightModes();
-    }
-
-    IEnumerator SingleFist()
-    {
-        anim.SetBool("SingleFist", true);
-        yield return new WaitForSeconds(0.8f);
-        anim.SetBool("SingleFist", false);
-    }
-
-    IEnumerator DoubleFist()
-    {
-        anim.SetBool("DoubleFist", true);
-        yield return new WaitForSeconds(0.4f);
-        anim.SetBool("DoubleFist", false);
-    }
-
-    IEnumerator FirstFistKick()
-    {
-        anim.SetBool("FirstFistKick", true);
-        yield return new WaitForSeconds(0.4f);
-        anim.SetBool("FirstFistKick", false);
-    }
-
-    IEnumerator KickCombo()
-    {
-        anim.SetBool("KickCombo", true);
-        yield return new WaitForSeconds(0.4f);
-        anim.SetBool("KickCombo", false);
-    }
-
-    IEnumerator LeftKick()
-    {
-        anim.SetBool("LeftKick", true);
-        yield return new WaitForSeconds(0.4f);
-        anim.SetBool("LeftKick", false);
-    }
-
-    void FistFightModes()
-    {
-        if(PlayerController.WeaponAttackPressed())
-        {
-            FistFightVal = Random.Range(1, 7);
-
-            if(FistFightVal == 1)
-            {
-                StartCoroutine(SingleFist());
-            }
-            if(FistFightVal == 2)
-            {
-                StartCoroutine(DoubleFist());
-            }
-            if(FistFightVal == 3)
-            {
-                StartCoroutine(FirstFistKick());
-            }
-            if (FistFightVal == 4)
-            {
-                StartCoroutine(KickCombo());
-            }
-            if (FistFightVal == 5)
-            {
-                StartCoroutine(LeftKick());
-            }
+            timer += Time.deltaTime;
+            if (timer > 5f) anim.SetBool("FistFightActive", false);
         }
     }
+
+    private IEnumerator Attack(string animationName)
+    {
+        currentAttack = animationName;
+        hits.Clear();
+        anim.SetBool(animationName, true);
+        yield return new WaitForSeconds(animationName == "SingleFist" ? 0.8f : 0.4f);
+        EndAttack();
+    }
+
+    internal void Hit(Collider other, float amount)
+    {
+        if (currentAttack != null && !PlayerController.ActionsLocked)
+            hits.Hit(other, amount);
+    }
+
+    private void EndAttack()
+    {
+        if (currentAttack != null && anim != null) anim.SetBool(currentAttack, false);
+        currentAttack = null;
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        EndAttack();
+    }
+
     public void QuitWeapon()
     {
         anim.SetBool("FistFightActive", false);
-        return;
-    }
-    void Find()
-    {
-        Debug.Log("Find?");
-        GameObject player = GameObject.FindWithTag("Player");
-        if (player != null)
-        {
-            anim = player.GetComponent<Animator>();
-        }
     }
 }

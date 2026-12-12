@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
-public class BossController : MonoBehaviour
+public class BossController : MonoBehaviour, IDamageable
 {
     [Header("Boss 基础设置")]
     [SerializeField] private float maxHP = 1000f;
@@ -45,6 +44,8 @@ public class BossController : MonoBehaviour
     public float CurrentHP => currentHP;
     public float MaxHP => maxHP;
     public bool IsDead => isDead;
+    public int CurrentPhase => currentPhase;
+    public event System.Action HealthChanged;
     
     [Header("特效")]
     [SerializeField] private GameObject waterSplashPrefab;
@@ -56,11 +57,13 @@ public class BossController : MonoBehaviour
     private bool isDead = false;
     private bool isAttacking = false;
     private bool isMoving = false;
-    private bool isInSpecialAttack = false;
     private float lastAttackTime = 0f;
     private float lastComboTime = 0f;
     private float lastSpecialTime = 0f;
     private Vector3 patrolTarget;
+    private Vector3 arenaCenter;
+    private const float ArenaRadius = 15f;
+    private readonly Collider[] hitBuffer = new Collider[32];
     private BossState currentState = BossState.Idle;
     
     // 动画参数名称
@@ -68,7 +71,6 @@ public class BossController : MonoBehaviour
     private const string IS_ATTACKING = "IsAttacking";
     private const string ATTACK_INDEX = "AttackIndex";
     private const string PHASE = "Phase";
-    private const string IS_DEAD = "IsDead";
     private const string GET_HIT = "GetHit";
     private const string DO_SPECIAL_ATTACK = "DoSpecialAttack";
     
@@ -83,21 +85,15 @@ public class BossController : MonoBehaviour
         Dead
     }
     
-    void Start()
+    void Awake()
     {
         InitializeBoss();
     }
     
     void Update()
     {
-        if (isDead) 
-        {
-            // 死亡时只更新动画状态，确保死亡动画正确播放
-            UpdateDeathAnimations();
-            return;
-        }
-        
-        UpdatePhase();
+        // The reveal Timeline activates the model before it hands control back to the player.
+        if (isDead || Time.timeScale <= 0 || InIntro || isAttacking) return;
         UpdateState();
         UpdateAnimations();
     }
@@ -111,17 +107,14 @@ public class BossController : MonoBehaviour
         isMoving = false;
         
         // 设置初始动画参数
-        animator.SetBool(IS_DEAD, false);
         animator.SetInteger(PHASE, currentPhase);
         animator.SetBool(IS_MOVING, false);
         animator.SetBool(IS_ATTACKING, false);
         
-        // 设置巡逻目标
-        SetNewPatrolTarget();
-        
-        // 开始状态机
-        StartCoroutine(BossStateMachine());
+        HealthChanged?.Invoke();
     }
+
+    private static bool InIntro => TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingCinematic;
     
     private void UpdatePhase()
     {
@@ -148,7 +141,14 @@ public class BossController : MonoBehaviour
     {
         if (player == null) return;
         
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        // Only after the reveal does the model reach its combat position, below the pedestals.
+        if (currentState == BossState.Idle)
+        {
+            arenaCenter = transform.position;
+            SetNewPatrolTarget();
+        }
+        float distanceToPlayer = Mathf.Abs(player.position.y - arenaCenter.y) > 6f
+            ? float.PositiveInfinity : Vector3.Distance(transform.position, player.position);
         
         switch (currentState)
         {
@@ -193,14 +193,6 @@ public class BossController : MonoBehaviour
         animator.SetBool(IS_ATTACKING, isAttacking);
     }
     
-    private void UpdateDeathAnimations()
-    {
-        // 死亡时停止所有移动和攻击动画
-        animator.SetBool(IS_MOVING, false);
-        animator.SetBool(IS_ATTACKING, false);
-        animator.SetBool(IS_DEAD, true);
-    }
-    
     private void Patrol()
     {
         isMoving = true;
@@ -220,10 +212,11 @@ public class BossController : MonoBehaviour
     
     private void SetNewPatrolTarget()
     {
-        Vector3 randomDirection = Random.insideUnitSphere * 10f;
-        randomDirection.y = 0f;
-        patrolTarget = transform.position + randomDirection;
+        var offset = Random.insideUnitCircle * 10f;
+        patrolTarget = arenaCenter + new Vector3(offset.x, 0f, offset.y);
     }
+
+    private Vector3 InArena(Vector3 target) => arenaCenter + Vector3.ClampMagnitude(target - arenaCenter, ArenaRadius);
     
     private void AttackPlayer()
     {
@@ -260,15 +253,14 @@ public class BossController : MonoBehaviour
             // 近战攻击
             int attackType = Random.Range(0, 2);
             animator.SetInteger(ATTACK_INDEX, attackType);
-            animator.SetTrigger(IS_ATTACKING);
-            
-            StartCoroutine(PerformMeleeAttack(attackType == 0 ? "ClawAttackLeft" : "ClawAttackRight"));
+            StartCoroutine(PerformMeleeAttack());
         }
         else
         {
             // 移动到攻击范围
-            Vector3 directionToPlayer = (player.position - transform.position).normalized;
-            transform.position += directionToPlayer * patrolSpeed * Time.deltaTime;
+            Vector3 target = player.position;
+            target.y = transform.position.y;
+            transform.position = Vector3.MoveTowards(transform.position, InArena(target), patrolSpeed * Time.deltaTime);
             isMoving = true;
         }
     }
@@ -283,8 +275,7 @@ public class BossController : MonoBehaviour
         {
             case 0:
                 // 连击攻击
-                animator.SetInteger(ATTACK_INDEX, Random.Range(0, 2));
-                animator.SetTrigger(IS_ATTACKING);
+                animator.SetInteger(ATTACK_INDEX, 2);
                 StartCoroutine(PerformComboAttack());
                 break;
             case 1:
@@ -300,7 +291,7 @@ public class BossController : MonoBehaviour
                 if (distanceToPlayer <= attackRange * 1.5f)
                 {
                     animator.SetInteger(ATTACK_INDEX, 2);
-                    animator.SetTrigger(IS_ATTACKING);
+                    animator.SetTrigger("StingerHit");
                     StartCoroutine(PerformStingerAttack());
                 }
                 break;
@@ -318,7 +309,7 @@ public class BossController : MonoBehaviour
         lastSpecialTime = Time.time;
     }
     
-    private IEnumerator PerformMeleeAttack(string attackName)
+    private IEnumerator PerformMeleeAttack()
     {
         isAttacking = true;
         lastAttackTime = Time.time;
@@ -416,12 +407,11 @@ public class BossController : MonoBehaviour
     private IEnumerator PerformTidalRushAttack()
     {
         isAttacking = true;
-        isInSpecialAttack = true;
         lastAttackTime = Time.time;
         
         // 撤退
         animator.SetBool(IS_MOVING, true);
-        Vector3 retreatPosition = transform.position - transform.forward * 5f;
+        Vector3 retreatPosition = InArena(transform.position - transform.forward * 5f);
         
         while (Vector3.Distance(transform.position, retreatPosition) > 0.5f)
         {
@@ -436,15 +426,16 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         
         // 向前冲击
-        Vector3 rushTarget = transform.position + transform.forward * 15f;
+        Vector3 rushTarget = InArena(transform.position + transform.forward * 15f);
         float rushSpeed = 15f;
         
+        bool hitPlayer = false;
         while (Vector3.Distance(transform.position, rushTarget) > 0.5f)
         {
             transform.position = Vector3.MoveTowards(transform.position, rushTarget, rushSpeed * Time.deltaTime);
             
             // 检测冲击攻击
-            CheckTidalRushHit();
+            if (!hitPlayer && Time.timeScale > 0f) hitPlayer = CheckTidalRushHit();
             
             yield return null;
         }
@@ -452,26 +443,31 @@ public class BossController : MonoBehaviour
         // 生成海浪特效
         if (tidalRushPrefab != null)
         {
-            Instantiate(tidalRushPrefab, transform.position, transform.rotation);
+            var wave = Instantiate(tidalRushPrefab, transform.position, transform.rotation);
+            // Damage was already resolved by the moving rush, so the splash is visual only.
+            if (wave.TryGetComponent<TidalWaveDamage>(out var damage)) damage.enabled = false;
+            if (wave.TryGetComponent<Collider>(out var waveCollider)) waveCollider.enabled = false;
+            Destroy(wave, 3f);
         }
         
         yield return new WaitForSeconds(1f);
         
         isAttacking = false;
-        isInSpecialAttack = false;
     }
     
     private void CheckMeleeHit()
     {
         // 使用OverlapBox检测近战攻击
-        Collider[] hitColliders = Physics.OverlapBox(
+        int count = Physics.OverlapBoxNonAlloc(
             transform.position + transform.forward * attackRange * 0.5f,
             meleeHitboxSize * 0.5f,
+            hitBuffer,
             transform.rotation
         );
         
-        foreach (Collider hitCollider in hitColliders)
+        for (int i = 0; i < count; i++)
         {
+            var hitCollider = hitBuffer[i];
             if (hitCollider.CompareTag("Player"))
             {
                 // 对玩家造成伤害
@@ -487,14 +483,16 @@ public class BossController : MonoBehaviour
     private void CheckStingerHit()
     {
         // 检测突刺攻击
-        Collider[] hitColliders = Physics.OverlapBox(
+        int count = Physics.OverlapBoxNonAlloc(
             stinger.position,
             meleeHitboxSize * 0.3f,
+            hitBuffer,
             stinger.rotation
         );
         
-        foreach (Collider hitCollider in hitColliders)
+        for (int i = 0; i < count; i++)
         {
+            var hitCollider = hitBuffer[i];
             if (hitCollider.CompareTag("Player"))
             {
                 PlayerHealthSystem.instance.TakeDamage(stingerDamage);
@@ -505,32 +503,35 @@ public class BossController : MonoBehaviour
         }
     }
     
-    private void CheckTidalRushHit()
+    private bool CheckTidalRushHit()
     {
         // 检测海浪冲击攻击
-        Collider[] hitColliders = Physics.OverlapBox(
+        int count = Physics.OverlapBoxNonAlloc(
             transform.position + transform.forward * 2f,
             new Vector3(3f, 2f, 2f),
+            hitBuffer,
             transform.rotation
         );
         
-        foreach (Collider hitCollider in hitColliders)
+        for (int i = 0; i < count; i++)
         {
+            var hitCollider = hitBuffer[i];
             if (hitCollider.CompareTag("Player"))
             {
                 PlayerHealthSystem.instance.TakeDamage(meleeDamage * 1.5f);
                 
                 // 击飞效果
                 Rigidbody playerRb = hitCollider.GetComponent<Rigidbody>();
-                if (playerRb != null)
+                if (playerRb != null && !playerRb.isKinematic)
                 {
                     playerRb.AddForce(transform.forward * 10f + Vector3.up * 5f, ForceMode.Impulse);
                 }
                 
                 PlayHitEffect(hitCollider.transform.position);
-                break;
+                return true;
             }
         }
+        return false;
     }
     
     private void PlayHitEffect(Vector3 position)
@@ -544,23 +545,15 @@ public class BossController : MonoBehaviour
     
     public void TakeDamage(float damage)
     {
-        if (isDead) return;
-        
-        currentHP -= damage;
-        
-        // 播放受击动画
-        animator.SetTrigger(GET_HIT);
-        
-        // TODO: 播放受击音效
-        // AudioManager.Instance.PlaySound("boss_hit", transform.position);
-        
-        // TODO: 播放受击粒子特效
-        // Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
-        
-        if (currentHP <= 0f)
+        if (!isActiveAndEnabled || isDead || InIntro || damage <= 0f || Time.timeScale <= 0f) return;
+        currentHP = Mathf.Max(0f, currentHP - damage);
+        if (currentHP == 0f) Die();
+        else
         {
-            Die();
+            UpdatePhase();
+            animator.SetTrigger(GET_HIT);
         }
+        HealthChanged?.Invoke();
     }
     
     private void Die()
@@ -568,9 +561,11 @@ public class BossController : MonoBehaviour
         isDead = true;
         currentState = BossState.Dead;
         
-        // 播放死亡动画
-        animator.SetBool(IS_DEAD, true);
-        animator.SetTrigger(GET_HIT);
+        // Death only has a transition from Idle. Interrupt any attack, including the rush.
+        animator.SetBool(IS_ATTACKING, false);
+        animator.SetBool(IS_MOVING, false);
+        animator.ResetTrigger(GET_HIT);
+        animator.CrossFadeInFixedTime("Base Layer.Death", animationTransitionTime, 0);
         
         // 生成死亡特效
         if (deathEffectPrefab != null)
@@ -594,24 +589,11 @@ public class BossController : MonoBehaviour
         // 停止所有移动和攻击状态
         isMoving = false;
         isAttacking = false;
-        isInSpecialAttack = false;
         
         // 禁用所有攻击触发器
         DisableAllAttackTriggers();
         
-        // 立即销毁Boss
-        Destroy(gameObject, 5f);
-        
-        Debug.Log("Boss已死亡，将在2秒后销毁");
-    }
-    
-    private IEnumerator BossStateMachine()
-    {
-        while (!isDead)
-        {
-            yield return new WaitForSeconds(0.1f);
-            StoryManager.instance.CheckEnd();
-        }
+        GameManager.Instance.Victory();
     }
     
     private void DisableAllAttackTriggers()
@@ -642,4 +624,4 @@ public class BossController : MonoBehaviour
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(patrolTarget, 0.5f);
     }
-} 
+}

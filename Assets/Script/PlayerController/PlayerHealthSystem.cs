@@ -130,7 +130,7 @@ public class PlayerHealthSystem : MonoBehaviour
     /// <returns>实际造成的伤害</returns>
     public float TakeDamage(float damage)
     {
-        if (damage <= 0 || IsDead) return 0;
+        if (damage <= 0 || IsDead || (GameManager.Instance != null && GameManager.Instance.IsVictory())) return 0;
         
         float oldHealth = currentHealth;
         currentHealth = Mathf.Clamp(currentHealth - damage, 0, maxHealth);

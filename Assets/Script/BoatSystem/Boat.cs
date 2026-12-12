@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Boat : MonoBehaviour
 {
@@ -24,6 +23,8 @@ public class Boat : MonoBehaviour
     private bool originalCanMove;
     private CharacterController playerCC;
     private Animator playerAnimator;
+    private BoxCollider hull;
+    private readonly Collider[] obstacles = new Collider[32];
 
     // Where the boat lay when it was boarded or left at each dock; a respawn or a map teleport brings the
     // empty boat back to one.
@@ -31,6 +32,7 @@ public class Boat : MonoBehaviour
     
     private void Start()
     {
+        hull = GetComponent<BoxCollider>();
         ValidateSetup();
     }
     
@@ -50,7 +52,6 @@ public class Boat : MonoBehaviour
         if (playerController != null && playerStandPoint != null)
         {
             // 确保CharacterController禁用
-            // (a LedgeCheck landing coroutine still running from before boarding can switch it back on)
             if (playerCC != null && playerCC.enabled)
             {
                 playerCC.enabled = false;
@@ -76,7 +77,7 @@ public class Boat : MonoBehaviour
         if (PlayerController.ControlLocked) return;
 
         // 获取输入
-        Vector2 steer = ReadSteerInput();
+        Vector2 steer = PlayerController.ReadMovement();
         float horizontal = steer.x;
         float vertical = steer.y;
 
@@ -98,44 +99,48 @@ public class Boat : MonoBehaviour
             // 计算移动方向
             Vector3 moveDirection = (cameraForward * vertical + cameraRight * horizontal).normalized;
 
-            // 如果有输入，转向移动方向
-            if (moveDirection != Vector3.zero)
-            {
-                // 计算目标旋转
-                Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-                
-                // 平滑旋转
-                transform.rotation = Quaternion.RotateTowards(
-                    transform.rotation,
-                    targetRotation,
-                    rotationSpeed * Time.deltaTime
-                );
-            }
-
-            // 向前移动
-            transform.Translate(Vector3.forward * boatSpeed * Time.deltaTime, Space.Self);
+            if (moveDirection.sqrMagnitude > 0f) Steer(moveDirection, Time.deltaTime);
         }
     }
 
-    // WASD or the arrow keys, plus the gamepad's left stick, read through the Input System.
-    private static Vector2 ReadSteerInput()
+    // A kinematic boat can otherwise turn its stern through a pier, even with a cast at the bow.
+    // Check the whole hull after each small turn and each step, including on long frames.
+    private void Steer(Vector3 direction, float seconds)
     {
-        Vector2 steer = Vector2.zero;
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null)
+        if (hull == null || seconds <= 0f) return;
+        var position = transform.position;
+        var rotation = transform.rotation;
+        var target = Quaternion.LookRotation(direction);
+        int steps = Mathf.Max(1, Mathf.CeilToInt(seconds * Mathf.Max(boatSpeed / 0.2f, rotationSpeed / 3f)));
+        float dt = seconds / steps;
+        for (int i = 0; i < steps; i++)
         {
-            if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) steer.y += 1f;
-            if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) steer.y -= 1f;
-            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) steer.x += 1f;
-            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) steer.x -= 1f;
+            var turn = Quaternion.RotateTowards(rotation, target, rotationSpeed * dt);
+            bool canTurn = CanOccupy(position, turn);
+            if (canTurn) rotation = turn;
+            var forward = rotation * Vector3.forward;
+
+            // Turn in place on a U-turn. At a tight berth, allow backing or pushing away first.
+            if (canTurn && Vector3.Dot(forward, direction) < 0.5f) continue;
+            var step = position + (canTurn ? forward : direction) * (boatSpeed * dt);
+            if (CanOccupy(step, rotation)) position = step;
         }
-
-        Gamepad gamepad = Gamepad.current;
-        if (gamepad != null) steer += gamepad.leftStick.ReadValue();
-
-        return Vector2.ClampMagnitude(steer, 1f);
+        transform.SetPositionAndRotation(position, rotation);
     }
-    
+
+    private bool CanOccupy(Vector3 position, Quaternion rotation)
+    {
+        var scale = transform.lossyScale;
+        var centre = position + rotation * Vector3.Scale(hull.center, scale);
+        var halfSize = Vector3.Scale(hull.size, scale) * 0.5f;
+        int count = Physics.OverlapBoxNonAlloc(centre, halfSize, obstacles, rotation,
+            playerController.surfaceLayer, QueryTriggerInteraction.Ignore);
+        if (count == obstacles.Length) return false;
+        for (int i = 0; i < count; i++)
+            if (!obstacles[i].transform.IsChildOf(transform)) return false;
+        return true;
+    }
+
     public bool CanPlayerBoard()
     {
         return !isOccupied;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class EnemyHealthController : MonoBehaviour
+public class EnemyHealthController : MonoBehaviour, IDamageable
 {
     [Header("Enemy Health Settings")]
     public float maxHealth = 100f;
@@ -21,23 +21,28 @@ public class EnemyHealthController : MonoBehaviour
     public float dropChance = 1f; // 0~1, 1=100%掉落
 
     private bool isDead = false;
+    internal bool IsDead => isDead;
+    internal event System.Action Died;
 
     void Start()
     {
         currentHealth = maxHealth;
     }
 
+#if UNITY_EDITOR || DEBUG
     void Update()
     {
-        if (Input.GetKeyDown(testDamageKey))
+        if (!PlayerController.ActionsLocked && Input.GetKeyDown(testDamageKey))
         {
             TakeDamage(testDamageAmount);
         }
     }
 
+#endif
+
     public void TakeDamage(float amount)
     {
-        if (isDead) return;
+        if (isDead || amount <= 0f) return;
 
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
@@ -52,7 +57,9 @@ public class EnemyHealthController : MonoBehaviour
     private void Die()
     {
         isDead = true;
-        anim.SetTrigger("isDead");
+        if (TryGetComponent<EnemyController>(out var controller)) controller.StopCombat();
+        if (anim != null) anim.SetBool("isDead", true);
+        Died?.Invoke();
         Debug.Log($"{gameObject.name} has died.");
 
         Invoke(nameof(SpawnDeathEffect), destroyDelay - 0.2f); // 稍早一点播完再销毁（防止被删）
@@ -75,6 +82,7 @@ public class EnemyHealthController : MonoBehaviour
         float offset = 0f;
         foreach (GameObject item in dropItemPrefabs)
         {
+            if (item == null) continue;
             Vector3 dropPosition = transform.position + Vector3.up * 0.5f + Vector3.right * offset;
             Instantiate(item, dropPosition, Quaternion.identity);
             offset += 0.5f; // 横向间距

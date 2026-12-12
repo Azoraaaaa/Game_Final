@@ -74,7 +74,7 @@ public class MapController : MonoBehaviour
             var timelines = TimelineManager.Instance;
             if (timelines != null && timelines.IsPlayingTimeline) return false;
             var p = PlayerController.instance;
-            return p == null || p.IsAboard || (p.TryGetComponent<CharacterController>(out var cc) && cc.enabled);
+            return p == null || p.IsAboard || (!p.IsClimbing && p.TryGetComponent<CharacterController>(out var cc) && cc.enabled);
         }
     }
 
@@ -164,9 +164,8 @@ public class MapController : MonoBehaviour
             MapLocation mapLocation = location.GetComponent<MapLocation>();
             if (mapLocation != null)
             {
-                bool isDiscovered = GameManager.Instance.discoveredLocations.Contains(mapLocation.locationID);
-                mapLocation.SetDiscovered(isDiscovered);
+                mapLocation.RefreshDiscovery();
             }
         }
     }
-} 
+}

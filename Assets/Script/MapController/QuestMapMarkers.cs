@@ -49,12 +49,16 @@ public sealed class QuestMapMarkers : MonoBehaviour
         public Image icon;
         public TextMeshProUGUI label;
         public Transform target;
+        public string caption;
+        public RectTransform captionBox;
     }
 
     [Tooltip("The player arrow on this map. Markers use its landmark fit, so both agree on where a place is.")]
     [SerializeField] private MapPlayerMarker projection;
     [Tooltip("One row for each quest the map leads the player through.")]
     [SerializeField] private Row[] rows;
+    [SerializeField] private Level3QuestGuide level3;
+    [SerializeField] private Sprite mainGoalIcon;
 
     [Header("Look")]
     [Tooltip("Drawn behind every icon. Leave empty for icons alone.")]
@@ -76,6 +80,7 @@ public sealed class QuestMapMarkers : MonoBehaviour
     private QuestManager quests;
     private InventoryController bag;
     private bool dirty;
+    private float nextWorldRefresh;
 
     // Markers listen only while the map is open; opening the map works them out again.
     private void OnEnable()
@@ -96,6 +101,11 @@ public sealed class QuestMapMarkers : MonoBehaviour
     {
         var level = QuestManager.Instance;
         Follow(level != null && level.gameObject.scene == gameObject.scene ? level : null, InventoryController.instance);
+        if (level3 != null && Time.unscaledTime >= nextWorldRefresh)
+        {
+            dirty = true;
+            nextWorldRefresh = Time.unscaledTime + 0.25f;
+        }
         if (!dirty) return;
         dirty = false;
         Resolve();
@@ -127,7 +137,19 @@ public sealed class QuestMapMarkers : MonoBehaviour
     private void Resolve()
     {
         shown = 0;
-        if (quests != null && rows != null)
+        if (level3 != null)
+        {
+            level3.Refresh();
+            if (level3.MainTarget != null)
+                Show(level3.MainTarget, mainGoalIcon, level3.MainLabel);
+            if (level3.Stage == Level3QuestGuide.Phase.GatherGems)
+                foreach (var gem in level3.Gems)
+                    if (gem.Target != null) Show(gem.Target, gem.icon, gem.MapLabel);
+            if (level3.Stage != Level3QuestGuide.Phase.Complete && level3.OptionalPage != null)
+                Show(level3.OptionalPage, StoryManager.instance != null ? StoryManager.instance.PageIcon(5) : mainGoalIcon,
+                    "Page 5 (optional)");
+        }
+        else if (quests != null && rows != null)
         {
             var player = PlayerController.instance;
             Vector3 from = player != null ? player.transform.position : Vector3.zero;
@@ -151,6 +173,16 @@ public sealed class QuestMapMarkers : MonoBehaviour
         var status = quests.GetQuestStatus(row.quest.questID);
         if (status == QuestStatus.Completed)
             return !string.IsNullOrEmpty(row.thenGoTo) && FindSpeaker(row.thenGoTo, out target, out name);
+        if (status == QuestStatus.InProgress && row.quest.questID == QuestManager.CampQuest)
+        {
+            var guard = quests.RemainingGuard;
+            if (guard != null)
+            {
+                target = guard.transform;
+                name = "Hilltop camp";
+                return true;
+            }
+        }
         // An errand for a quest that is already over leads nowhere.
         if (HasId(row.offeredDuring) && quests.GetQuestStatus(row.offeredDuring.questID) == QuestStatus.Completed)
             return false;
@@ -323,7 +355,13 @@ public sealed class QuestMapMarkers : MonoBehaviour
         marker.target = target;
         marker.icon.sprite = icon;
         marker.icon.enabled = icon != null;
-        if (marker.label != null) marker.label.text = name ?? "";
+        if (marker.label != null && marker.caption != name)
+        {
+            marker.caption = name;
+            marker.label.text = name ?? "";
+            if (marker.captionBox != null)
+                marker.captionBox.sizeDelta = new Vector2(marker.label.preferredWidth + nameSize * .85f, nameSize * 1.5f);
+        }
     }
 
     // Every frame while open, so a marker keeps to its target. One whose target has gone is worked out again.
@@ -332,6 +370,8 @@ public sealed class QuestMapMarkers : MonoBehaviour
         var player = PlayerController.instance;
         bool sameLevel = projection != null && player != null && player.gameObject.scene == gameObject.scene;
         var space = projection != null ? projection.transform.parent : null;
+        Vector2 arrow = default;
+        bool avoidArrow = level3 != null && sameLevel && projection.TryProject(player.transform.position, out arrow);
         for (int i = 0; i < shown; i++)
         {
             var marker = markers[i];
@@ -343,6 +383,18 @@ public sealed class QuestMapMarkers : MonoBehaviour
             marker.root.gameObject.SetActive(visible);
             if (!visible) continue;
             Vector3 local = transform.InverseTransformPoint(space.TransformPoint(spot));
+            if (marker.captionBox != null)
+            {
+                // The player can stand directly under the objective, where the label normally goes.
+                bool nearby = avoidArrow && (arrow - spot).sqrMagnitude < size * size * 2.25f;
+                var box = marker.captionBox;
+                float side = spot.x > 0f ? -1f : 1f;
+                if (nearby && Mathf.Abs(arrow.x - spot.x) > size * .45f)
+                    side = arrow.x > spot.x ? -1f : 1f;
+                box.anchoredPosition = nearby
+                    ? new Vector2(side * (size * .8f + box.sizeDelta.x * .5f), size * .5f + box.sizeDelta.y * .5f)
+                    : Vector2.zero;
+            }
             marker.root.localPosition = new Vector3(local.x, local.y, 0f);
         }
     }
@@ -372,6 +424,19 @@ public sealed class QuestMapMarkers : MonoBehaviour
             label.textWrappingMode = TextWrappingModes.NoWrap;
             label.raycastTarget = false;
             marker.label = label;
+            if (level3 != null)
+            {
+                // Draw behind the lettering, including where the map's mountain hatching is dark.
+                var plate = AddImage(root, "Caption", null, new Color32(233, 197, 150, 235), size).rectTransform;
+                plate.anchorMin = plate.anchorMax = box.anchorMin;
+                plate.pivot = box.pivot;
+                box.SetParent(plate, false);
+                box.anchorMin = Vector2.zero;
+                box.anchorMax = Vector2.one;
+                box.offsetMin = box.offsetMax = Vector2.zero;
+                label.alignment = TextAlignmentOptions.Center;
+                marker.captionBox = plate;
+            }
         }
         return marker;
     }

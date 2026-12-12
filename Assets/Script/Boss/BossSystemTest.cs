@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BossSystemTest : MonoBehaviour
 {
+#if UNITY_EDITOR || DEBUG
     [Header("测试设置")]
     [SerializeField] private BossController bossController;
     [SerializeField] private bool enableDebugLogs = true;
@@ -110,4 +111,5 @@ public class BossSystemTest : MonoBehaviour
         }
        
     }
-} 
+#endif
+}

@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +14,8 @@ public class PlayerController : MonoBehaviour
 
     Animator anim;
     CharacterController CC;
+    private Transform leftFoot;
+    private Transform rightFoot;
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
 
@@ -28,6 +29,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Falling Gravity")]
     [SerializeField] float fallingSpeed;
+    [Tooltip("Falling below this world height uses the normal checkpoint recovery. Set above the seabed for island levels.")]
+    [SerializeField] private float fallLimit = -40f;
     [SerializeField] Vector3 moveDir;
 
     [Header("Weapon Switch")]
@@ -45,8 +48,18 @@ public class PlayerController : MonoBehaviour
     public float rollDuration = 0.5f;
 
     private bool isJumping = false;
+    private const float JumpBufferTime = 0.13f;
+    private float jumpExpiresAt = -1f;
     private bool isDashing = false;
     private bool isRolling = false;
+    private Vector3 actionVelocity;
+    private Vector3 standingCenter;
+    private float standingHeight;
+    private readonly Collider[] headroom = new Collider[12];
+    public bool IsClimbing { get; private set; }
+    // Without animation root motion a climb cannot move the body. Leave Space for a normal jump.
+    public bool CanStartParkour => canMove && onSurface && CC.enabled && anim != null && anim.applyRootMotion && !ActionsLocked &&
+                                   !isDashing && !isRolling && !isJumping;
 
     [Header("技能使用")]
     [SerializeField] private float dashSkillCost = 30f;
@@ -57,6 +70,14 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         CC = GetComponent<CharacterController>();
+        standingCenter = CC.center;
+        standingHeight = CC.height;
+        anim = GetComponent<Animator>();
+        if (anim != null && anim.isHuman)
+        {
+            leftFoot = anim.GetBoneTransform(HumanBodyBones.LeftFoot);
+            rightFoot = anim.GetBoneTransform(HumanBodyBones.RightFoot);
+        }
         if (activeWeapon == null) currentWeapon = -1;
         spawnPosition = transform.position;
         spawnRotation = transform.rotation;
@@ -74,7 +95,8 @@ public class PlayerController : MonoBehaviour
 
     public void Relocate(Vector3 position, Quaternion rotation)
     {
-        fallingSpeed = 0f;
+        HaltMoves();
+        onSurface = false;
         var parent = transform.parent;
         if (parent != null && parent.TryGetComponent<Boat>(out var boat) &&
             boat.TryDisembark(this, position, rotation)) return;
@@ -96,7 +118,6 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        anim = GetComponent<Animator>();
         canMove = true; // 默认允许移动
     }
 
@@ -104,21 +125,30 @@ public class PlayerController : MonoBehaviour
     // player in place: no walking, jumping, dashing, weapon switching or attacking. The camera stays free.
     internal static bool ControlLocked =>
         UIController.BlocksGameplayInput ||
-        (TimelineManager.Instance != null && TimelineManager.Instance.IsPlayingLesson) ||
+        (TimelineManager.Instance != null &&
+         (TimelineManager.Instance.IsPlayingLesson || TimelineManager.Instance.IsPlayingTimeline)) ||
         (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen);
 
     // Set by Boat while the player rides it: the body stays on the deck and the keys steer the boat.
     internal bool IsAboard { get; set; }
 
     // Everything the body does (walking, jumping, dashing, rolling, weapons, parkour) also stops aboard.
-    internal static bool ActionsLocked => ControlLocked || (instance != null && instance.IsAboard);
+    internal static bool ActionsLocked => ControlLocked || (instance != null && (instance.IsAboard || instance.IsClimbing));
 
     // Update is called once per frame
     void Update()
     {
+        if (IsClimbing) return;
         if (ControlLocked || IsAboard)
         {
+            jumpExpiresAt = -1f;
             anim.SetFloat("Speed", 0);
+            return;
+        }
+        if (CC.enabled && transform.position.y < fallLimit && PlayerHealthSystem.instance != null)
+        {
+            var health = PlayerHealthSystem.instance;
+            health.TakeDamage(health.CurrentHealth);
             return;
         }
         PlayerMovement();
@@ -129,13 +159,19 @@ public class PlayerController : MonoBehaviour
 
 
         // Jump
-        if (Input.GetKeyDown(KeyCode.Space) && onSurface && !isJumping && !isDashing && !isRolling)
+        var keys = Keyboard.current;
+        if (keys == null || !CC.enabled) return;
+        // A key press can land one frame before the capsule regains support on a sloped rock.
+        if (keys.spaceKey.wasPressedThisFrame && !isRolling && !isDashing)
+            jumpExpiresAt = Time.time + JumpBufferTime;
+        if (onSurface && Time.time <= jumpExpiresAt && !isJumping && !isDashing && !isRolling)
         {
+            jumpExpiresAt = -1f;
             StartCoroutine(Jump());
         }
 
         // Dash
-        if (Input.GetKeyDown(KeyCode.LeftShift) && onSurface && !isDashing && !isJumping && !isRolling)
+        if (keys.leftShiftKey.wasPressedThisFrame && onSurface && !isDashing && !isJumping && !isRolling)
         {
             if (PlayerHealthSystem.instance.HasEnoughSkillPoints(dashSkillCost))
             {
@@ -154,10 +190,29 @@ public class PlayerController : MonoBehaviour
         }
 
         // Roll
-        if (Input.GetKeyDown(KeyCode.LeftControl) && onSurface && !isRolling && !isJumping && !isDashing)
+        if (keys.leftCtrlKey.wasPressedThisFrame && onSurface && !isRolling && !isJumping && !isDashing)
         {
             StartCoroutine(Roll());
         }
+    }
+
+    // WASD or the arrow keys, plus the gamepad's left stick, read through the Input System.
+    internal static Vector2 ReadMovement()
+    {
+        Vector2 steer = Vector2.zero;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) steer.y += 1f;
+            if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) steer.y -= 1f;
+            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) steer.x += 1f;
+            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) steer.x -= 1f;
+        }
+
+        Gamepad gamepad = Gamepad.current;
+        if (gamepad != null) steer += gamepad.leftStick.ReadValue();
+
+        return Vector2.ClampMagnitude(steer, 1f);
     }
 
     void PlayerMovement()
@@ -170,8 +225,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+        Vector2 input = ReadMovement();
 
         Vector3 camForward = cam.transform.forward;
         camForward.y = 0f;
@@ -181,25 +235,35 @@ public class PlayerController : MonoBehaviour
         camRight.y = 0f;
         camRight.Normalize();
 
-        Vector3 MovementDirection = (camForward * vertical) + (camRight * horizontal);
+        Vector3 MovementDirection = camForward * input.y + camRight * input.x;
         float movementAmount = Mathf.Clamp01(MovementDirection.magnitude);
 
         // Gravity Handling
-        if (onSurface && !isJumping)
+        if (onSurface && fallingSpeed <= 0f)
         {
-            fallingSpeed = 0f;
+            fallingSpeed = -2f;
         }
         else
         {
             fallingSpeed += (Physics.gravity.y * Time.deltaTime) * 2;
         }
 
-        Vector3 finalMove = MovementDirection.normalized * movementSpeed;
+        // Rolling and dashing keep gravity on slopes and over ledges.
+        Vector3 finalMove = isRolling || isDashing ? actionVelocity : MovementDirection.normalized * movementSpeed;
         finalMove.y = fallingSpeed;
 
-        if (CC.enabled && !isDashing && !isRolling)
+        bool blocked = false;
+        if (CC.enabled)
         {
-            CC.Move(finalMove * Time.deltaTime);
+            var flags = MoveBody(finalMove * Time.deltaTime);
+            if ((flags & CollisionFlags.Above) != 0 && fallingSpeed > 0f) fallingSpeed = 0f;
+            if ((flags & CollisionFlags.Below) != 0 && fallingSpeed < 0f) fallingSpeed = -2f;
+            // Facing a wall must still turn the player, but a full running stride puts a foot through it.
+            if ((flags & CollisionFlags.Sides) != 0 && !isJumping && !isDashing && !isRolling)
+            {
+                var horizontal = Vector3.ProjectOnPlane(CC.velocity, Vector3.up);
+                blocked = horizontal.sqrMagnitude < 0.01f;
+            }
         }
 
         // Rotate to movement direction (not just forward)
@@ -209,12 +273,35 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, rotSpeed * Time.deltaTime);
         }
 
-        anim.SetFloat("Speed", movementAmount, 0.2f, Time.deltaTime);
+        if (blocked) anim.SetFloat("Speed", 0f);
+        else anim.SetFloat("Speed", movementAmount, 0.2f, Time.deltaTime);
+    }
+
+    private CollisionFlags MoveBody(Vector3 displacement)
+    {
+        // A long frame can span both sides of a narrow crest. Sample the slope within the move.
+        float stride = Mathf.Max(CC.radius, 0.1f);
+        int steps = Mathf.Clamp(Mathf.CeilToInt(displacement.magnitude / stride), 1, 32);
+        if (steps == 1) return CC.Move(displacement);
+
+        var step = displacement / steps;
+        CollisionFlags flags = CollisionFlags.None;
+        for (int i = 0; i < steps; ++i)
+        {
+            // Keep side and ceiling contacts, but only the last step can still be supporting the player.
+            flags = (flags & ~CollisionFlags.Below) | CC.Move(step);
+            if (step.y > 0f && (flags & CollisionFlags.Above) != 0) step.y = 0f;
+        }
+        return flags;
     }
 
     void SurfaceCheck()
     {
-        onSurface = Physics.CheckSphere(transform.TransformPoint(surfaceCheckOffset), surfaceCheckRadius, surfaceLayer);
+        // A wall or trigger touching the foot is not a floor.
+        onSurface = CC.enabled && fallingSpeed <= 0f && (CC.isGrounded ||
+            (Physics.Raycast(transform.TransformPoint(surfaceCheckOffset) + Vector3.up * surfaceCheckRadius,
+                 Vector3.down, out var hit, surfaceCheckRadius + surfaceCheckOffset.y + CC.skinWidth,
+                 surfaceLayer, QueryTriggerInteraction.Ignore) && hit.normal.y >= Mathf.Cos(CC.slopeLimit * Mathf.Deg2Rad)));
     }
 
     private void OnDrawGizmosSelected()
@@ -225,13 +312,66 @@ public class PlayerController : MonoBehaviour
 
     public void SetControl(bool hasControl)
     {
-        CC.enabled = hasControl;
+        if (!hasControl) HaltMoves();
+        IsClimbing = !hasControl;
+        fallingSpeed = 0f;
+    }
+
+    // Timeline owns its authored poses. Gameplay root motion must respect solid geometry.
+    private void OnAnimatorMove()
+    {
+        if (anim == null || !anim.applyRootMotion) return;
+        var timeline = TimelineManager.Instance;
+        if (IsAboard || !CC.enabled || (timeline != null && timeline.IsPlayingCinematic))
+        {
+            anim.ApplyBuiltinRootMotion();
+            return;
+        }
+        if (ControlLocked || isRolling || isDashing || isJumping) return;
+        Vector3 delta = anim.deltaPosition;
+        if (!IsClimbing) delta.y = 0f;
+        if (delta.sqrMagnitude > 0.000001f) MoveBody(delta);
+        transform.rotation *= anim.deltaRotation;
+    }
+
+    // The capsule stands on the slope at its centre. A planted foot can still sink on the uphill side.
+    private void OnAnimatorIK(int layerIndex)
+    {
+        if (layerIndex != 0 || anim == null || !anim.isHuman) return;
+        // On downhill strides and descending jumps a foot can touch the slope before the capsule lands.
+        bool checkFeet = CC.enabled && (onSurface || fallingSpeed < 0f) &&
+                         !ActionsLocked && !isRolling && !isDashing;
+        LiftFoot(AvatarIKGoal.LeftFoot, leftFoot, anim.leftFeetBottomHeight, checkFeet);
+        LiftFoot(AvatarIKGoal.RightFoot, rightFoot, anim.rightFeetBottomHeight, checkFeet);
+    }
+
+    private void LiftFoot(AvatarIKGoal foot, Transform bone, float soleHeight, bool checkFeet)
+    {
+        anim.SetIKPositionWeight(foot, 0f);
+        if (!checkFeet || bone == null) return;
+        // During a landing blend the IK goal can be over the low side of a ledge
+        // while the animated ankle is still above the high side. Sample at the ankle.
+        var ankle = bone.position;
+        // The trailing foot can be a step uphill when a run blends into a landing.
+        // Start the ray above the correction range to keep its origin outside the slope.
+        const float maxLift = 0.42f;
+        float castHeight = maxLift + CC.skinWidth;
+        if (!Physics.Raycast(ankle + Vector3.up * castHeight, Vector3.down, out var ground, castHeight + soleHeight,
+                surfaceLayer, QueryTriggerInteraction.Ignore) || ground.normal.y < 0.35f) return;
+
+        float lift = ground.point.y + soleHeight - ankle.y;
+        if (lift <= 0f || lift > maxLift + soleHeight) return;
+        anim.SetIKPosition(foot, ankle + Vector3.up * Mathf.Min(lift, maxLift));
+        anim.SetIKPositionWeight(foot, 1f);
     }
 
     // The departure takes the body: any jump, dash or roll in flight stops, and the player stands still.
     internal void HaltMoves()
     {
         StopAllCoroutines();
+        jumpExpiresAt = -1f;
+        IsClimbing = false;
+        if (isRolling) RestoreHeight();
         isJumping = isDashing = isRolling = false;
         fallingSpeed = 0f;
         if (anim == null) return;
@@ -241,7 +381,7 @@ public class PlayerController : MonoBehaviour
         anim.SetFloat("Speed", 0f);
     }
 
-    internal static bool WeaponAttackPressed() => !ActionsLocked && Input.GetMouseButtonDown(0);
+    internal static bool WeaponAttackPressed() => !ActionsLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 
     private Weapon TrainingWeapon(TrainingSkill skill)
     {
@@ -353,8 +493,10 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("isJumping", true);
 
         fallingSpeed = jumpForce;
+        onSurface = false;
 
-        yield return new WaitForSeconds(0.8f); // 根据你的跳跃动画长度调整
+        // The exit animation is driven by contact, not by a timer that can fire halfway down a ledge.
+        do { yield return null; } while (!onSurface);
 
         anim.SetBool("isJumping", false);
         isJumping = false;
@@ -365,18 +507,12 @@ public class PlayerController : MonoBehaviour
         isDashing = true;
         anim.SetBool("isDashing", true);
 
-        float timer = 0f;
-        //Vector3 dashDirection = transform.forward;
-        Vector3 inputDir = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
-        Vector3 dashDirection = (cam.transform.TransformDirection(inputDir)).normalized;
+        var input = ReadMovement();
+        Vector3 dashDirection = Quaternion.Euler(0f, cam.transform.eulerAngles.y, 0f) * new Vector3(input.x, 0f, input.y).normalized;
         if (dashDirection == Vector3.zero) dashDirection = transform.forward; 
 
-        while (timer < dashDuration)
-        {
-            CC.Move(dashDirection * dashSpeed * Time.deltaTime);
-            timer += Time.deltaTime;
-            yield return null;
-        }
+        actionVelocity = dashDirection * dashSpeed;
+        yield return new WaitForSeconds(dashDuration);
 
         anim.SetBool("isDashing", false);
         isDashing = false;
@@ -389,18 +525,43 @@ public class PlayerController : MonoBehaviour
         isRolling = true;
         anim.SetBool("isRolling", true);
 
-        Vector3 rollDirection = transform.forward;
-
-        float timer = 0f;
-        while (timer < rollDuration)
+        // Keep the feet in place and only shorten the player's capsule. Rocks stay solid.
+        float height = Mathf.Clamp(1f, 2f * CC.radius, standingHeight);
+        CC.height = height;
+        CC.center = standingCenter - Vector3.up * ((standingHeight - height) * .5f);
+        actionVelocity = transform.forward * rollSpeed;
+        yield return new WaitForSeconds(rollDuration);
+        // When a roll ends under a low rock, allow steering out before standing up.
+        while (!CanStand())
         {
-            CC.Move(rollDirection * rollSpeed * Time.deltaTime);
-            timer += Time.deltaTime;
+            var input = ReadMovement();
+            actionVelocity = Quaternion.Euler(0f, cam.transform.eulerAngles.y, 0f) *
+                new Vector3(input.x, 0f, input.y) * movementSpeed;
             yield return null;
         }
+        RestoreHeight();
 
         anim.SetBool("isRolling", false);
         isRolling = false;
+    }
+
+    private bool CanStand()
+    {
+        Vector3 up = Vector3.up * CC.radius;
+        var low = transform.TransformPoint(CC.center + Vector3.up * (CC.height * .5f) - up);
+        var high = transform.TransformPoint(standingCenter + Vector3.up * (standingHeight * .5f) - up);
+        int count = Physics.OverlapCapsuleNonAlloc(low, high, CC.radius - CC.skinWidth, headroom,
+            ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+            if (!headroom[i].transform.IsChildOf(transform) &&
+                !Physics.GetIgnoreLayerCollision(gameObject.layer, headroom[i].gameObject.layer)) return false;
+        return count < headroom.Length;
+    }
+
+    private void RestoreHeight()
+    {
+        CC.center = standingCenter;
+        CC.height = standingHeight;
     }
 
 }

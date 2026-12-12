@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3241975800579615756}
   - component: {fileID: 6779450603184381421}
   - component: {fileID: 877325719471318109}
+  - component: {fileID: 7749326004498141092}
   m_Layer: 0
   m_Name: Birch 3
   m_TagString: Untagged
@@ -4924,3 +4925,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af41b1c4d4536ae459fb8fa1d24f59cb, type: 3}
   m_PrefabInstance: {fileID: 2873459171862518825}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &7749326004498141092
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3416579149820165379}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6075651466119456258, guid: af41b1c4d4536ae459fb8fa1d24f59cb, type: 3}

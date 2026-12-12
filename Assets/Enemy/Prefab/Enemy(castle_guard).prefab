@@ -1068,7 +1068,7 @@ GameObject:
   - component: {fileID: 2872896595791818410}
   m_Layer: 0
   m_Name: Capsule
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1181,6 +1181,7 @@ MonoBehaviour:
   distanceToChase: 10
   distanceToLose: 15
   distanceToStop: 1.5
+  requireClearSight: 1
   keepChasingTime: 5
   anim: {fileID: 8333241769373472586}
 --- !u!195 &2872896595791818410

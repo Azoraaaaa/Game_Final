@@ -5,75 +5,62 @@ public class SwordManager : MonoBehaviour, PlayerController.IWeaponHandler
 {
     public int SwordAttackVal;
     public Animator anim;
-
     public PlayerController playerCon;
     public GameObject sword;
-
     public int damage;
+
+    private static readonly string[] attacks = { "SingleAttackA", "SingleAttackB", "SingleAttackC", "TwoHitCombo", "ThreeHitCombo" };
+    private SwordDamage blade;
+    private string currentAttack;
+    private float originalSpeed;
 
     private void OnEnable()
     {
         sword.SetActive(true);
+        blade = sword.GetComponent<SwordDamage>();
         anim.SetBool("SwordAttackActive", true);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        SwordAttackModes();
-    }
-    void SwordAttackModes()
-    {
-        if (PlayerController.WeaponAttackPressed())
+        if (currentAttack == null && PlayerController.WeaponAttackPressed())
         {
-            SwordAttackVal = Random.Range(1, 6);
+            SwordAttackVal = Random.Range(1, attacks.Length + 1);
+            StartCoroutine(Attack(attacks[SwordAttackVal - 1]));
+        }
+    }
 
-            if (SwordAttackVal >= 1 && SwordAttackVal <= 5)
-            {
-                //Play Animation
-                StartCoroutine(PlayAttackAnimation(SwordAttackVal));
-            }
-        }
-    }
-    IEnumerator PlayAttackAnimation(int animationIndex)
+    private IEnumerator Attack(string animationName)
     {
-        switch (animationIndex)
-        {
-            case 1:
-                yield return StartCoroutine(Attack("SingleAttackA"));
-                break;
-            case 2:
-                yield return StartCoroutine(Attack("SingleAttackB"));
-                break;
-            case 3:
-                yield return StartCoroutine(Attack("SingleAttackC"));
-                break;
-            case 4:
-                yield return StartCoroutine(Attack("TwoHitCombo"));
-                break;
-            case 5:
-                yield return StartCoroutine(Attack("ThreeHitCombo"));
-                break;
-        }
-    }
-    IEnumerator Attack(string attackType)
-    {
+        currentAttack = animationName;
+        originalSpeed = playerCon.movementSpeed;
         sword.GetComponent<Collider>().enabled = true;
-        anim.SetBool(attackType, true);
+        blade?.BeginSwing();
+        anim.SetBool(animationName, true);
         playerCon.movementSpeed = 0f;
         anim.SetFloat("Speed", 0);
         yield return new WaitForSeconds(0.4f);
-
-        anim.SetBool(attackType, false);
-        playerCon.movementSpeed = 5f;
-
-        //Do damage to enemy
-
+        EndAttack();
     }
+
+    private void EndAttack()
+    {
+        if (currentAttack == null) return;
+        if (blade != null) blade.EndSwing();
+        if (anim != null) anim.SetBool(currentAttack, false);
+        if (playerCon != null) playerCon.movementSpeed = originalSpeed;
+        currentAttack = null;
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        EndAttack();
+    }
+
     public void QuitWeapon()
     {
         anim.SetBool("SwordAttackActive", false);
         sword.SetActive(false);
-        return;
     }
 }
