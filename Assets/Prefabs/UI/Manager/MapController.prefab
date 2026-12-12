@@ -45,7 +45,6 @@ GameObject:
   m_Component:
   - component: {fileID: 58555335097459642}
   - component: {fileID: 7802533029709917379}
-  - component: {fileID: 8138685277582572404}
   m_Layer: 5
   m_Name: MapController
   m_TagString: Untagged
@@ -87,21 +86,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mapUI: {fileID: 0}
   locationsContainer: {fileID: 0}
---- !u!114 &8138685277582572404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8311500888692167674}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8eb84ddfac18cd4c857276923606db0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mapPanel: {fileID: 0}
-  questMarkersContainer: {fileID: 0}
-  questMarkerPrefab: {fileID: 819250488235290679, guid: bf7864bad5a17de4daa11b9e8a778952, type: 3}
-  activeQuestIcon: {fileID: 21300000, guid: 05f5fc6c848b94641bb1607d3f47d498, type: 3}
-  completedQuestIcon: {fileID: 21300000, guid: 7e3f429fe052b3547818028a981a2ffd, type: 3}
-  availableQuestIcon: {fileID: 21300000, guid: f787c2fa40a3d9d4db19aae1c697561d, type: 3}
+  atlas: {fileID: 0}
+  miniMapPrefab: {fileID: 4751853035298536329, guid: b5821c96d0d31bf468193f5b8abdaf22, type: 3}
+  miniMapHost: {fileID: 0}

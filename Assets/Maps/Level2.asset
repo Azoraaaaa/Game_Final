@@ -1,0 +1,389 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8b1abd890a25644a12781a956911fb, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: Assembly-CSharp::MapAtlas
+  chapter: II
+  region: Island Strait
+  bounds:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 300
+    height: 300
+  places:
+  - id: Dock
+    caption: Dock
+  - id: Cun
+    caption: Island village
+  - id: Spot 2
+    caption: Seal altar
+  - id: Cave
+    caption: Sea cave
+  - id: Enemy
+    caption: Summit camp
+  - id: Ruin
+    caption: West ruins
+  labels:
+  - caption: High cliffs
+    position: {x: 119, y: 278}
+  - caption: The strait
+    position: {x: 144, y: 76}
+  - caption: Old ruins
+    position: {x: 51, y: 33}
+  trails:
+  - goal: M02
+    joinRadius: 11
+    targetRadius: 39
+    reversible: 1
+    returnOnlyTail: 5
+    paintRoad: 1
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 106, y: 47, z: 189}
+    - {x: 101, y: 47, z: 191.7}
+    - {x: 97, y: 47, z: 190.8}
+    - {x: 91.5, y: 48, z: 189}
+    - {x: 89.5, y: 48, z: 190.5}
+    - {x: 75, y: 50, z: 190}
+    - {x: 72, y: 50, z: 193}
+    - {x: 72, y: 50, z: 195}
+    - {x: 76, y: 52, z: 199}
+    - {x: 76, y: 53, z: 204}
+    - {x: 82, y: 56, z: 208}
+    - {x: 83, y: 57, z: 212}
+    - {x: 87, y: 58, z: 212}
+    - {x: 91, y: 60, z: 218}
+    - {x: 97, y: 61, z: 218}
+    - {x: 101, y: 61, z: 222}
+    - {x: 105, y: 61, z: 223.7}
+    - {x: 110, y: 62, z: 223.7}
+    - {x: 117, y: 64, z: 223.5}
+    - {x: 119, y: 64, z: 221.5}
+    - {x: 129.5, y: 65, z: 221}
+    - {x: 131.5, y: 65, z: 219}
+    - {x: 135.5, y: 66, z: 218.7}
+    - {x: 138.25, y: 67, z: 216.7}
+    - {x: 140.5, y: 67, z: 214}
+    - {x: 155, y: 69, z: 213}
+    - {x: 167.5, y: 71, z: 202.5}
+    - {x: 171.7, y: 72.25, z: 202.4}
+    - {x: 171.5, y: 73, z: 205.5}
+    - {x: 162, y: 75, z: 215.5}
+    - {x: 161, y: 76, z: 219}
+    - {x: 156, y: 78, z: 221}
+    - {x: 143, y: 79, z: 221}
+    - {x: 134, y: 79, z: 230}
+    - {x: 127, y: 80, z: 230}
+    - {x: 119, y: 80, z: 233}
+    - {x: 95, y: 85, z: 233}
+    - {x: 92, y: 85, z: 230}
+    - {x: 90, y: 86, z: 226}
+    - {x: 80, y: 88, z: 219}
+    - {x: 70, y: 88, z: 213}
+    - {x: 68, y: 88, z: 210}
+    - {x: 68, y: 88, z: 207}
+    - {x: 64, y: 88, z: 203}
+    - {x: 64, y: 88, z: 197}
+    - {x: 55, y: 88, z: 188}
+    - {x: 54, y: 88, z: 188}
+    - {x: 51, y: 89, z: 190}
+    - {x: 50, y: 92, z: 199}
+    - {x: 62, y: 94, z: 210}
+    - {x: 62, y: 95, z: 213}
+    - {x: 68, y: 96, z: 223}
+    - {x: 71, y: 97, z: 226}
+    - {x: 78, y: 97, z: 226.7}
+    - {x: 79.5, y: 97.4, z: 226.5}
+    - {x: 79.5, y: 99, z: 231.5}
+    - {x: 85, y: 99, z: 237}
+    - {x: 89, y: 99, z: 237}
+    - {x: 99, y: 101, z: 241}
+    - {x: 110, y: 101, z: 241}
+    - {x: 114, y: 102, z: 245}
+    - {x: 118, y: 103, z: 245}
+    - {x: 122, y: 104, z: 244}
+    - {x: 128, y: 105, z: 239}
+    - {x: 136, y: 106, z: 238}
+    - {x: 146, y: 108, z: 235}
+    - {x: 148, y: 109, z: 233}
+    - {x: 166, y: 113, z: 232}
+    - {x: 181, y: 116, z: 245.5}
+    - {x: 185, y: 117.5, z: 244}
+    - {x: 189.5, y: 117.7, z: 243.8}
+    - {x: 194.5, y: 117.6, z: 245.5}
+    - {x: 210, y: 119, z: 247.5}
+    - {x: 221, y: 120, z: 248.25}
+    - {x: 229, y: 121, z: 241}
+    - {x: 236, y: 121, z: 241}
+    - {x: 242, y: 121, z: 241}
+    - {x: 244.5, y: 121, z: 237}
+    - {x: 244.5, y: 121, z: 234}
+    - {x: 244.5, y: 120.5, z: 228}
+    - {x: 245, y: 120, z: 222}
+    - {x: 251.5, y: 119.5, z: 221}
+    jumps:
+    - waypoint: 55
+      radius: 4
+  - goal: S23
+    joinRadius: 18
+    targetRadius: 9
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Sail south from the pier to the Islander."
+    points:
+    - {x: 106, y: 47.39, z: 189}
+    - {x: 105.7, y: 47.05, z: 187.5}
+    - {x: 105.65, y: 47.53, z: 182}
+    - {x: 105, y: 47.36, z: 173.5}
+    - {x: 101.84, y: 47.36, z: 170}
+    - {x: 101.84, y: 47.36, z: 150.7}
+    - {x: 94.5, y: 47, z: 142.5}
+    - {x: 92, y: 47, z: 114}
+    - {x: 91, y: 47, z: 79}
+    - {x: 91, y: 47, z: 59}
+    - {x: 95, y: 48, z: 54}
+    - {x: 100, y: 48, z: 49}
+    - {x: 100, y: 48, z: 45}
+    jumps:
+    - waypoint: 2
+      radius: 2.3
+  - goal: S23
+    joinRadius: 21
+    targetRadius: 10
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 100, y: 48, z: 45}
+    - {x: 99.6, y: 48, z: 48.5}
+    - {x: 94, y: 48, z: 54.5}
+    - {x: 91, y: 47, z: 59}
+    - {x: 99, y: 47, z: 77}
+    - {x: 125, y: 47, z: 92}
+    - {x: 159, y: 47, z: 88}
+    - {x: 183, y: 47, z: 87}
+    - {x: 195, y: 47, z: 91}
+    - {x: 196, y: 47, z: 109}
+    - {x: 201, y: 47, z: 115}
+    - {x: 215, y: 47, z: 115}
+    - {x: 230, y: 47, z: 112}
+    - {x: 235.5, y: 47, z: 124}
+    - {x: 235.5, y: 47, z: 165}
+    - {x: 235.5, y: 47, z: 196}
+    - {x: 237, y: 47, z: 215.3}
+    - {x: 235.95, y: 48.9, z: 216.3}
+    - {x: 235.41, y: 49.2, z: 217.7}
+    - {x: 233.8, y: 50.6, z: 220.5}
+    jumps:
+    - waypoint: 18
+      radius: 3.5
+    - waypoint: 19
+      radius: 2.7
+  - goal: S23
+    joinRadius: 18
+    targetRadius: 10
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Reach the island altar by sailing west of the wreck.
+    points:
+    - {x: 234, y: 50, z: 221}
+    - {x: 237, y: 47, z: 215}
+    - {x: 235, y: 47, z: 194}
+    - {x: 235, y: 47, z: 124}
+    - {x: 229, y: 47, z: 113}
+    - {x: 215, y: 47, z: 115}
+    - {x: 201, y: 47, z: 115}
+    - {x: 196, y: 47, z: 109}
+    - {x: 195, y: 47, z: 91}
+    - {x: 211, y: 47, z: 63}
+    - {x: 222, y: 47, z: 55}
+    - {x: 225, y: 47, z: 43}
+    - {x: 225, y: 47, z: 34}
+    - {x: 234, y: 47, z: 23}
+    - {x: 252, y: 48, z: 23}
+    - {x: 257, y: 48, z: 22.5}
+    - {x: 259.55, y: 48, z: 22}
+    - {x: 264, y: 48, z: 20}
+    - {x: 266, y: 48, z: 18}
+    jumps:
+    - waypoint: 15
+      radius: 4.5
+    - waypoint: 17
+      radius: 3.6
+  - goal: Story3
+    joinRadius: 14
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 1
+    approachHint: Approach the ruins from the south. Press U to read.
+    points:
+    - {x: 166, y: 113, z: 232}
+    - {x: 167, y: 115, z: 234.5}
+    - {x: 152.5, y: 115, z: 245.5}
+    - {x: 136.5, y: 113.5, z: 248.4}
+    - {x: 134.5, y: 113, z: 250.5}
+    - {x: 130, y: 112.5, z: 250.5}
+    - {x: 122.5, y: 113, z: 253.6}
+    - {x: 104, y: 111, z: 251.75}
+    - {x: 95.5, y: 110, z: 251.25}
+    - {x: 84, y: 111, z: 248}
+    - {x: 70.5, y: 112, z: 234.5}
+    - {x: 62, y: 113, z: 228.5}
+    - {x: 56.5, y: 113.6, z: 228.5}
+    - {x: 50, y: 115, z: 225.2}
+    - {x: 40.3, y: 115.6, z: 217.4}
+    - {x: 28.2, y: 117, z: 205.9}
+    - {x: 25, y: 117, z: 199.65}
+    - {x: 22.5, y: 117, z: 192.5}
+    - {x: 23.4, y: 117.1, z: 191.4}
+    - {x: 25.5, y: 116.5, z: 191}
+    - {x: 26, y: 117, z: 185}
+    - {x: 24.8, y: 118.4, z: 177}
+    - {x: 24.7, y: 118.8, z: 175.1}
+    - {x: 23, y: 118.8, z: 174.5}
+    - {x: 20.5, y: 118.6, z: 175.85}
+    jumps: []
+  - goal: Story4
+    joinRadius: 13
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 100, y: 48, z: 45}
+    - {x: 100, y: 48, z: 48.5}
+    - {x: 94, y: 49, z: 54.5}
+    - {x: 76, y: 47.5, z: 54.5}
+    - {x: 68.5, y: 48, z: 62}
+    - {x: 65, y: 48, z: 63}
+    - {x: 58.5, y: 48.5, z: 69}
+    - {x: 40.5, y: 50, z: 69}
+    - {x: 39, y: 49.5, z: 67.5}
+    - {x: 39, y: 47.5, z: 63.5}
+    - {x: 35.1, y: 47.5, z: 62}
+    jumps: []
+  - goal: M02
+    joinRadius: 4
+    targetRadius: 4
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Follow the pier north to Chief."
+    points:
+    - {x: 101.84, y: 47.36, z: 153.4}
+    - {x: 101.84, y: 47.36, z: 170}
+    - {x: 105, y: 47.36, z: 173.5}
+    - {x: 106, y: 47.53, z: 183}
+    - {x: 106.04, y: 48.13, z: 189.86}
+    jumps: []
+  - goal: M02
+    joinRadius: 10
+    targetRadius: 39
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Head east along the high ridge to the camp."
+    points:
+    - {x: 20.5, y: 118.6, z: 175.85}
+    - {x: 23, y: 118.8, z: 174.5}
+    - {x: 24.7, y: 118.8, z: 175.1}
+    - {x: 24.8, y: 118.4, z: 177}
+    - {x: 26, y: 117, z: 185}
+    - {x: 25.5, y: 116.5, z: 191}
+    - {x: 23.4, y: 117.1, z: 191.4}
+    - {x: 22.5, y: 117, z: 192.5}
+    - {x: 25, y: 117, z: 199.65}
+    - {x: 27.5, y: 117, z: 204}
+    - {x: 37.5, y: 116, z: 215.3}
+    - {x: 42.5, y: 115.5, z: 218.95}
+    - {x: 55, y: 113.6, z: 227.9}
+    - {x: 59.5, y: 113.4, z: 228}
+    - {x: 65, y: 113, z: 233.5}
+    - {x: 71, y: 112, z: 234.25}
+    - {x: 85, y: 111, z: 249}
+    - {x: 95, y: 110, z: 252.15}
+    - {x: 113.5, y: 112, z: 251.7}
+    - {x: 116, y: 112.5, z: 254.5}
+    - {x: 122.5, y: 113, z: 254.5}
+    - {x: 128, y: 113, z: 252.8}
+    - {x: 143.8, y: 113.75, z: 253.4}
+    - {x: 148.5, y: 114, z: 252.02}
+    - {x: 166, y: 115, z: 252}
+    - {x: 189.5, y: 117.2, z: 252}
+    - {x: 193.5, y: 117.5, z: 248.5}
+    - {x: 194.5, y: 117.6, z: 245.5}
+    - {x: 210, y: 119, z: 247.5}
+    - {x: 221, y: 120, z: 248.25}
+    - {x: 229, y: 121, z: 241}
+    - {x: 236, y: 121, z: 241}
+    - {x: 242, y: 121, z: 241}
+    jumps: []
+  - goal: S23
+    joinRadius: 9
+    targetRadius: 10
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: "Return to the boat and sail east to the channel."
+    points:
+    - {x: 35.1, y: 47.5, z: 62}
+    - {x: 39, y: 47.5, z: 63.5}
+    - {x: 39, y: 49.5, z: 67.5}
+    - {x: 40.5, y: 50, z: 69}
+    - {x: 58.5, y: 48.5, z: 69}
+    - {x: 61.5, y: 48, z: 67}
+    - {x: 65, y: 48, z: 63}
+    - {x: 69.5, y: 48, z: 62}
+    - {x: 75.5, y: 47.5, z: 56}
+    - {x: 91, y: 47, z: 59}
+    - {x: 99, y: 47, z: 77}
+    - {x: 125, y: 47, z: 92}
+    - {x: 159, y: 47, z: 88}
+    - {x: 183, y: 47, z: 87}
+    - {x: 195, y: 47, z: 91}
+    - {x: 196, y: 47, z: 109}
+    - {x: 201, y: 47, z: 115}
+    - {x: 215, y: 47, z: 115}
+    - {x: 230, y: 47, z: 112}
+    - {x: 235.5, y: 47, z: 124}
+    - {x: 235.5, y: 47, z: 165}
+    - {x: 235.5, y: 47, z: 196}
+    - {x: 237, y: 47, z: 215.3}
+    - {x: 235.95, y: 48.9, z: 216.3}
+    - {x: 235.41, y: 49.2, z: 217.7}
+    - {x: 233.8, y: 50.6, z: 220.5}
+    jumps: []
+  lower: {fileID: 2800000, guid: c615c808a17f61b40950bff56d8014e6, type: 3}
+  upper: {fileID: 2800000, guid: 67b77e00c7f8c414b9651aa20d0f793d, type: 3}
+  splitHeight: 84
+  lowerName: Sea level
+  upperName: Highlands
+  symbols: {fileID: 2800000, guid: acb3d7130e249f44a8de5844a5fad88f, type: 3}
+  heading: {fileID: 12800000, guid: 4488be6468ef6934a979ed2c4022efc1, type: 3}
+  terrainSource: {fileID: 15600000, guid: 63d1b42773cb87f468e57416b212250a, type: 2}
+  terrainBaseY: 0
+  survey: 2

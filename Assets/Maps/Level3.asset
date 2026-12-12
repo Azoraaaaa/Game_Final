@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8b1abd890a25644a12781a956911fb, type: 3}
+  m_Name: Level3
+  m_EditorClassIdentifier: Assembly-CSharp::MapAtlas
+  chapter: III
+  region: Sunken Ruins
+  bounds:
+    serializedVersion: 2
+    x: -150
+    y: -150
+    width: 300
+    height: 300
+  places:
+  - id: Spot1
+    caption: Landing
+  - id: Hill
+    caption: West hill
+  - id: Ship
+    caption: Shipwreck
+  - id: Cave
+    caption: Cave mouth
+  - id: Bone
+    caption: Boneyard
+  - id: Ruin
+    caption: Central altar
+  labels:
+  - caption: West ridge
+    position: {x: -95, y: -48}
+  - caption: Shipwreck
+    position: {x: -91, y: 119}
+  - caption: Caverns
+    position: {x: 7, y: 76}
+  - caption: Temple
+    position: {x: 0, y: -77}
+  trails:
+  - goal: Green Gem
+    joinRadius: 11
+    targetRadius: 24
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 119, y: 0, z: -103}
+    - {x: 117, y: 0, z: -100}
+    - {x: 117, y: 0.3, z: -95}
+    - {x: 118.75, y: 1, z: -92.35}
+    - {x: 118, y: 1, z: -25}
+    - {x: 116, y: 1, z: -9}
+    - {x: 109, y: 1, z: -2}
+    - {x: 85, y: 2, z: -2}
+    - {x: 68, y: 2, z: -6}
+    - {x: 65, y: 2, z: -14}
+    - {x: 65, y: 3, z: -58}
+    - {x: 66, y: 1, z: -83}
+    jumps: []
+  - goal: Yellow Gem
+    joinRadius: 13
+    targetRadius: 10
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 66, y: 1, z: -83}
+    - {x: 65, y: 3, z: -52}
+    - {x: 65, y: 2, z: -16}
+    - {x: 70, y: 2, z: -2}
+    - {x: 73, y: 3, z: 21}
+    - {x: 81, y: 2.6, z: 32.5}
+    - {x: 86, y: 2.8, z: 30.6}
+    - {x: 94.5, y: 4.4, z: 30.6}
+    - {x: 103, y: 4, z: 33}
+    - {x: 103, y: 1, z: 52}
+    - {x: 99, y: 0, z: 58}
+    - {x: 91, y: 1.6, z: 58}
+    - {x: 85, y: 2, z: 59}
+    - {x: 85, y: 1, z: 66}
+    - {x: 75, y: 2, z: 74}
+    - {x: 74, y: 1, z: 86}
+    - {x: 70, y: 1, z: 93}
+    - {x: 61, y: 1, z: 93}
+    - {x: 48, y: 3, z: 94}
+    - {x: 43, y: 4, z: 98}
+    - {x: 36, y: 4, z: 98}
+    - {x: 32, y: 4, z: 98}
+    - {x: 28, y: 4.5, z: 101}
+    - {x: 23.65, y: 4.5, z: 102.6}
+    - {x: 18, y: 4, z: 103}
+    - {x: 16, y: 4, z: 105.5}
+    - {x: 9, y: 4, z: 105}
+    - {x: 4, y: 3.5, z: 105.5}
+    - {x: -0.85, y: 3.45, z: 106.5}
+    - {x: -8, y: 1, z: 108}
+    - {x: -10, y: 1, z: 112}
+    - {x: -10, y: 1, z: 114}
+    - {x: -14, y: 1, z: 114}
+    - {x: -21.5, y: 1.6, z: 113.5}
+    - {x: -22.5, y: 2, z: 108.5}
+    - {x: -22, y: 2.4, z: 104}
+    - {x: -19, y: 2.6, z: 99}
+    - {x: -21, y: 2.5, z: 95}
+    - {x: -18.5, y: 5, z: 92}
+    - {x: -16.2, y: 5, z: 89}
+    - {x: -16.2, y: 3.8, z: 85}
+    - {x: -17, y: 3, z: 83}
+    - {x: -20, y: 2.7, z: 80}
+    - {x: -20.5, y: 3, z: 77}
+    - {x: -22, y: 3, z: 74}
+    - {x: -25, y: 3, z: 71}
+    - {x: -26, y: 3, z: 69}
+    - {x: -24, y: 3, z: 66}
+    - {x: -23, y: 2, z: 56}
+    - {x: -18.15, y: 2.1, z: 42}
+    - {x: -20, y: 2, z: 38}
+    - {x: -24, y: 2, z: 33}
+    jumps:
+    - waypoint: 24
+      radius: 4
+    - waypoint: 26
+      radius: 3.2
+    - waypoint: 27
+      radius: 3.4
+    - waypoint: 29
+      radius: 4
+    - waypoint: 38
+      radius: 3
+  - goal: Purple Gem
+    joinRadius: 12
+    targetRadius: 20
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: -24, y: 2, z: 33}
+    - {x: -35, y: 7, z: 38}
+    - {x: -44, y: 8, z: 48}
+    - {x: -46, y: 6, z: 59}
+    - {x: -53, y: 8, z: 64}
+    - {x: -58, y: 9, z: 68}
+    - {x: -64, y: 8, z: 73}
+    - {x: -70, y: 5, z: 80}
+    - {x: -84, y: 3, z: 82}
+    - {x: -92, y: 1, z: 83}
+    - {x: -99, y: 0, z: 89}
+    - {x: -103, y: 0, z: 93}
+    jumps:
+    - waypoint: 6
+      radius: 3.5
+  - goal: Blue Gem
+    joinRadius: 11
+    targetRadius: 22
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: -103, y: 0, z: 93}
+    - {x: -92, y: 1, z: 83}
+    - {x: -81, y: 3, z: 82}
+    - {x: -70, y: 5, z: 80}
+    - {x: -63, y: 9, z: 72}
+    - {x: -59, y: 10, z: 69}
+    - {x: -54, y: 7, z: 66}
+    - {x: -45, y: 6, z: 59}
+    - {x: -45, y: 8, z: 49}
+    - {x: -51, y: 8, z: 44}
+    - {x: -58, y: 12, z: 43}
+    - {x: -74, y: 14, z: 27}
+    - {x: -82, y: 14, z: 27}
+    - {x: -88, y: 12, z: 21}
+    - {x: -92, y: 16, z: 15}
+    - {x: -92, y: 17, z: 2}
+    - {x: -95, y: 20, z: -3}
+    - {x: -104, y: 23, z: -13}
+    - {x: -108, y: 25, z: -22}
+    - {x: -108, y: 28, z: -40}
+    - {x: -108, y: 32, z: -54}
+    - {x: -109, y: 36, z: -61}
+    - {x: -107, y: 41, z: -76}
+    jumps:
+    - waypoint: 5
+      radius: 3.5
+  - goal: Green Gem
+    joinRadius: 12
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: -107, y: 40, z: -75}
+    - {x: -99, y: 41, z: -75}
+    - {x: -83, y: 41, z: -64}
+    - {x: -74, y: 40, z: -56}
+    - {x: -62, y: 38, z: -48}
+    - {x: -55, y: 36, z: -44}
+    - {x: -47, y: 34.5, z: -38}
+    - {x: -44.5, y: 34.6, z: -36.9}
+    jumps: []
+  - goal: Story5
+    joinRadius: 12
+    targetRadius: 8
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: ""
+    points:
+    - {x: 66, y: 1, z: -83}
+    - {x: 65, y: 3, z: -52}
+    - {x: 65, y: 2, z: -16}
+    - {x: 70, y: 2, z: -2}
+    - {x: 73, y: 3, z: 21}
+    - {x: 81, y: 2.6, z: 32.5}
+    - {x: 86, y: 2.8, z: 30.6}
+    - {x: 94.5, y: 4.4, z: 30.6}
+    - {x: 103, y: 4, z: 33}
+    - {x: 103, y: 1, z: 52}
+    - {x: 99, y: 0, z: 58}
+    - {x: 91, y: 1.6, z: 58}
+    - {x: 85, y: 2, z: 59}
+    - {x: 85, y: 1, z: 66}
+    - {x: 75, y: 2, z: 74}
+    jumps: []
+  - goal: M03
+    joinRadius: 11
+    targetRadius: 36
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Drop from the east bridge, then head west to the Guardian.
+    points:
+    - {x: 51.3, y: 34.6, z: -36.9}
+    - {x: 44.4, y: 34.3, z: -34}
+    - {x: 40, y: 34, z: -32}
+    - {x: 36, y: 32.5, z: -30}
+    - {x: 34, y: 31.6, z: -27}
+    - {x: 34, y: 26, z: -22.4}
+    - {x: 34, y: 6.4, z: -22}
+    - {x: 27, y: 6, z: -22}
+    - {x: 19, y: 6, z: -23}
+    jumps: []
+  - goal: M03
+    joinRadius: 10
+    targetRadius: 34
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Drop from the west bridge, then head east to the Guardian.
+    points:
+    - {x: -55, y: 34.7, z: -44}
+    - {x: -47, y: 34.5, z: -38}
+    - {x: -46, y: 34.5, z: -35}
+    - {x: -42, y: 34.6, z: -34}
+    - {x: -38, y: 34.7, z: -34}
+    - {x: -32, y: 33.5, z: -29}
+    - {x: -26, y: 31.7, z: -27}
+    - {x: -23, y: 31.8, z: -24}
+    - {x: -23, y: 31.6, z: -22}
+    - {x: -26.5, y: 30.5, z: -21}
+    - {x: -29.63, y: 19.1, z: -20.03}
+    - {x: -30, y: 5.58, z: -19.83}
+    - {x: -28.35, y: 6.35, z: -20.82}
+    - {x: -23, y: 6, z: -22}
+    - {x: -14.87, y: 5.96, z: -22.11}
+    - {x: -10, y: 6.4, z: -23}
+    - {x: 0, y: 6, z: -22}
+    jumps:
+    - waypoint: 13
+      radius: 3
+    - waypoint: 15
+      radius: 3.5
+  - goal: Purple Gem
+    joinRadius: 8
+    targetRadius: 6
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Follow the west side of the ring. Jump to the purple altar.
+    points:
+    - {x: -44.5, y: 34.6, z: -36.9}
+    - {x: -46, y: 34.5, z: -35}
+    - {x: -42, y: 34.6, z: -34}
+    - {x: -38, y: 34.7, z: -34}
+    - {x: -32, y: 33.5, z: -29}
+    - {x: -26, y: 31.7, z: -27}
+    - {x: -23, y: 31.8, z: -24}
+    - {x: -23, y: 31.6, z: -17}
+    - {x: -21, y: 31.6, z: -15}
+    - {x: -21, y: 31.6, z: -1}
+    - {x: -21, y: 31.5, z: 5}
+    - {x: -21.4, y: 31.5, z: 6.45}
+    - {x: -25, y: 33.2, z: 8}
+    - {x: -29.5, y: 33, z: 11.1}
+    - {x: -30.9, y: 33, z: 13.6}
+    jumps:
+    - waypoint: 12
+      radius: 3.4
+  - goal: Yellow Gem
+    joinRadius: 8
+    targetRadius: 6
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Cross the north side of the ring. Jump to the yellow altar.
+    points:
+    - {x: -30.9, y: 33, z: 13.6}
+    - {x: -29.5, y: 33, z: 11.1}
+    - {x: -24, y: 33.1, z: 8}
+    - {x: -21, y: 31.5, z: 5}
+    - {x: -9, y: 31.6, z: 5}
+    - {x: -3, y: 31.6, z: 8}
+    - {x: 14, y: 31.6, z: 7}
+    - {x: 18, y: 31.5, z: 6}
+    - {x: 24, y: 31.4, z: 6}
+    - {x: 27, y: 31.4, z: 8}
+    - {x: 30, y: 33, z: 11}
+    - {x: 34.5, y: 32.8, z: 14.8}
+    - {x: 37.36, y: 32.8, z: 15.57}
+    jumps:
+    - waypoint: 10
+      radius: 3.2
+  - goal: Blue Gem
+    joinRadius: 8
+    targetRadius: 6
+    reversible: 0
+    returnOnlyTail: 0
+    paintRoad: 0
+    narrowApproach: 0
+    approachHint: Jump the east bridge gap, then jump up to the blue altar.
+    points:
+    - {x: 37.36, y: 32.8, z: 15.57}
+    - {x: 34.5, y: 32.8, z: 14.8}
+    - {x: 30, y: 33, z: 11}
+    - {x: 27, y: 31.4, z: 8}
+    - {x: 26.3, y: 31.44, z: 4.8}
+    - {x: 27.2, y: 31.44, z: 2.3}
+    - {x: 27.55, y: 31.57, z: -2.4}
+    - {x: 27.65, y: 31.57, z: -5}
+    - {x: 28, y: 31.6, z: -12}
+    - {x: 28, y: 31.6, z: -20}
+    - {x: 28, y: 31.6, z: -26}
+    - {x: 34, y: 31.6, z: -29}
+    - {x: 39, y: 33.2, z: -31}
+    - {x: 44, y: 34.4, z: -34}
+    - {x: 50.3, y: 34.6, z: -37.8}
+    - {x: 51.3, y: 34.6, z: -36.9}
+    jumps:
+    - waypoint: 6
+      radius: 2.6
+    - waypoint: 13
+      radius: 3.3
+  lower: {fileID: 2800000, guid: 43e7bb599f4d12c42b4222321cb48f3b, type: 3}
+  upper: {fileID: 2800000, guid: 90012102b41c37f49bbdc0891c0a6ea5, type: 3}
+  splitHeight: 22
+  lowerName: Seabed
+  upperName: Upper ruins
+  symbols: {fileID: 2800000, guid: acb3d7130e249f44a8de5844a5fad88f, type: 3}
+  heading: {fileID: 12800000, guid: 4488be6468ef6934a979ed2c4022efc1, type: 3}
+  terrainSource: {fileID: 15600000, guid: c30094bd5db3c7e42b9532218d7b78a0, type: 2}
+  terrainBaseY: -1
+  survey: 3

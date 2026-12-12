@@ -1,48 +1,94 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+// CinemachineBrain writes the final camera transform at order 100. Sample it
+// afterwards so the compass, view cone and camera agree on the rendered frame.
+[DefaultExecutionOrder(200)]
 public class MapController : MonoBehaviour
 {
-    public GameObject mapUI; // 指向你的大地图UI面板
-    public Transform locationsContainer; // 指向地图上所有地点的父物体
-    private bool isMapOpen = false;
+    public GameObject mapUI;
+    public Transform locationsContainer;
+    [SerializeField] private MapAtlas atlas;
+    [SerializeField] private MiniMapController miniMapPrefab;
+    [SerializeField] private RectTransform miniMapHost;
+    private MiniMapController miniMap;
+    private MapNavigation navigation;
+    private WorldMapView world;
+    private bool isMapOpen;
 
     // Enabled maps, so other scripts can ask about a level's big map without searching the scene every frame.
     private static readonly List<MapController> enabledMaps = new List<MapController>();
 
-    void OnEnable() => enabledMaps.Add(this);
+    void OnEnable()
+    {
+        enabledMaps.Add(this);
+        navigation?.ObserveDefeats();
+    }
 
     void OnDisable()
     {
-        // An open map leaves the panel list without SetActive: when the scene unloads, its objects are being destroyed.
-        // UIController may be disabled before or after this. Either way the panel list ends up empty and time runs
-        // again, because UIController clears its panels and restores the time scale when it is disabled.
+        // Release both panels if this controller is disabled independently. During
+        // scene teardown do not reactivate or toggle objects being destroyed.
         if (isMapOpen)
         {
             isMapOpen = false;
+            if (gameObject.scene.isLoaded && mapUI != null && mapUI.activeSelf) mapUI.SetActive(false);
             UIController.instance?.PanelChanged(mapUI, false);
         }
+        if (gameObject.scene.isLoaded && miniMap != null) miniMap.Show(false);
+        navigation?.Dispose();
         enabledMaps.Remove(this);
     }
 
     void Start()
     {
-        if (mapUI == null)
+        var source = mapUI != null ? mapUI.GetComponentInChildren<QuestMapMarkers>(true) : null;
+        if (mapUI != null) mapUI.SetActive(false);
+        if (source == null || atlas == null || atlas.lower == null || atlas.symbols == null ||
+            miniMapPrefab == null || miniMapHost == null || locationsContainer == null)
         {
-            Debug.LogError("Map UI is not assigned in the MapController.");
+            Debug.LogError($"Map setup is incomplete in {gameObject.scene.name}.", this);
+            enabled = false;
             return;
         }
-        mapUI.SetActive(false); // 游戏开始时默认关闭地图
+        navigation = new MapNavigation(atlas, source, locationsContainer);
+        miniMap = Instantiate(miniMapPrefab, miniMapHost, false);
+        // Instantiation can precede the first LateUpdate by an input tick.
+        // Keep the compass and jump cue hidden until the first real sample.
+        miniMap.gameObject.SetActive(false);
+        miniMap.Initialize(navigation);
+        world = new WorldMapView(this, navigation, (RectTransform)mapUI.transform);
+    }
+
+    private void LateUpdate()
+    {
+        var player = PlayerController.instance;
+        bool present = player != null && player.isActiveAndEnabled && player.gameObject.scene == gameObject.scene;
+        bool showHud = present && !isMapOpen && !PlayerController.ControlLocked;
+        miniMap.Show(showHud);
+        if (!present) return;
+        if (!showHud && !IsOnTop)
+        {
+            // A boss kill can finish the quest and hide the entire HUD in one frame.
+            if (navigation.Pending) navigation.Refresh(player.transform.position);
+            else if (!isMapOpen && !mapUI.activeSelf) world.Prepare(player);
+            return;
+        }
+
+        navigation.Refresh(player.transform.position);
+        if (showHud) miniMap.Render(player);
+        else world.Render(player);
     }
 
     void Update()
     {
         // M opens and closes the big map. Like Tab, U and Esc, it is read through the Input System.
         var kb = Keyboard.current;
-        if (kb != null && kb.mKey.wasPressedThisFrame) OnMapKey();
+        if (kb == null) return;
+        if (kb.mKey.wasPressedThisFrame) OnMapKey();
+        else if (!isMapOpen && kb.nKey.wasPressedThisFrame && CanOpenMap) navigation.ToggleOrientation();
     }
 
     private void OnMapKey()
@@ -58,12 +104,9 @@ public class MapController : MonoBehaviour
         if (CanOpenMap) OpenMap();
     }
 
-    // The open map is a panel in UIController's list: the game pauses, the pointer is free for the teleport buttons
-    // and the player is held. So it opens only from plain exploring, on foot or aboard: not over a menu or the pause,
-    // nor in a cinematic, a lesson, a conversation or any Timeline still playing (a conversation's starts before its
-    // dialogue box opens). The level's UI must be bound, or PanelChanged would leave the map off the list.
-    // Climbing and the end of a landing switch the CharacterController off and move the body themselves; a teleport
-    // made then would be undone when they carry on, so the map waits. Aboard the controller is always off.
+    // UIController owns pause and cursor state. Wait for this scene's UI binding and for
+    // scripted movement to finish. Aboard a boat the character capsule is disabled,
+    // but the player can still open the chart to plan the crossing.
     private bool CanOpenMap
     {
         get
@@ -74,7 +117,8 @@ public class MapController : MonoBehaviour
             var timelines = TimelineManager.Instance;
             if (timelines != null && timelines.IsPlayingTimeline) return false;
             var p = PlayerController.instance;
-            return p == null || p.IsAboard || (!p.IsClimbing && p.TryGetComponent<CharacterController>(out var cc) && cc.enabled);
+            if (p == null || !p.isActiveAndEnabled || p.gameObject.scene != gameObject.scene) return false;
+            return p.IsAboard || (!p.IsClimbing && p.TryGetComponent<CharacterController>(out var cc) && cc.enabled);
         }
     }
 
@@ -85,7 +129,9 @@ public class MapController : MonoBehaviour
         mapUI.SetActive(true);
         UIController.instance.PanelChanged(mapUI, true);
         RefreshNearTeleporter();
-        UpdateMapLocations();
+        var player = PlayerController.instance;
+        navigation.Refresh(player.transform.position, true);
+        world.Open(player);
     }
 
     // The near-teleporter flag is cleared only by walking out of a teleporter, so a teleport, a respawn or boarding
@@ -98,9 +144,9 @@ public class MapController : MonoBehaviour
         var player = PlayerController.instance;
         if (game == null || player == null) return;
         bool near = false;
-        foreach (var trigger in FindObjectsByType<LocationTrigger>(FindObjectsInactive.Exclude))
+        foreach (var trigger in navigation.Triggers)
         {
-            if (trigger.gameObject.scene != player.gameObject.scene ||
+            if (trigger == null || !trigger.gameObject.activeInHierarchy ||
                 !trigger.TryGetComponent<Collider>(out var zone) || !WorldInteraction.StillInside(zone, player)) continue;
             near = true;
             break;
@@ -149,23 +195,5 @@ public class MapController : MonoBehaviour
         if (mapUI == null) return;
         mapUI.SetActive(false);
         UIController.instance?.PanelChanged(mapUI, false);
-    }
-
-    public void UpdateMapLocations()
-    {
-        if (locationsContainer == null)
-        {
-            Debug.LogError("Locations container is not assigned in the MapController.");
-            return;
-        }
-
-        foreach (Transform location in locationsContainer)
-        {
-            MapLocation mapLocation = location.GetComponent<MapLocation>();
-            if (mapLocation != null)
-            {
-                mapLocation.RefreshDiscovery();
-            }
-        }
     }
 }

@@ -15,7 +15,13 @@ public interface IWorldInteraction
 public sealed class WorldInteraction : MonoBehaviour
 {
     private static readonly HashSet<IWorldInteraction> candidates = new();
-    internal static IEnumerable<IWorldInteraction> RegisteredTargets => candidates;
+    // Enumerable pattern keeps the HashSet enumerator unboxed for map/guide
+    // queries without exposing the mutable set to callers.
+    internal readonly struct TargetView
+    {
+        public HashSet<IWorldInteraction>.Enumerator GetEnumerator() => candidates.GetEnumerator();
+    }
+    internal static TargetView RegisteredTargets => default;
     public IWorldInteraction CurrentTarget { get; private set; }
     public string CurrentPrompt { get; private set; }
     private RectTransform overlay;

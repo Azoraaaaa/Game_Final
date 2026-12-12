@@ -37,9 +37,10 @@ public class QuestData : ScriptableObject
     public int goldReward;
     public List<ItemReward> itemRewards;
     
-    [Header("Map Integration")]
-    public Vector3 questLocation;  // 任务位置
-    public bool showOnMap = true;  // 是否在地图上显示
+    // Keep old assets round-trippable. Scene rules in QuestMapMarkers now determine
+    // both visibility and position, so these stale coordinates must not be authored.
+    [HideInInspector] public Vector3 questLocation;
+    [HideInInspector] public bool showOnMap = true;
 }
 
 [System.Serializable]
@@ -66,4 +67,4 @@ public class ItemReward
 {
     public string itemID;
     public int amount;
-} 
+}
