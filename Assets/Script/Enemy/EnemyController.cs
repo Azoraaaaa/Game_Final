@@ -16,9 +16,8 @@ public class EnemyController : MonoBehaviour
     private float chaseCounter;
 
     public Animator anim;
-    // The cave pursuer only runs and stops. Its Animator has no combat states.
-    [SerializeField] private bool chaseOnly;
     [SerializeField] private bool requireClearSight;
+    [SerializeField] private bool startAgentWithScene;
 
     private bool isDead = false;
     public bool isAttacking = false;
@@ -45,7 +44,9 @@ public class EnemyController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //startPoint = transform.position; //store enemy initial position as the game started
+        // Standalone scene loads can register agents before the surface's OnEnable.
+        // Only opt-in prefabs start their agent here. The stationary shipwreck guard stays off.
+        if (startAgentWithScene && agent) agent.enabled = true;
         if (CanNavigate && enablePatrol && patrolPointA != null && patrolPointB != null)
         {
             currentPatrolTarget = patrolPointA;
@@ -65,7 +66,6 @@ public class EnemyController : MonoBehaviour
             if (Vector3.Distance(transform.position, targetPoint) <= distanceToStop)
             {
                 targetPoint.y = transform.position.y;
-                if (targetPoint != transform.position) transform.LookAt(targetPoint);
                 TryAttack();
             }
             return;
@@ -174,7 +174,16 @@ public class EnemyController : MonoBehaviour
 
     private void TryAttack()
     {
-        if (chaseOnly || isAttacking) return;
+        if (isAttacking) return;
+        // The agent stops steering inside melee distance. Turn before the swing,
+        // then keep its direction fixed so the player can dodge to the side.
+        Vector3 facing = targetPoint - transform.position;
+        if (facing.sqrMagnitude > .001f)
+        {
+            var rotation = Quaternion.LookRotation(facing);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, rotation, 540f * Time.deltaTime);
+            if (Quaternion.Angle(transform.rotation, rotation) > 12f) return;
+        }
         hitPlayer = false;
         isAttacking = true;
         anim.SetTrigger("Attack");
@@ -205,7 +214,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         StopCombat();
-        if (!chaseOnly) anim.SetBool("isDead", true);
+        anim.SetBool("isDead", true);
         Destroy(gameObject, 5f);
     }
 
@@ -217,6 +226,6 @@ public class EnemyController : MonoBehaviour
         if (CanNavigate) agent.isStopped = true;
         if (TryGetComponent<CapsuleCollider>(out var body)) body.enabled = false;
         anim.SetBool("isRunning", false);
-        if (!chaseOnly) anim.ResetTrigger("Attack");
+        anim.ResetTrigger("Attack");
     }
 }

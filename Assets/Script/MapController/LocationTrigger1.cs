@@ -4,6 +4,8 @@ public class LocationTrigger1 : LocationTrigger
     protected override void Awake() => instance = this;
     protected override void OnActivated()
     {
-        if (ChaseTrigger.instance != null) ChaseTrigger.instance.isTriggered = true;
+        // Discovering the beacon on a return trip must not restart the chase hints.
+        var chase = ChaseTrigger.instance;
+        if (chase && chase.triggerArea && chase.triggerArea.activeSelf) chase.isTriggered = true;
     }
 }

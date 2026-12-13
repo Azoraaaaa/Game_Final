@@ -1,66 +1,88 @@
-using System.Collections;
 using UnityEngine;
 
-public class SwordManager : MonoBehaviour, PlayerController.IWeaponHandler
+public class SwordManager : MeleeAttack
 {
-    public int SwordAttackVal;
-    public Animator anim;
     public PlayerController playerCon;
     public GameObject sword;
-    public int damage;
 
-    private static readonly string[] attacks = { "SingleAttackA", "SingleAttackB", "SingleAttackC", "TwoHitCombo", "ThreeHitCombo" };
+    private const string Path = "SwordAttackState.";
+    private static readonly int Ready = Animator.StringToHash("Base Layer." + Path + "SwordAttackTree");
+    private static readonly Move[] Chain =
+    {
+        new Move(Path + "SingleAttackA", .18f, .65f, .77f),
+        new Move(Path + "SingleAttackB", .26f, .60f, .75f),
+        new Move(Path + "SingleAttackC", .25f, .70f, .83f),
+        new Move(Path + "TwoHitCombo", .08f, .61f, .80f),
+        new Move(Path + "ThreeHitCombo", .08f, .72f, .86f)
+    };
+    private BoxCollider shape;
     private SwordDamage blade;
-    private string currentAttack;
-    private float originalSpeed;
+    private TrailRenderer arc;
+    private Pose previousGrip;
+    protected override int Stance => Ready;
+    protected override GameObject Prop => sword;
+    protected override Move[] Sequence => Chain;
+    internal override float MovementScale => Footwork(0f, 0f);
 
-    private void OnEnable()
+    internal override bool CanEquip(PlayerController player) =>
+        base.CanEquip(player) && playerCon == player && sword != null &&
+        sword.TryGetComponent(out blade) && sword.TryGetComponent(out shape);
+
+    protected override void OnEquipped()
     {
-        sword.SetActive(true);
-        blade = sword.GetComponent<SwordDamage>();
-        anim.SetBool("SwordAttackActive", true);
+        if (arc || !Owner.Feedback) return;
+        var tip = new GameObject("Blade trail").transform;
+        tip.SetParent(shape.transform, false);
+        // In this model the +Y end sits in the right hand.
+        tip.localPosition = shape.center - Vector3.up * (shape.size.y * .47f);
+        arc = Owner.Feedback.CreateTrail(tip, new Color(1f, .8f, .48f, .8f), .17f, .11f);
     }
 
-    private void Update()
+    private Pose Grip => new(shape.transform.TransformPoint(shape.center + Vector3.up * (.5f * shape.size.y)),
+        shape.transform.rotation);
+
+    protected override void OnWindup()
     {
-        if (currentAttack == null && PlayerController.WeaponAttackPressed())
+        base.OnWindup();
+        previousGrip = Grip;
+    }
+
+    protected override void EvaluatePose()
+    {
+        base.EvaluatePose();
+        if (Busy) previousGrip = Grip;
+    }
+
+    protected override void OnContact(float previous, float current)
+    {
+        if (!shape || !shape.gameObject.activeInHierarchy) return;
+        if (arc && !arc.emitting)
         {
-            SwordAttackVal = Random.Range(1, attacks.Length + 1);
-            StartCoroutine(Attack(attacks[SwordAttackVal - 1]));
+            arc.Clear();
+            arc.emitting = true;
         }
+        // Interpolate around the grip, not the box centre. The centre can
+        // take a shortcut behind the target on a fast, wide swing.
+        var grip = Grip;
+        Vector3 half = Vector3.Scale(shape.size, shape.transform.lossyScale) * .5f;
+        half.Set(Mathf.Abs(half.x), Mathf.Abs(half.y), Mathf.Abs(half.z));
+        float start = Mathf.InverseLerp(previous, current, Current.Open);
+        float stop = Mathf.InverseLerp(previous, current, Current.Close);
+        float travel = Vector3.Distance(previousGrip.position, grip.position) +
+            Quaternion.Angle(previousGrip.rotation, grip.rotation) * Mathf.Deg2Rad * (2f * half.y);
+        int samples = Mathf.Clamp(Mathf.CeilToInt(travel * (stop - start) / .16f), 1, 24);
+        for (int i = previous < Current.Open ? 0 : 1; i <= samples; i++)
+        {
+            float t = Mathf.Lerp(start, stop, (float)i / samples);
+            var pivot = Vector3.Lerp(previousGrip.position, grip.position, t);
+            var turn = Quaternion.Slerp(previousGrip.rotation, grip.rotation, t);
+            TestBox(pivot - turn * Vector3.up * half.y, half, turn, blade.damage);
+        }
+        if (arc && current >= Current.Close) arc.emitting = false;
     }
 
-    private IEnumerator Attack(string animationName)
+    protected override void OnFinished()
     {
-        currentAttack = animationName;
-        originalSpeed = playerCon.movementSpeed;
-        sword.GetComponent<Collider>().enabled = true;
-        blade?.BeginSwing();
-        anim.SetBool(animationName, true);
-        playerCon.movementSpeed = 0f;
-        anim.SetFloat("Speed", 0);
-        yield return new WaitForSeconds(0.4f);
-        EndAttack();
-    }
-
-    private void EndAttack()
-    {
-        if (currentAttack == null) return;
-        if (blade != null) blade.EndSwing();
-        if (anim != null) anim.SetBool(currentAttack, false);
-        if (playerCon != null) playerCon.movementSpeed = originalSpeed;
-        currentAttack = null;
-    }
-
-    private void OnDisable()
-    {
-        StopAllCoroutines();
-        EndAttack();
-    }
-
-    public void QuitWeapon()
-    {
-        anim.SetBool("SwordAttackActive", false);
-        sword.SetActive(false);
+        if (arc) arc.emitting = false;
     }
 }

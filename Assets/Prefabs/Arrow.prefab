@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 4849977897394324624}
   - component: {fileID: 3470053619622487590}
   - component: {fileID: 8284605422871479734}
-  - component: {fileID: 7060508231613020549}
-  - component: {fileID: 3921153229075916830}
   - component: {fileID: 4341039163519702916}
   m_Layer: 0
   m_Name: Arrow
@@ -30,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 416424444069002780}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 64.628296, y: 112.04737, z: 252.3649}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -89,54 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!54 &7060508231613020549
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416424444069002780}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!65 &3921153229075916830
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 416424444069002780}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.05343017, y: 0.061259203, z: 0.9296659}
-  m_Center: {x: 9.313226e-10, y: 0, z: 0.000000029802322}
 --- !u!114 &4341039163519702916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,7 +96,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 416424444069002780}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 576bf7efc3a5cfa42bd5d035abba18b8, type: 3}
+  m_Script: {fileID: 11500000, guid: 859d10d635ee8b74ab30e94555e7f46c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 50
+  radius: 0.035
+  lifetime: 3
+  tipOffset: 0.465
+  gravity: 18.5
+  trailColor: {r: 1, g: 0.78, b: 0.39, a: 1}
+  trailWidth: 0.065

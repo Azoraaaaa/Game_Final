@@ -1,30 +1,21 @@
 using UnityEngine;
 
+// The cave travel point is optional. Walking through the tunnel must also
+// start the chase, even when the player has never pressed E at the beacon.
 public class ChaseTrigger : MonoBehaviour
 {
     public static ChaseTrigger instance;
+    public GameObject triggerArea;
+    public bool isTriggered;
+
     private void Awake()
     {
         instance = this;
+        triggerArea.SetActive(true);
     }
 
-    public GameObject triggerArea;
-
-    public bool isTriggered = false;
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnDestroy()
     {
-        triggerArea.SetActive(false);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if(isTriggered)
-        {
-            triggerArea.SetActive(true);
-        }
+        if (instance == this) instance = null;
     }
 }

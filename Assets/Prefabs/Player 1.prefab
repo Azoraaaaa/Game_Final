@@ -2501,6 +2501,7 @@ GameObject:
   - component: {fileID: 6180263745998038701}
   - component: {fileID: 7656678802758583706}
   - component: {fileID: 5843798197178797626}
+  - component: {fileID: 7982287479667171250}
   m_Layer: 3
   m_Name: Player 1
   m_TagString: Player
@@ -2508,6 +2509,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7982287479667171250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6874186146485214178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5787835f3e6d4dc1a874bd8bca085316, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  stroke: {fileID: 2100000, guid: e653836c30661fe419b8992e230ca189, type: 2}
+  hit: {fileID: 8300000, guid: 11390b4b43824e54e9eaada95422a366, type: 3}
+  release: {fileID: 8300000, guid: 8cd77d8e525a27946b8126846b32757b, type: 3}
+  spell: {fileID: 8300000, guid: 101106cd810615041bb13f121e59a2d7, type: 3}
 --- !u!4 &7970469900635434692
 Transform:
   m_ObjectHideFlags: 0
@@ -2545,7 +2562,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 308b292cfdadc454a84c5dc2b5bd5487, type: 3}
   m_Controller: {fileID: 9100000, guid: 326e2c21466b67e4da48649c561221b2, type: 2}
-  m_CullingMode: 1
+  m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
@@ -2612,16 +2629,13 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  currentWeapon: 0
-  isSwitching: 0
+  currentWeapon: -1
   jumpForce: 5
   dashSpeed: 15
   dashDuration: 0.5
   rollSpeed: 7
   rollDuration: 0.5
   dashSkillCost: 30
-  healSkillCost: 40
-  shieldSkillCost: 50
 --- !u!114 &8281392949615302194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3492,6 +3506,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2854855214073566910}
   - component: {fileID: 1894026725587391085}
+  - component: {fileID: 4127242012285939075}
   m_Layer: 3
   m_Name: Bow
   m_TagString: Untagged
@@ -3499,6 +3514,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!114 &4127242012285939075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8231485138897421051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d2d74471a874b9a864de3ee67fa1165, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  grip: {fileID: 7268988165913597393}
+  stringJoint: {fileID: 2964786483137131441}
 --- !u!4 &2854855214073566910
 Transform:
   m_ObjectHideFlags: 0

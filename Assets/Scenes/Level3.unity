@@ -7661,19 +7661,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9100000, guid: 770f2c32742cbc8488e497c974539f39, type: 2}
     - target: {fileID: 3351467780547427362, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
-      propertyPath: m_ApplyRootMotion
+      propertyPath: m_CullingMode
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3351467780538060770, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1288287364}
-    - targetCorrespondingSourceObject: {fileID: 3351467780538060770, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1288287363}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
 --- !u!1 &135530143
 GameObject:
@@ -18947,7 +18941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c07ec87ea6b8e648b805296d875a48d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isUnlocked: 0
+  isUnlocked: 1
 --- !u!1001 &403098148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20274,6 +20268,7 @@ MonoBehaviour:
   distanceToStop: 0.5
   keepChasingTime: 5
   anim: {fileID: 467696933}
+  startAgentWithScene: 1
   isAttacking: 0
   enablePatrol: 0
   patrolPointA: {fileID: 0}
@@ -20286,7 +20281,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 467696932}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -23028,6 +23023,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   originalMonster: {fileID: 2059075881}
   monster: {fileID: 432437683}
+  encounters:
+  - {fileID: 1719689787}
+  - {fileID: 1115853622}
+  - {fileID: 135530144}
+  - {fileID: 1275083876}
   audioSource: {fileID: 252025948}
   bgmClip: {fileID: 8300000, guid: d5db51412609ea34ea0c8dff36255e58, type: 3}
 --- !u!114 &517978098
@@ -25690,8 +25690,8 @@ PrefabInstance:
       propertyPath: 'dropItemPrefabs.Array.data[0]'
       value: 
       objectReference: {fileID: 8934094832066951867, guid: 666623da9b600984284a3f7d230f6579, type: 3}
-    - target: {fileID: 5081808595396659046, guid: 66a1d9d3b5e25bd49a6e212575a4aed3, type: 3}
-      propertyPath: m_Enabled
+    - target: {fileID: 2721733181254625077, guid: 66a1d9d3b5e25bd49a6e212575a4aed3, type: 3}
+      propertyPath: startAgentWithScene
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5670716987876834144, guid: 66a1d9d3b5e25bd49a6e212575a4aed3, type: 3}
@@ -42921,6 +42921,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0.0076263873
       objectReference: {fileID: 0}
+    - target: {fileID: 3351467780547427362, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45254,52 +45258,6 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 3351467780547427362, guid: ddd6ff2a66f21634e9aaa27954f7fd07, type: 3}
   m_PrefabInstance: {fileID: 131098975}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1288287363
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 432437683}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568f0e7b5cf413e4e9b8ce4ab00cb455, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 0.5
-  distanceToChase: 1000
-  distanceToLose: 1000
-  distanceToStop: 2
-  keepChasingTime: 5
-  anim: {fileID: 1288287361}
-  chaseOnly: 1
-  isAttacking: 0
-  enablePatrol: 0
-  patrolPointA: {fileID: 0}
-  patrolPointB: {fileID: 0}
-  patrolPauseTime: 2
---- !u!195 &1288287364
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 432437683}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1289720602 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6874186146485214178, guid: 40d09a57587adf240ad682175985a04c, type: 3}
@@ -59302,7 +59260,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.122497, y: 1, z: 8.069882}
+  m_Size: {x: 2.122497, y: 4, z: 10.5}
   m_Center: {x: -4.519267, y: 0, z: 2.2325828}
 --- !u!4 &1719689790
 Transform:

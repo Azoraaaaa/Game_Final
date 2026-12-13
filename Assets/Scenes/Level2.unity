@@ -4890,6 +4890,10 @@ PrefabInstance:
       propertyPath: book
       value: 
       objectReference: {fileID: 6185082181601680547}
+    - target: {fileID: 4318241794828844485, guid: 029f374e79485f546ad7d962efc69385, type: 3}
+      propertyPath: magicArea
+      value:
+      objectReference: {fileID: 6185082181601680548}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -85697,6 +85701,11 @@ GameObject:
 --- !u!1 &6185082181601680547 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2264543977894117022, guid: 40d09a57587adf240ad682175985a04c, type: 3}
+  m_PrefabInstance: {fileID: 6185082181601680542}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6185082181601680548 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5329722215249593448, guid: 40d09a57587adf240ad682175985a04c, type: 3}
   m_PrefabInstance: {fileID: 6185082181601680542}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &6186811357084603121

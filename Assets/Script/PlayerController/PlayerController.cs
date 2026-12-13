@@ -9,7 +9,6 @@ public class PlayerController : MonoBehaviour
     public float movementSpeed = 3f;
     public Camera cam;
 
-    Quaternion requiredRotation;
     public float rotSpeed = 450f;
 
     Animator anim;
@@ -36,9 +35,12 @@ public class PlayerController : MonoBehaviour
     [Header("Weapon Switch")]
     public Weapon activeWeapon;
     public List<Weapon> allWeapons = new List<Weapon>();
-    public int currentWeapon;
-    public bool isSwitching = false;
-
+    public int currentWeapon = -1;
+    private PlayerAttack attack;
+    internal CombatFeedback Feedback { get; private set; }
+    private bool PerformingMove => isRolling || isDashing || isJumping;
+    internal bool CanAttack => instance == this && canMove && CC.enabled && !PerformingMove &&
+        !ActionsLocked && Time.timeScale > 0f;
 
     [Header("Jump / Dash / Roll Settings")]
     public float jumpForce = 5f;
@@ -62,17 +64,15 @@ public class PlayerController : MonoBehaviour
     public bool IsClimbing { get; private set; }
     // Without animation root motion a climb cannot move the body. Leave Space for a normal jump.
     public bool CanStartParkour => canMove && onSurface && CC.enabled && anim != null && anim.applyRootMotion && !ActionsLocked &&
-                                   !isDashing && !isRolling && !isJumping;
+                                   !PerformingMove && (attack == null || !attack.Busy);
 
     [Header("技能使用")]
     [SerializeField] private float dashSkillCost = 30f;
-    [SerializeField] private float healSkillCost = 40f;
-    [SerializeField] private float shieldSkillCost = 50f;
-
 
     private void Awake()
     {
         CC = GetComponent<CharacterController>();
+        Feedback = GetComponent<CombatFeedback>();
         standingCenter = CC.center;
         standingHeight = CC.height;
         anim = GetComponent<Animator>();
@@ -93,10 +93,11 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (attack != null) attack.Suspend();
         if (instance == this) instance = null;
     }
 
-    // Weapons also change movementSpeed. Refresh the ice timer without overwriting their speed.
+    // Equipment and ice apply independent multipliers. Neither writes the player's base speed.
     internal void ApplySlowEffect(float multiplier, float duration)
     {
         slowMultiplier = Mathf.Clamp01(multiplier);
@@ -150,9 +151,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Only the current scene's player can act on the shared health pool.
-        if (instance != this || IsClimbing) return;
-        if (ControlLocked || IsAboard)
+        if (instance != this) return;
+        if (ActionsLocked)
         {
+            if (attack != null) attack.Suspend();
             jumpExpiresAt = -1f;
             anim.SetFloat("Speed", 0);
             return;
@@ -163,12 +165,9 @@ public class PlayerController : MonoBehaviour
             health.TakeDamage(health.CurrentHealth);
             return;
         }
+        if (!PerformingMove) DoAttack();
         PlayerMovement();
         SurfaceCheck();
-        //Debug.Log("Player on Surface" + onSurface);
-
-        DoAttack();
-
 
         // Jump
         var keys = Keyboard.current;
@@ -208,6 +207,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Check again after menus, timeline triggers and movement have processed this frame.
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused && attack != null) attack.Suspend();
+    }
+
     // WASD or the arrow keys, plus the gamepad's left stick, read through the Input System.
     internal static Vector2 ReadMovement()
     {
@@ -227,6 +232,18 @@ public class PlayerController : MonoBehaviour
         return Vector2.ClampMagnitude(steer, 1f);
     }
 
+    internal Vector3 ViewHeading
+    {
+        get
+        {
+            var forward = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
+            return forward.sqrMagnitude > .0001f ? forward.normalized : transform.forward;
+        }
+    }
+
+    internal static Vector3 WorldDirection(Vector2 input, Vector3 heading) =>
+        heading * input.y + Vector3.Cross(Vector3.up, heading) * input.x;
+
     void PlayerMovement()
     {
         // 检查是否允许移动
@@ -239,21 +256,14 @@ public class PlayerController : MonoBehaviour
 
         Vector2 input = ReadMovement();
 
-        Vector3 camForward = cam.transform.forward;
-        camForward.y = 0f;
-        camForward.Normalize();
-
-        Vector3 camRight = cam.transform.right;
-        camRight.y = 0f;
-        camRight.Normalize();
-
-        Vector3 MovementDirection = camForward * input.y + camRight * input.x;
-        float movementAmount = Mathf.Clamp01(MovementDirection.magnitude);
+        var camForward = ViewHeading;
+        var movement = WorldDirection(input, camForward);
+        float movementAmount = Mathf.Clamp01(movement.magnitude);
 
         // Rolling and dashing keep gravity on slopes and over ledges.
         bool inAction = isRolling || isDashing;
-        float scale = inAction ? 1f : WalkMultiplier;
-        Vector3 finalMove = inAction ? actionVelocity : MovementDirection.normalized * (movementSpeed * scale);
+        float scale = inAction ? 1f : WalkMultiplier * (attack != null ? attack.MovementScale : 1f);
+        Vector3 finalMove = inAction ? actionVelocity : movement.normalized * (movementSpeed * scale);
 
         bool blocked = false;
         if (CC.enabled)
@@ -267,11 +277,15 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        // Rotate to movement direction (not just forward)
-        if (movementAmount > 0.01f)
+        // A planted step stops translation. The player can still direct
+        // the wind-up, then the contact pose keeps its committed heading.
+        bool attacking = attack && attack.Busy;
+        var facing = attacking ? attack.Facing(movement, camForward) : movement;
+        if (facing.sqrMagnitude > .0001f && (scale > 0f || attacking))
         {
-            Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, rotSpeed * Time.deltaTime);
+            float turn = attacking ? Mathf.Max(rotSpeed, 1440f) : rotSpeed;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation,
+                Quaternion.LookRotation(facing), turn * Time.deltaTime);
         }
 
         if (blocked) anim.SetFloat("Speed", 0f);
@@ -348,7 +362,7 @@ public class PlayerController : MonoBehaviour
             anim.ApplyBuiltinRootMotion();
             return;
         }
-        if (ControlLocked || isRolling || isDashing || isJumping) return;
+        if (ControlLocked || PerformingMove || (attack != null && attack.Busy)) return;
         Vector3 delta = anim.deltaPosition;
         if (!IsClimbing) delta.y = 0f;
         if (delta.sqrMagnitude > 0.000001f) MoveBody(delta);
@@ -435,6 +449,7 @@ public class PlayerController : MonoBehaviour
     // The departure takes the body: any jump, dash or roll in flight stops, and the player stands still.
     internal void HaltMoves()
     {
+        if (attack != null) attack.Suspend();
         StopAllCoroutines();
         jumpExpiresAt = -1f;
         IsClimbing = false;
@@ -446,6 +461,12 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("isDashing", false);
         anim.SetBool("isRolling", false);
         anim.SetFloat("Speed", 0f);
+    }
+
+    internal void ConfirmHit(Vector3 point)
+    {
+        if (Feedback) Feedback.Impact(point);
+        if (WeaponManager.instance) WeaponManager.instance.ConfirmHit();
     }
 
     internal static bool WeaponAttackPressed() => !ActionsLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
@@ -473,16 +494,8 @@ public class PlayerController : MonoBehaviour
         if (weapon == null) return;
         weapon.isUnlocked = learned;
         if (learned) return;
-        if (weapon.gameObject.activeSelf)
-        {
-            weapon.GetComponent<IWeaponHandler>()?.QuitWeapon();
-            weapon.gameObject.SetActive(false);
-        }
-        if (activeWeapon == weapon)
-        {
-            activeWeapon = null;
-            currentWeapon = -1;
-        }
+        if (activeWeapon == weapon) PutAway();
+        else if (weapon.gameObject.activeSelf) weapon.gameObject.SetActive(false);
     }
 
     internal bool IsTrainingWeaponEquipped(TrainingSkill skill)
@@ -490,72 +503,78 @@ public class PlayerController : MonoBehaviour
         return activeWeapon != null && activeWeapon == TrainingWeapon(skill) && activeWeapon.isUnlocked;
     }
 
+    private void PutAway()
+    {
+        if (attack != null) attack.Unequip();
+        if (activeWeapon != null) activeWeapon.gameObject.SetActive(false);
+        activeWeapon = null;
+        attack = null;
+        currentWeapon = -1;
+        if (WeaponManager.instance != null) WeaponManager.instance.changeWeaponUI(-1);
+    }
+
     public void SwitchWeaponTo(int weaponIndex)
     {
-        if (weaponIndex == currentWeapon && activeWeapon != null)
+        if (!CanAttack || (uint)weaponIndex >= (uint)allWeapons.Count) return;
+        var next = allWeapons[weaponIndex];
+        if (next == null || !next.isUnlocked) return;
+        if (activeWeapon == next)
         {
-            var handler = activeWeapon.GetComponent<IWeaponHandler>();
-            if (handler != null)
-            {
-                handler.QuitWeapon();
-            }
-
-            activeWeapon.gameObject.SetActive(false);
-            activeWeapon = null;
-            currentWeapon = -1;
-
-            WeaponManager.instance.changeWeaponUI(-1);
+            PutAway();
             return;
         }
 
-        if (weaponIndex >= 0 && weaponIndex < allWeapons.Count)
+        // Validate before replacing the current slot. A broken binding must not lock the player.
+        if (!next.TryGetComponent<PlayerAttack>(out var behaviour) ||
+            !behaviour.enabled || !behaviour.CanEquip(this))
         {
-            if (!allWeapons[weaponIndex].isUnlocked)
-            {
-                Debug.Log($"Weapon {weaponIndex} is not unlocked and cannot be switched to.");
-                return;
-            }
-
-            if (activeWeapon != null)
-            {
-                var handler = activeWeapon.GetComponent<IWeaponHandler>();
-                if (handler != null)
-                {
-                    handler.QuitWeapon();
-                }
-
-                activeWeapon.gameObject.SetActive(false);
-            }
-
-            currentWeapon = weaponIndex;
-            activeWeapon = allWeapons[currentWeapon];
-            activeWeapon.gameObject.SetActive(true);
-
-            WeaponManager.instance.changeWeaponUI(currentWeapon);
-
-
-            //UIController.instance.AmmoText.text = "Ammo: " + activeGun.currentAmmo;
+            Debug.LogWarning($"Attack slot {weaponIndex + 1} is missing a required binding.", next);
+            return;
         }
+        if (activeWeapon != null) PutAway();
+        currentWeapon = weaponIndex;
+        activeWeapon = next;
+        attack = behaviour;
+        next.gameObject.SetActive(true);
+        attack.Equip(this);
+        if (WeaponManager.instance != null) WeaponManager.instance.changeWeaponUI(currentWeapon);
     }
-    // Top-row keys 1-5 pick the fist, sword, bow, bomb and magic; the same key again puts the weapon away.
+
+    // Resolve the digit before the mouse, even if both were pressed on the same frame.
     public void DoAttack()
     {
         var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-        if (keyboard.digit1Key.wasPressedThisFrame) SwitchWeaponTo(0);
-        else if (keyboard.digit2Key.wasPressedThisFrame) SwitchWeaponTo(1);
-        else if (keyboard.digit3Key.wasPressedThisFrame) SwitchWeaponTo(2);
-        else if (keyboard.digit4Key.wasPressedThisFrame) SwitchWeaponTo(3);
-        else if (keyboard.digit5Key.wasPressedThisFrame) SwitchWeaponTo(4);
-    }
-    public interface IWeaponHandler
-    {
-        void QuitWeapon();
+        if (keyboard != null)
+        {
+            if (keyboard.digit1Key.wasPressedThisFrame) SwitchWeaponTo(0);
+            else if (keyboard.digit2Key.wasPressedThisFrame) SwitchWeaponTo(1);
+            else if (keyboard.digit3Key.wasPressedThisFrame) SwitchWeaponTo(2);
+            else if (keyboard.digit4Key.wasPressedThisFrame) SwitchWeaponTo(3);
+            else if (keyboard.digit5Key.wasPressedThisFrame) SwitchWeaponTo(4);
+        }
+
+        if (attack == null) return;
+        if (!attack.isActiveAndEnabled) PutAway();
+        else if (CanAttack) attack.Tick(Mouse.current);
+        else attack.Suspend();
     }
 
+    private static readonly int JumpState = Animator.StringToHash("Base Layer.NormalJump");
+    private static readonly int DashState = Animator.StringToHash("Base Layer.Running");
+    private static readonly int RollState = Animator.StringToHash("Base Layer.Sprinting Forward Roll");
+
+    // Armed locomotion lives outside MovementTree. Blend straight into
+    // traversal instead of inserting an idle pose between attack and dodge.
+    private void InterruptForMovement(int state)
+    {
+        if (!attack) return;
+        attack.Suspend(false);
+        anim.CrossFadeInFixedTime(state, .075f, 0, 0f);
+    }
 
     IEnumerator Jump()
     {
+        InterruptForMovement(JumpState);
         isJumping = true;
         anim.SetBool("isJumping", true);
 
@@ -571,6 +590,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator Dash()
     {
+        InterruptForMovement(DashState);
         isDashing = true;
         anim.SetBool("isDashing", true);
 
@@ -589,6 +609,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator Roll()
     {
+        InterruptForMovement(RollState);
         isRolling = true;
         anim.SetBool("isRolling", true);
 
